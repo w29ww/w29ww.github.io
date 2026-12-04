@@ -97,10 +97,17 @@
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
   [hidden] { display: none !important; }
 
-  /* Кнопка внизу для демо-режима — в Telegram её заменяет нативная MainButton */
-  .fake-main { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 48px; border-radius: 12px;
-               background: var(--accent); color: var(--on-accent); font-weight: 600; transition: opacity 150ms var(--ease), transform 100ms var(--ease); }
-  .fake-main:disabled { opacity: .45; }
+  /* Без браузерного скроллбара — как в самом Telegram; листать можно как обычно */
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+  /* Нижняя панель с кнопкой для демо-режима — в Telegram её заменяет нативная MainButton.
+     Панель сплошная, поэтому содержимое под ней не просвечивает. */
+  .fake-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+              background: var(--bg); border-top: 1px solid var(--sep); }
+  .fake-main { width: 100%; height: 48px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600;
+               transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 100ms var(--ease); }
+  .fake-main:disabled { background: var(--raised); color: var(--hint); cursor: default; }
   .fake-main:active:not(:disabled) { transform: scale(0.98); }
 
   @media (max-width: 400px) {
@@ -153,7 +160,7 @@
   </section>
 </main>
 
-<button class="fake-main" id="fake-main" hidden disabled></button>
+<div class="fake-bar" id="fake-bar" hidden><button class="fake-main" id="fake-main" disabled></button></div>
 
 <script>
 (() => {
@@ -226,10 +233,10 @@
       if (inTelegram) {
         tg.MainButton.setParams({ text, color: '#c8a46b', text_color: '#1a1408', is_visible: true, is_active: enabled });
       } else {
-        const b = $('fake-main'); b.hidden = false; b.textContent = text; b.disabled = !enabled;
+        const b = $('fake-main'); $('fake-bar').hidden = false; b.textContent = text; b.disabled = !enabled;
       }
     },
-    hide() { inTelegram ? tg.MainButton.hide() : ($('fake-main').hidden = true); },
+    hide() { inTelegram ? tg.MainButton.hide() : ($('fake-bar').hidden = true); },
     progress(on) { if (inTelegram) on ? tg.MainButton.showProgress(false) : tg.MainButton.hideProgress(); },
   };
   const onMain = () => submit();
