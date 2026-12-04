@@ -103,6 +103,10 @@
   .fake-main:disabled { opacity: .45; }
   .fake-main:active:not(:disabled) { transform: scale(0.98); }
 
+  @media (max-width: 400px) {
+    .svc .meta { display: none; }
+    .svc .price { min-width: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .view, .done svg path { animation: none; stroke-dashoffset: 0; }
     .day:active, .slot:active, .fake-main:active { transform: none; }
