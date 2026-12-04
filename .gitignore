@@ -11,3 +11,4 @@ barber-cloud/tgcloud/lib/private.js
 # ключи Google сервисного аккаунта
 *credentials*.json
 service_account*.json
+contact-bot/tgcloud/lib/private.js
