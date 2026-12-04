@@ -183,6 +183,9 @@
     .phone { width: 100%; max-width: 340px; height: 640px; }
     .grid-2, .services, .process { grid-template-columns: 1fr; }
     .sheet th:nth-child(4), .sheet td:nth-child(4), .sheet th:nth-child(5), .sheet td:nth-child(5) { display: none; }
+    .sheet-wrap { padding: 16px; }
+    .sheet { border-right: 1px solid var(--line-strong); border-radius: 10px; }
+    .sheet td.t { max-width: 150px; }
     .case-body { padding: 24px; }
     .browser { padding: 16px 0 0 16px; }
     .browser-win { min-height: 320px; }
@@ -273,7 +276,7 @@
         <div class="case-body">
           <span class="status">Работает · обновляется каждую неделю</span>
           <h3>Парсер каталога в Excel</h3>
-          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам — слева первые строки последнего отчёта.</p>
+          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам. В превью — первые строки последнего отчёта.</p>
           <div class="stack"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span><span>GitHub Actions</span></div>
           <div class="links">
             <a class="btn btn-dark btn-sm" href="parser/books.xlsx" download>Скачать свежий отчёт</a>
