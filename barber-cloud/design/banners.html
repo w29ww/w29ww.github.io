@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<!-- Баннеры экранов бота Barber Lab. Рендер: banners.html?b=<ключ>&f=<кадр> в окне 1280×640.
+     Скрипт render_banners.py проходит по всем ключам и собирает PNG и GIF приветствия. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: #161513; }
+  .banner {
+    position: relative; width: 1280px; height: 640px; display: grid; grid-template-columns: 1fr 520px; align-items: center;
+    padding: 0 80px; color: #efe9de; font-family: "Golos Text", sans-serif;
+    background: radial-gradient(900px 640px at 78% 50%, #1f1d1a 0%, #161513 70%);
+  }
+  .banner::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(239,233,222,.08); border-radius: 24px; pointer-events: none; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #8a847a; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+  .label i { width: 10px; height: 10px; border-radius: 50%; background: #c8a46b; }
+  h1 { font-family: "Literata", serif; font-weight: 400; font-size: 84px; line-height: 1.02; letter-spacing: -0.03em; }
+  p { margin-top: 28px; font-size: 28px; line-height: 1.4; color: #aaa398; max-width: 560px; }
+  .art { width: 520px; height: 520px; display: grid; place-items: center; }
+  svg { width: 440px; height: 440px; overflow: visible; }
+  .ink { fill: none; stroke: #efe9de; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 4; }
+  .brass { fill: #c8a46b; }
+  .brass-ink { fill: none; stroke: #c8a46b; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .muted { stroke: #5a554e; }
+  .mono { font-family: "JetBrains Mono", monospace; fill: #efe9de; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div>
+    <div class="label"><i></i>Barber Lab</div>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </div>
+  <div class="art"><svg id="art" viewBox="0 0 400 400"></svg></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const key = q.get('b') || 'welcome';
+  const frame = +(q.get('f') || 0), frames = +(q.get('n') || 16);
+
+  // Билетик — фирменная деталь: время записи как в талончике
+  const ticket = (x, y, extra = '', time = '15:00') => `
+    <g transform="translate(${x} ${y})">
+      <path class="ink" d="M0 16a16 16 0 0 1 16-16h248a16 16 0 0 1 16 16v44a20 20 0 0 0 0 40v44a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16v-44a20 20 0 0 0 0-40z"/>
+      <path class="ink thin muted" d="M200 14v132" stroke-dasharray="6 10"/>
+      <text class="mono" x="28" y="70" font-size="40" font-weight="500">${time}</text>
+      <path class="ink thin muted" d="M30 104h120M30 128h80"/>
+      <circle class="brass" cx="240" cy="80" r="14"/>
+      ${extra}
+    </g>`;
+
+  const S = {
+    welcome: {
+      t: 'Barber Lab', s: 'Стрижка без ожидания. Запись за полминуты', l: 'ул. Примерная, 10',
+      art: () => {
+        // Барбер-пол: полосы смещаются по кадрам, получается бесшовная анимация
+        const shift = (frame / frames) * 80;
+        let stripes = '';
+        for (let i = -6; i < 8; i++) {
+          const y = i * 80 + shift;
+          stripes += `<path d="M150 ${y} L250 ${y - 60} L250 ${y - 30} L150 ${y + 30} Z" fill="#c8a46b"/>`;
+          stripes += `<path d="M150 ${y + 40} L250 ${y - 20} L250 ${y - 8} L150 ${y + 52} Z" fill="#efe9de" opacity=".85"/>`;
+        }
+        return `
+          <defs><clipPath id="glass"><rect x="150" y="70" width="100" height="260" rx="50"/></clipPath></defs>
+          <rect x="150" y="70" width="100" height="260" rx="50" fill="#1c1a18"/>
+          <g clip-path="url(#glass)">${stripes}</g>
+          <rect class="ink" x="150" y="70" width="100" height="260" rx="50"/>
+          <rect x="132" y="40" width="136" height="34" rx="12" fill="#c8a46b"/>
+          <rect x="132" y="326" width="136" height="34" rx="12" fill="#c8a46b"/>
+          <circle cx="200" cy="26" r="16" fill="#c8a46b"/>
+          <path class="ink thin muted" d="M110 380h180"/>`;
+      },
+    },
+    services: {
+      t: 'Выберите услугу', s: 'Цена окончательная: мытьё и укладка уже включены',
+      art: () => `
+        <circle class="ink" cx="110" cy="290" r="42"/><circle class="ink" cx="210" cy="300" r="42"/>
+        <path class="ink" d="M140 262 L300 70 M182 270 L120 60"/>
+        <circle class="brass" cx="172" cy="214" r="12"/>
+        <g transform="translate(36 10) rotate(-20 300 260)">
+          <rect class="ink" x="250" y="170" width="70" height="200" rx="12"/>
+          <path class="brass-ink" d="M250 200h-34M250 230h-34M250 260h-34M250 290h-34M250 320h-34M250 350h-34"/>
+        </g>`,
+    },
+    prices: {
+      t: 'Услуги и цены', s: 'Без доплат за «сложность»',
+      art: () => `
+        <g transform="rotate(-14 200 220)">
+          <path class="ink" d="M110 110 L300 110 L300 340 L110 340 L110 170 Z"/>
+          <path d="M110 110 L300 110 L300 150 L110 150 Z" fill="#c8a46b"/>
+          <circle cx="150" cy="130" r="9" fill="#161513"/>
+          <text class="mono" x="132" y="232" font-size="52" font-weight="500">900</text>
+          <text class="mono" x="246" y="232" font-size="40" fill="#c8a46b" style="fill:#c8a46b">₽</text>
+          <path class="ink thin muted" d="M136 270h130M136 300h90"/>
+        </g>`,
+    },
+    day: {
+      t: 'Выберите день', s: 'Свободные дни на неделю вперёд',
+      art: () => {
+        let cells = '';
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+          const x = 70 + c * 46, y = 160 + r * 46;
+          cells += (r === 1 && c === 3)
+            ? `<rect x="${x}" y="${y}" width="36" height="36" rx="8" fill="#c8a46b"/>`
+            : `<rect x="${x}" y="${y}" width="36" height="36" rx="8" fill="none" stroke="${c === 5 && r === 3 ? '#5a554e' : '#efe9de'}" stroke-width="3" opacity="${c === 5 && r === 3 ? 1 : .55}"/>`;
+        }
+        return `<rect class="ink" x="44" y="80" width="312" height="300" rx="24"/>
+          <path class="ink" d="M44 136h312"/><path class="ink" d="M120 56v48M280 56v48"/>${cells}`;
+      },
+    },
+    time: {
+      t: 'Выберите время', s: 'Один клиент на слот — мастер ждёт именно вас',
+      art: () => {
+        let ticks = '';
+        for (let i = 0; i < 12; i++) {
+          const a = i * Math.PI / 6, r1 = i % 3 ? 140 : 128;
+          ticks += `<path class="ink thin" d="M${200 + Math.sin(a) * r1} ${200 - Math.cos(a) * r1} L${200 + Math.sin(a) * 150} ${200 - Math.cos(a) * 150}"/>`;
+        }
+        return `<circle class="ink" cx="200" cy="200" r="170"/>${ticks}
+          <path class="ink" d="M200 200 L200 110"/><path class="brass-ink" d="M200 200 L286 200" stroke-width="8"/>
+          <circle class="brass" cx="200" cy="200" r="12"/>`;
+      },
+    },
+    confirm: { t: 'Проверьте запись', s: 'Всё верно? Подтвердите одной кнопкой', art: () => ticket(60, 120) },
+    done: {
+      t: 'Вы записаны', s: 'Ждём вас в назначенный час',
+      art: () => ticket(40, 140, `
+        <circle cx="270" cy="-10" r="56" fill="#c8a46b"/>
+        <path d="M244 -10 l18 18 l34 -34" fill="none" stroke="#1a1408" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`),
+    },
+    my: {
+      t: 'Ваши записи', s: 'Отменить можно здесь же',
+      art: () => `<g opacity=".35">${ticket(90, 60, '', '11:00')}</g><g opacity=".6">${ticket(65, 130, '', '13:00')}</g>${ticket(40, 200, '', '15:00')}`,
+    },
+    cancelled: {
+      t: 'Запись отменена', s: 'Слот снова свободен для других',
+      art: () => `<g opacity=".5">${ticket(60, 120)}</g><path class="brass-ink" d="M70 90 L330 310" stroke-width="10"/>`,
+    },
+    contacts: {
+      t: 'Как нас найти', s: 'ул. Примерная, 10 · Пн–Сб 10:00–20:00',
+      art: () => `
+        <path class="ink thin muted" d="M20 120h360M20 270h360M110 20v360M290 20v360M20 360 L380 40"/>
+        <path d="M200 80c-50 0-86 38-86 86 0 66 86 150 86 150s86-84 86-150c0-48-36-86-86-86z" fill="#c8a46b"/>
+        <circle cx="200" cy="166" r="30" fill="#161513"/>`,
+    },
+    admin: {
+      t: 'Расписание', s: 'Записи на сегодня и завтра',
+      art: () => {
+        let rows = '';
+        [0, 1, 2, 3].forEach((i) => {
+          const y = 150 + i * 56;
+          rows += `<text class="mono" x="96" y="${y + 12}" font-size="24" opacity=".8">${['10:00', '12:00', '15:00', '18:00'][i]}</text>
+            <path class="ink thin" d="M196 ${y + 4}h${[110, 80, 120, 70][i]}" opacity=".55"/>
+            ${i === 2 ? `<circle class="brass" cx="320" cy="${y + 4}" r="10"/>` : ''}`;
+        });
+        return `<rect class="ink" x="66" y="70" width="268" height="320" rx="20"/>
+          <rect x="146" y="50" width="108" height="40" rx="10" fill="#c8a46b"/>${rows}`;
+      },
+    },
+  };
+
+  const sc = S[key] || S.welcome;
+  if (sc.l) document.querySelector('.label').lastChild.textContent = sc.l;
+  document.getElementById('title').textContent = sc.t;
+  document.getElementById('sub').textContent = sc.s;
+  document.getElementById('art').innerHTML = sc.art();
+</script>
+</body>
+</html>

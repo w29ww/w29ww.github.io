@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-боты, мини-приложения и сайты — портфолио</title>
+<meta name="description" content="Портфолио: Telegram-боты, мини-приложения, сайты, парсеры и интеграции для малого бизнеса. Все проекты работают вживую.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f1b16'/><path d='M9 11l5 5-5 5M16 21h7' stroke='%23f7f4ee' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Направление: практичный, точный, дружелюбный. Мир — рабочий стол разработчика: бумага, чернила, терминал.
+     Главный акцент страницы — живые проекты в рамках, а не картинки. Фирменная деталь — строка статуса
+     с зелёной точкой «работает» у каждого проекта, как в мониторинге. */
+  :root {
+    --bg: #f7f4ee;
+    --card: #fdfbf7;
+    --raised: #efe9df;
+    --line: rgba(31, 27, 22, .08);
+    --line-strong: rgba(31, 27, 22, .14);
+    --text: #1f1b16;
+    --text-2: #5e554a;
+    --muted: #7b7266;
+    --accent: #2b59c3;
+    --accent-hover: #234aa6;
+    --positive: #16a34a;
+    --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .container { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .skip { position: absolute; left: 16px; top: -64px; padding: 8px 16px; background: var(--text); color: var(--bg); border-radius: 8px; z-index: 20; }
+  .skip:focus { top: 16px; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; }
+  h2 { font-size: 36px; line-height: 1.15; }
+  .label { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .lead { color: var(--text-2); font-size: 18px; max-width: 36rem; }
+  section { padding: 96px 0; scroll-margin-top: 64px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px;
+         font-weight: 500; font-size: 15px; border: 1px solid transparent; cursor: pointer;
+         transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 100ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn-dark { background: var(--text); color: var(--bg); }
+  .btn-dark:hover { background: #000; }
+  .btn-quiet { background: var(--card); border-color: var(--line-strong); }
+  .btn-quiet:hover { border-color: rgba(31,27,22,.28); }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Шапка */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(247, 244, 238, .86); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+  @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); backdrop-filter: none; } }
+  .nav { display: flex; align-items: center; gap: 32px; height: 64px; }
+  .logo { font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .nav ul { display: flex; gap: 24px; list-style: none; color: var(--text-2); font-size: 15px; margin-right: auto; }
+  .nav ul a { display: inline-flex; transition: color 150ms var(--ease); }
+  .nav ul a:hover, .nav ul a:focus-visible { color: var(--text); }
+  .roll { display: inline-flex; } .roll .ch { display: inline-block; height: 1.5em; overflow: hidden; white-space: pre; }
+  .roll .in { display: flex; flex-direction: column; will-change: transform; } .roll .in i { font-style: normal; height: 1.5em; line-height: 1.5em; }
+
+  /* Статус «работает» — фирменная деталь */
+  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
+  .status.code::before { background: var(--muted); box-shadow: 0 0 0 3px rgba(123,114,102,.15); }
+
+  /* Первый экран */
+  .hero { padding: 80px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 16px 0 24px; }
+  .hero h1 span { color: var(--text-2); }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .phone { position: relative; width: 360px; height: 720px; border-radius: 48px; padding: 12px; background: #1f1b16;
+           box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 32px 64px rgba(31,27,22,.18), 0 8px 16px rgba(31,27,22,.08); }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #12110f; display: block; }
+  .phone-cap { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; }
+
+  /* Проекты */
+  .projects { display: grid; gap: 24px; margin-top: 48px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .case-body { padding: 32px; display: grid; gap: 16px; align-content: start; }
+  .case h3 { font-size: 26px; line-height: 1.2; }
+  .case p { color: var(--text-2); }
+  .case ul.facts { list-style: none; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; }
+  .case ul.facts li { display: flex; gap: 10px; }
+  .case ul.facts li::before { content: "—"; color: var(--muted); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { font-family: var(--mono); font-size: 12px; color: var(--text-2); background: var(--raised); border-radius: 6px; padding: 4px 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+  .flagship { display: grid; grid-template-columns: 1fr 1.25fr; }
+  .browser { background: var(--raised); border-left: 1px solid var(--line); padding: 24px 0 0 24px; display: flex; }
+  .browser-win { flex: 1; background: #161513; border-radius: 12px 0 0 0; overflow: hidden; display: flex; flex-direction: column; min-height: 440px;
+                 box-shadow: 0 16px 40px rgba(31,27,22,.12); }
+  .browser-bar { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #1f1d1a; }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(239,233,222,.16); }
+  .browser-bar span { margin-left: 12px; font-family: var(--mono); font-size: 11px; color: rgba(239,233,222,.5); }
+  .browser-view { position: relative; flex: 1; overflow: hidden; }
+  .browser-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1000px; border: 0; transform: scale(0.42); transform-origin: 0 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-3 .case-body { height: 100%; }
+
+  /* Чем помогаю / как работаю */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+  .service { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+  .service h3 { font-size: 18px; margin-bottom: 8px; }
+  .service p { color: var(--text-2); font-size: 15px; }
+  .process { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 48px; }
+  .process li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .process li::before { content: "0" counter(s); display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .process b { display: block; font-weight: 500; margin-bottom: 4px; }
+  .process span { color: var(--text-2); font-size: 14px; }
+
+  /* Обо мне */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-text p + p { margin-top: 16px; }
+  .about-text p { color: var(--text-2); font-size: 17px; }
+  .skills { display: grid; gap: 20px; }
+  .skills h3 { font-size: 14px; color: var(--muted); font-weight: 400; margin-bottom: 8px; letter-spacing: 0; }
+
+  /* Контакты */
+  .contact { background: var(--text); color: var(--bg); border-radius: 24px; padding: 64px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .contact h2 { color: var(--bg); }
+  .contact p { color: rgba(247,244,238,.7); margin-top: 12px; max-width: 32rem; }
+  .contact .btn-light { background: var(--bg); color: var(--text); }
+  .contact .btn-light:hover { background: #fff; }
+  .contact .btn-ghost { border-color: rgba(247,244,238,.24); color: var(--bg); }
+  .contact .btn-ghost:hover { border-color: rgba(247,244,238,.5); }
+  .contact .links { justify-content: flex-end; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+  .enter { opacity: 0; transform: translateY(8px); animation: enter 480ms var(--ease) forwards; }
+  .enter-2 { animation-delay: 60ms; } .enter-3 { animation-delay: 120ms; }
+  @keyframes enter { to { opacity: 1; transform: none; } }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1000px) {
+    .hero-grid, .flagship, .about-grid { grid-template-columns: 1fr; }
+    .phone { margin: 0 auto; }
+    .browser { border-left: 0; border-top: 1px solid var(--line); }
+    .grid-3, .services { grid-template-columns: 1fr 1fr; }
+    .process { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 40px; }
+    .contact .links { justify-content: flex-start; }
+    .nav ul { display: none; }
+    .nav .btn { margin-left: auto; }
+  }
+  @media (max-width: 600px) {
+    .container { width: calc(100% - 40px); }
+    section { padding: 64px 0; }
+    h2 { font-size: 30px; }
+    .hero { padding: 48px 0 80px; }
+    .phone { width: 100%; max-width: 340px; height: 640px; }
+    .grid-3, .services, .process { grid-template-columns: 1fr; }
+    .case-body { padding: 24px; }
+    .browser { padding: 16px 0 0 16px; }
+    .browser-win { min-height: 320px; }
+    .browser-view iframe { transform: scale(0.3); }
+    .contact { padding: 32px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .enter { animation: none; opacity: 1; transform: none; } .btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<header>
+  <nav class="container nav" aria-label="Основное меню">
+    <a href="#" class="logo" id="logo-name">Портфолио</a>
+    <ul>
+      <li><a href="#projects" data-roll>Проекты</a></li>
+      <li><a href="#services" data-roll>Чем помогаю</a></li>
+      <li><a href="#about" data-roll>Обо мне</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-dark btn-sm">Обсудить проект</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div>
+      <span class="status enter">Принимаю заказы</span>
+      <h1 id="hero-title" class="enter">Telegram-боты, мини-приложения и сайты <span>для малого бизнеса</span></h1>
+      <p class="lead enter enter-2" id="hero-lead">Делаю то, что приносит заявки: запись клиентов, приём заказов, уведомления владельцу, сбор данных в Excel. Мини-приложение на этой странице — настоящее, из моего портфолио: его можно потрогать.</p>
+      <div class="actions enter enter-2">
+        <a href="#contact" class="btn btn-dark">Обсудить проект</a>
+        <a href="#projects" class="btn btn-quiet">Смотреть проекты</a>
+      </div>
+    </div>
+    <div class="enter enter-3" style="position:relative">
+      <div class="phone"><iframe src="barber-cloud/webapp/index.html" title="Мини-приложение записи Barber Lab, демо" loading="eager"></iframe></div>
+      <p class="phone-cap"><span class="status">Мини-приложение · демо-режим</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <p class="label">Проекты</p>
+    <h2 id="projects-title">Всё работает вживую — можно открыть и проверить</h2>
+
+    <div class="projects">
+      <article class="case flagship">
+        <div class="case-body">
+          <span class="status">Работает · сайт + Telegram Serverless</span>
+          <h3>Barber Lab: онлайн-запись для барбершопа</h3>
+          <p>Связка из трёх частей: сайт с живым виджетом свободного времени, бот записи и мини-приложение в Telegram. Клиент выбирает услугу и слот, владелец сразу получает уведомление.</p>
+          <ul class="facts">
+            <li>Защита от двойной записи на уровне базы</li>
+            <li>Запись в чате или в мини-приложении в два касания, отмена там же</li>
+            <li>Админ: расписание на сегодня и завтра, рассылка клиентам</li>
+            <li>Хостинг бесплатный: бот и база живут на инфраструктуре Telegram</li>
+          </ul>
+          <div class="stack"><span>JavaScript</span><span>Telegram Bot API</span><span>Mini Apps</span><span>Serverless</span><span>SQLite</span><span>HTML/CSS</span></div>
+          <div class="links">
+            <a class="btn btn-dark btn-sm" href="landing/index.html" target="_blank" rel="noopener">Открыть сайт</a>
+            <a class="btn btn-quiet btn-sm" href="https://t.me/barberlab_demo_4821_bot" target="_blank" rel="noopener">Открыть бота</a>
+            <a class="btn btn-quiet btn-sm" data-code="barber-cloud" hidden>Код</a>
+          </div>
+        </div>
+        <div class="browser" aria-hidden="true">
+          <div class="browser-win">
+            <div class="browser-bar"><i></i><i></i><i></i><span>barber-lab · лендинг</span></div>
+            <div class="browser-view"><iframe src="landing/index.html" title="Лендинг Barber Lab" loading="lazy" tabindex="-1"></iframe></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-3">
+        <article class="case"><div class="case-body">
+          <span class="status">Работает · обновляется каждую неделю</span>
+          <h3>Парсер каталога в Excel</h3>
+          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам.</p>
+          <div class="stack"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span><span>GitHub Actions</span></div>
+          <div class="links">
+            <a class="btn btn-dark btn-sm" href="parser/books.xlsx" download>Скачать свежий отчёт</a>
+            <a class="btn btn-quiet btn-sm" data-code="parser" hidden>Код</a>
+          </div>
+        </div></article>
+
+        <article class="case"><div class="case-body">
+          <span class="status code">Код · Python</span>
+          <h3>Бот записи на aiogram</h3>
+          <p>Та же запись в барбершоп в классическом исполнении: Python, пошаговый диалог, SQLite. Покрыт тестом полного сценария, который гоняет настоящие апдейты без Telegram.</p>
+          <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>тесты</span></div>
+          <div class="links"><a class="btn btn-quiet btn-sm" data-code="bot" hidden>Код</a></div>
+        </div></article>
+
+        <article class="case"><div class="case-body">
+          <span class="status code">Код · Python</span>
+          <h3>Приём заявок с сайта</h3>
+          <p>Сервер для формы: проверка полей, ловушка для спам-ботов, лимит частоты, база, уведомление в Telegram и запись в Google Таблицу, выгрузка в CSV.</p>
+          <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>httpx</span><span>Google Sheets</span></div>
+          <div class="links"><a class="btn btn-quiet btn-sm" data-code="integration" hidden>Код</a></div>
+        </div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="services-title">
+  <div class="container">
+    <p class="label">Чем помогаю</p>
+    <h2 id="services-title">Задачи, которые закрываю под ключ</h2>
+    <div class="services">
+      <div class="service"><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p></div>
+      <div class="service"><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p></div>
+      <div class="service"><h3>Сайты и лендинги</h3><p>Быстрые адаптивные страницы, которые ведут к заявке, а не просто красиво выглядят.</p></div>
+      <div class="service"><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p></div>
+    </div>
+
+    <ol class="process" aria-label="Как я работаю">
+      <li><b>Задача</b><span>Созваниваемся, фиксирую, что именно должно получиться</span></li>
+      <li><b>Прототип</b><span>Показываю рабочую версию, а не картинку</span></li>
+      <li><b>Правки</b><span>Дорабатываю по вашим замечаниям</span></li>
+      <li><b>Запуск</b><span>Размещаю, подключаю, проверяю на живых данных</span></li>
+      <li><b>Передача</b><span>Инструкция и доступы — всё остаётся у вас</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-text">
+      <p class="label">Обо мне</p>
+      <h2 id="about-title" style="margin-bottom:24px">Разработчик-фрилансер</h2>
+      <div id="about-body"></div>
+    </div>
+    <div class="skills">
+      <div><h3>Языки и основа</h3><div class="stack"><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span></div></div>
+      <div><h3>Telegram</h3><div class="stack"><span>Bot API</span><span>aiogram 3</span><span>Mini Apps</span><span>Serverless</span><span>Stars</span></div></div>
+      <div><h3>Бэкенд и данные</h3><div class="stack"><span>FastAPI</span><span>SQLite</span><span>Google Sheets API</span><span>парсинг</span><span>Excel</span></div></div>
+      <div><h3>Инструменты</h3><div class="stack"><span>Git</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Claude Code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title" style="padding-top:0">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <h2 id="contact-title">Расскажите о задаче</h2>
+        <p>Отвечу в течение дня: что можно сделать, как это будет работать и что понадобится от вас.</p>
+      </div>
+      <div class="links" id="contact-links"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span id="footer-name"></span>
+    <span>Сайт размещён бесплатно на GitHub Pages, боты — на Telegram Serverless</span>
+  </div>
+</footer>
+
+<script>
+  // ===== Данные о владельце портфолио. Заполняется один раз — остальное подстроится само. =====
+  const PROFILE = {
+    name: "Армен Григорян", // имя для шапки и подписи
+    about: [],           // абзацы «Обо мне»
+    telegram: "koko4252", // username без @
+    email: "",
+    github: "https://github.com/w29ww/w29ww.github.io", // репозиторий с кодом проектов
+  };
+
+  const $ = (id) => document.getElementById(id);
+  if (PROFILE.name) { $("logo-name").textContent = PROFILE.name; $("about-title").textContent = PROFILE.name; $("footer-name").textContent = PROFILE.name; document.title = `${PROFILE.name} — Telegram-боты, мини-приложения и сайты`; }
+  $("about-body").innerHTML = (PROFILE.about.length ? PROFILE.about : [
+    "Делаю Telegram-ботов, мини-приложения и сайты для малого бизнеса. Работаю с современными ИИ-инструментами разработки, поэтому быстро довожу идею до рабочей версии — и проверяю её руками, прежде чем отдать.",
+  ]).map((p) => `<p>${p}</p>`).join("");
+  const links = [];
+  if (PROFILE.telegram) links.push(`<a class="btn btn-light" href="https://t.me/${PROFILE.telegram}" target="_blank" rel="noopener">Написать в Telegram</a>`);
+  if (PROFILE.email) links.push(`<a class="btn btn-ghost" href="mailto:${PROFILE.email}">${PROFILE.email}</a>`);
+  if (PROFILE.github) links.push(`<a class="btn btn-ghost" href="${PROFILE.github.replace(/\/[^/]+$/, "")}" target="_blank" rel="noopener">GitHub</a>`);
+  $("contact-links").innerHTML = links.join("");
+  if (PROFILE.github) document.querySelectorAll("[data-code]").forEach((a) => {
+    a.href = `${PROFILE.github}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+  });
+
+  // Roll links (по мотивам DesignBookmark Motion) — без пружинного движка, на CSS-переходах с задержкой по буквам
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-roll]").forEach((link) => {
+    const word = link.textContent; link.setAttribute("aria-label", word); link.textContent = "";
+    const wrap = document.createElement("span"); wrap.className = "roll"; wrap.setAttribute("aria-hidden", "true");
+    const inners = [...word].map((ch, k) => {
+      const c = document.createElement("span"); c.className = "ch";
+      c.innerHTML = '<span class="in"><i></i><i></i></span>'; c.querySelectorAll("i").forEach((i) => (i.textContent = ch));
+      const inner = c.firstChild;
+      if (!reduce) inner.style.transition = `transform 320ms cubic-bezier(0.22, 1, 0.36, 1) ${k * 25}ms`;
+      wrap.appendChild(c); return inner;
+    });
+    link.appendChild(wrap);
+    const set = (on) => inners.forEach((i) => (i.style.transform = on ? "translateY(-50%)" : ""));
+    ["pointerenter", "focus"].forEach((e) => link.addEventListener(e, () => set(true)));
+    ["pointerleave", "blur"].forEach((e) => link.addEventListener(e, () => set(false)));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Мини-приложение — обычный HTML без сборки, раздаётся из папки webapp
+  "static": {
+    "source": "webapp",
+    "headers": [{ "path": "/*", "set": { "Referrer-Policy": "no-referrer" } }]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "barber-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Barber Lab: бот записи и мини-приложение на Telegram Serverless",
+  "scripts": {
+    "deploy": "tgcloud push",
+    "migrate": "tgcloud migrate",
+    "status": "tgcloud status"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "latest"
+  }
+}

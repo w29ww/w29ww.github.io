@@ -1,0 +1,31 @@
+# Раз в неделю GitHub бесплатно запускает парсер и кладёт свежий Excel в репозиторий —
+# на сайте-портфолио по ссылке всегда актуальный отчёт. Можно запустить и вручную (Run workflow).
+name: Weekly parser report
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # каждый понедельник в 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 openpyxl
+      - name: Run parser
+        working-directory: parser
+        run: python parser.py --out books.xlsx --delay 0.3
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parser/books.xlsx
+          git diff --cached --quiet || git commit -m "Обновлён отчёт парсера"
+          git push

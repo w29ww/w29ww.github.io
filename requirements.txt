@@ -1,0 +1,9 @@
+aiogram>=3.34,<4
+fastapi>=0.165
+uvicorn[standard]>=0.55
+httpx>=0.29
+requests>=2.34
+beautifulsoup4>=4.15
+openpyxl>=3.1
+python-dotenv>=1.2
+gspread>=6.2

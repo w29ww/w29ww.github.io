@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.log
+node_modules/
+.tgcloud/
+.tgcloud-token
+barber-cloud/tgcloud/lib/private.js
+# ключи Google сервисного аккаунта
+*credentials*.json
+service_account*.json

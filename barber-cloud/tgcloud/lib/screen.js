@@ -1,0 +1,40 @@
+// «Экраны» бота: баннер сверху, текст и кнопки под ним.
+// Переходы редактируют то же сообщение (editMessageMedia) — бот ощущается как приложение.
+import { api, BotApiError } from 'sdk';
+import { MINI_APP_URL } from './config.js';
+
+const VERSION = 3; // поднимать при перерисовке баннеров, чтобы Telegram не брал старую копию из кэша
+
+export function bannerMedia(key, caption) {
+  const animated = key === 'welcome';
+  return {
+    type: animated ? 'animation' : 'photo',
+    media: `${MINI_APP_URL}banners/${key}.${animated ? 'gif' : 'jpg'}?v=${VERSION}`,
+    caption,
+    parse_mode: 'HTML',
+  };
+}
+
+// Новый экран отдельным сообщением
+export async function show(chatId, key, caption, reply_markup) {
+  const m = bannerMedia(key, caption);
+  const params = { chat_id: chatId, caption, parse_mode: 'HTML', reply_markup };
+  return m.type === 'animation'
+    ? api.sendAnimation({ ...params, animation: m.media })
+    : api.sendPhoto({ ...params, photo: m.media });
+}
+
+// Сменить экран в существующем сообщении. Старые текстовые сообщения редактировать в фото нельзя —
+// тогда показываем новый экран.
+export async function swap(msg, key, caption, reply_markup) {
+  if (!msg.photo && !msg.animation) return show(msg.chat.id, key, caption, reply_markup);
+  try {
+    return await api.editMessageMedia({
+      chat_id: msg.chat.id, message_id: msg.message_id, media: bannerMedia(key, caption), reply_markup,
+    });
+  } catch (e) {
+    if (e instanceof BotApiError && /not modified/i.test(e.description ?? '')) return null;
+    if (e instanceof BotApiError) return show(msg.chat.id, key, caption, reply_markup);
+    throw e;
+  }
+}
