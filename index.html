@@ -11,6 +11,8 @@
   (() => { let t = null; try { t = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; })();
 </script>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/kit.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -246,6 +248,8 @@
   footer { padding: 48px 0; color: var(--muted); font-size: 14px; }
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 
+  .work.refilter { animation: refilter 520ms var(--ease) both; animation-delay: calc(var(--k, 0) * 45ms); }
+  @keyframes refilter { from { opacity: 0; transform: translateY(14px) scale(.985); } }
   .enter { opacity: 0; transform: translateY(8px); animation: enter 480ms var(--ease) forwards; }
   .enter-2 { animation-delay: 60ms; } .enter-3 { animation-delay: 120ms; }
   @keyframes enter { to { opacity: 1; transform: none; } }
@@ -326,7 +330,7 @@
     </div>
 
     <div class="me">
-      <div class="me-text">
+      <div class="me-text" data-reveal>
         <p class="label">Обо мне</p>
         <h2>Привет, я Армен</h2>
         <p>Разработчик-фрилансер. Делаю Telegram-ботов, мини-приложения и сайты для малого бизнеса — барбершопов, кофеен, студий, школ и мастерских.</p>
@@ -334,13 +338,13 @@
         <p>Хостинг подбираю бесплатный там, где это возможно: сайты — на GitHub Pages, боты и их база — на Telegram Serverless. Платить за сервер каждый месяц не придётся.</p>
       </div>
       <div>
-        <div class="numbers">
+        <div class="numbers" data-reveal-group="90">
           <div><b><span class="odo" id="odo-works" aria-label="11"></span></b><span>проектов в портфолио</span></div>
           <div><b>0 ₽</b><span>в месяц за хостинг ботов</span></div>
           <div><b>1 день</b><span>на ответ по заявке</span></div>
           <div><b>100%</b><span>код и доступы остаются у вас</span></div>
         </div>
-        <div class="skills">
+        <div class="skills" data-reveal-group="90">
           <div><h3>Языки и основа</h3><div class="stack"><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span></div></div>
           <div><h3>Telegram</h3><div class="stack"><span>Bot API</span><span>aiogram 3</span><span>Mini Apps</span><span>Serverless</span><span>Stars</span></div></div>
           <div><h3>Бэкенд и данные</h3><div class="stack"><span>FastAPI</span><span>SQLite</span><span>Google Sheets API</span><span>парсинг</span><span>Excel</span></div></div>
@@ -349,17 +353,17 @@
       </div>
     </div>
 
-    <div class="do-head">
+    <div class="do-head" data-reveal>
       <div><p class="label">Что я делаю</p><h2>Чем могу помочь бизнесу</h2></div>
       <p class="lead" style="max-width:26rem">Берусь за задачу целиком: от первого созвона до запуска и инструкции, как всем пользоваться.</p>
     </div>
-    <div class="services">
+    <div class="services" data-reveal-group="90">
       <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-4 16-8-6.5M21 4 9 13.5V19l3-3.5"/></svg><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p><span class="eg">Barber Lab, бот заявок</span></div>
       <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p><span class="eg">запись в два касания</span></div>
       <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg><h3>Сайты и лендинги</h3><p>Адаптивные страницы с одной целью: чтобы посетитель оставил заявку.</p><span class="eg">7 сайтов в портфолио</span></div>
       <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p><span class="eg">каталог → Excel каждую неделю</span></div>
     </div>
-    <ol class="process" aria-label="Как я работаю">
+    <ol class="process" aria-label="Как я работаю" data-reveal-group="70">
       <li><b>Задача</b><span>Созваниваемся, фиксирую, что именно должно получиться</span></li>
       <li><b>Прототип</b><span>Показываю рабочую версию, а не картинку</span></li>
       <li><b>Правки</b><span>Дорабатываю по вашим замечаниям</span></li>
@@ -372,7 +376,7 @@
 <!-- ===================== МОИ ПРОЕКТЫ ===================== -->
 <section id="projects" class="block" aria-labelledby="projects-title">
   <div class="container">
-    <div class="proj-head">
+    <div class="proj-head" data-reveal>
       <div>
         <p class="label">Мои проекты</p>
         <h2 id="projects-title">Всё можно открыть и проверить</h2>
@@ -387,7 +391,7 @@
       </div>
     </div>
 
-    <div class="works" id="works">
+    <div class="works" id="works" data-reveal-group="70">
       <article class="work big" data-kind="site bot">
         <div class="media"><img src="landing/cover.jpg" alt="Первый экран сайта Barber Lab" loading="lazy" width="1200" height="750"></div>
         <div class="work-body">
@@ -551,7 +555,7 @@
 <!-- ===================== СВЯЗЬ СО МНОЙ ===================== -->
 <section id="contact" class="block" aria-labelledby="contact-title" style="padding-bottom:0">
   <div class="container">
-    <div class="contact">
+    <div class="contact" data-reveal="scale">
       <div>
         <p class="label">Связь со мной</p>
         <h2 id="contact-title">Расскажите о задаче</h2>
@@ -573,7 +577,7 @@
         </div>
         <span class="status">Отвечу в течение дня</span>
       </div>
-      <ol class="steps" aria-label="Как проходит первый контакт">
+      <ol class="steps" aria-label="Как проходит первый контакт" data-reveal-group="110">
         <li><div><b>Пишете боту</b><span>Пара фраз о задаче — этого достаточно, чтобы начать.</span></div></li>
         <li><div><b>Задаю вопросы</b><span>Уточняю детали и предлагаю, как это лучше сделать.</span></div></li>
         <li><div><b>Называю срок и цену</b><span>Фиксируем, что получится в итоге, и я берусь за работу.</span></div></li>
@@ -650,12 +654,19 @@
       btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       movePill(seg, b);
       const f = b.dataset.f;
-      works.forEach((w) => { w.hidden = !(f === "all" || w.dataset.kind.split(" ").includes(f)); });
+      let k = 0;
+      works.forEach((w) => {
+        const show = f === "all" || w.dataset.kind.split(" ").includes(f);
+        w.hidden = !show;
+        // показанные карточки коротко «въезжают» по очереди — фильтр ощущается, а не просто мигает
+        if (show && b !== apply.last) { w.classList.remove("refilter"); void w.offsetWidth; w.style.setProperty("--k", k++); w.classList.add("refilter"); }
+      });
+      apply.last = b;
     };
     btns.forEach((b) => b.addEventListener("click", () => apply(b)));
     addEventListener("resize", () => movePill(seg, btns.find((b) => b.getAttribute("aria-pressed") === "true")));
     document.fonts?.ready.then(() => movePill(seg, btns.find((b) => b.getAttribute("aria-pressed") === "true")));
-    movePill(seg, btns[0]);
+    movePill(seg, btns[0]); apply.last = btns[0];
   })();
 
   // ===== Word Roll в заголовке =====

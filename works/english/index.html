@@ -8,11 +8,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%23ffd23f'/><path d='M8 10h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z' fill='%231b1b3a'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kit.css">
+<script src="../../assets/kit.js"></script>
 <style>
   /* Направление: дружелюбно и бодро, как разговорный клуб. Мир — жёлтые стикеры, облачка реплик, толстый маркер.
      Фирменная деталь — плашки-облачка с тёмной обводкой и сдвинутой тенью, как наклейки на тетради. */
   :root { --yellow: #ffd23f; --cream: #fff8e1; --ink: #1b1b3a; --ink-2: #44446a; --muted: #6e6e8f; --coral: #ff6b4a; --mint: #7ee0c3; --white: #fff;
-          --display: "Rubik", system-ui, sans-serif; --sans: "Nunito", system-ui, sans-serif; --ease: cubic-bezier(0.34, 1.4, 0.64, 1); }
+          --display: "Rubik", system-ui, sans-serif; --sans: "Nunito", system-ui, sans-serif; --ease: cubic-bezier(0.34, 1.4, 0.64, 1);
+          --kit-bg: #fff; --kit-fg: #1b1b3a; --kit-muted: #44446a; --kit-line: #1b1b3a; --kit-hover: #fff8e1; --kit-accent: #ff6b4a; --kit-on-accent: #fff; --kit-danger: #ff6b4a;
+          --kit-radius: 24px; --kit-item-radius: 14px; --kit-shadow: 6px 6px 0 #1b1b3a; --kit-backdrop: rgba(27,27,58,.4);
+          --kit-font: "Nunito", system-ui, sans-serif; --kit-title-font: "Rubik", system-ui, sans-serif; --kit-title-weight: 800; --kit-title-size: 28px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -101,6 +106,40 @@
     .nav a:not(.logo):not(.btn) { display: none; }
     section { padding: 64px 0; }
   }
+  /* ===== Движение: бодро, как наклейки — с небольшим перелётом пружины ===== */
+  .kit-dialog { border: 2.5px solid var(--ink); }
+  .kit-btn { border: 2.5px solid var(--ink) !important; font-family: var(--display) !important; }
+  .kit-btn.primary { box-shadow: 3px 3px 0 var(--ink); }
+  .hero h1 .hl { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 0% 100%; transition: background-size 700ms cubic-bezier(.22,1,.36,1) 650ms; }
+  .hero h1.kit-in .hl { background-size: 100% 100%; }
+  .bubbles span { animation: floaty 5s ease-in-out infinite; }
+  .bubbles span:nth-child(2) { animation-delay: -1.6s; }
+  .bubbles span:nth-child(3) { animation-delay: -3.2s; }
+  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+  .quiz .tag { animation: wiggle 4s ease-in-out 1.5s infinite; transform-origin: 20% 100%; }
+  @keyframes wiggle { 0%, 88%, 100% { rotate: 0deg; } 92% { rotate: -6deg; } 96% { rotate: 4deg; } }
+  .progress i { position: relative; overflow: hidden; }
+  .progress i.on { background: #efe6c7; }
+  .progress i.on::after { content: ""; position: absolute; inset: 0; background: var(--ink); border-radius: inherit; transform-origin: left; animation: fill 500ms cubic-bezier(.22,1,.36,1) both; }
+  .progress i.on.old::after { animation: none; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  .q.in { animation: q-in 450ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes q-in { from { opacity: 0; transform: translateX(24px); } }
+  .opts.in button { animation: opt-in 500ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+  @keyframes opt-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+  .opts button.right { animation: pop 420ms var(--ease) both !important; }
+  .opts button.wrong { animation: shake 420ms ease both !important; }
+  @keyframes pop { 40% { transform: scale(1.04) rotate(-1deg); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  .result .lvl { display: inline-block; animation: stamp 700ms var(--ease) both; }
+  @keyframes stamp { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } 60% { opacity: 1; } }
+  .result p, .result .row { animation: q-in 500ms cubic-bezier(.22,1,.36,1) both 250ms; }
+  .lv.is-match { animation: match 700ms var(--ease) both; }
+  @keyframes match { 0% { transform: none; } 40% { transform: translateY(-10px) rotate(-2deg); } 100% { transform: none; } }
+  .how-grid div { transition: transform 300ms var(--ease), background-color 300ms; }
+  .how-grid div:hover { transform: translateY(-6px); background: rgba(255,248,225,.06); }
+  .plan { transition: transform 200ms var(--ease), box-shadow 200ms var(--ease); }
+  .plan:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -114,13 +153,13 @@
 <main>
 <div class="wrap hero">
   <div>
-    <h1>Заговорите <span class="nw">по-английски</span> <span class="hl">с первого урока</span></h1>
-    <p class="lead">Группы до 6 человек, где каждый говорит минимум 20 минут за занятие. Грамматику учим на живых диалогах, а не на таблицах.</p>
-    <div class="row"><a href="#quiz" class="btn btn-coral">Узнать свой уровень</a><a href="#price" class="btn btn-white">Цены</a></div>
-    <div class="bubbles" aria-hidden="true"><span>How are you?</span><span>I'm good, thanks!</span><span>Let's talk</span></div>
+    <h1 data-words>Заговорите <span class="nw">по-английски</span> <span class="hl">с первого урока</span></h1>
+    <p class="lead" data-reveal data-delay="350">Группы до 6 человек, где каждый говорит минимум 20 минут за занятие. Грамматику учим на живых диалогах, а не на таблицах.</p>
+    <div class="row" data-reveal data-delay="450"><a href="#quiz" class="btn btn-coral">Узнать свой уровень</a><a href="#price" class="btn btn-white">Цены</a></div>
+    <div class="bubbles" aria-hidden="true" data-reveal-group="140"><span>How are you?</span><span>I'm good, thanks!</span><span>Let's talk</span></div>
   </div>
 
-  <div class="sticker quiz" id="quiz" aria-live="polite">
+  <div class="sticker quiz" id="quiz" aria-live="polite" data-reveal="scale" data-delay="200">
     <span class="tag">Тест за минуту</span>
     <div id="quizBody"></div>
   </div>
@@ -128,15 +167,15 @@
 
 <section id="levels" style="padding-top:24px">
   <div class="wrap">
-    <div class="head"><h2>Уровни и курсы</h2><p>Каждый курс — 3 месяца, 2 занятия в неделю по 90 минут. В конце — разговорный экзамен с носителем.</p></div>
-    <div class="levels" id="levelList"></div>
+    <div class="head" data-reveal><h2>Уровни и курсы</h2><p>Каждый курс — 3 месяца, 2 занятия в неделю по 90 минут. В конце — разговорный экзамен с носителем.</p></div>
+    <div class="levels" id="levelList" data-reveal-group="80"></div>
   </div>
 </section>
 
 <section class="how" id="how">
   <div class="wrap">
-    <div class="head"><h2>Как проходит занятие</h2><p>90 минут, из них 60 — вы говорите.</p></div>
-    <div class="how-grid">
+    <div class="head" data-reveal><h2>Как проходит занятие</h2><p>90 минут, из них 60 — вы говорите.</p></div>
+    <div class="how-grid" data-reveal-group="120">
       <div><b>15 минут</b><h3>Разминка</h3><p>Small talk в парах: как прошла неделя, что посмотрели, куда собираетесь.</p></div>
       <div><b>45 минут</b><h3>Тема урока</h3><p>Новая грамматика и слова сразу в диалогах и ролевых играх: кафе, собеседование, путешествие.</p></div>
       <div><b>30 минут</b><h3>Разговорный клуб</h3><p>Обсуждаем видео или статью. Преподаватель записывает ошибки и разбирает их в конце.</p></div>
@@ -146,10 +185,10 @@
 
 <section id="price">
   <div class="wrap">
-    <div class="head"><h2>Цены</h2><p>Первое занятие бесплатно — чтобы понять, подходит ли вам группа.</p></div>
-    <div class="price">
-      <div class="sticker plan"><h3>Группа</h3><div class="num">6 400 ₽ <small>/ месяц</small></div><ul><li>8 занятий по 90 минут</li><li>до 6 человек в группе</li><li>разговорный клуб по пятницам</li></ul><a href="#quiz" class="btn btn-white">Записаться</a></div>
-      <div class="sticker plan hot"><h3>Индивидуально</h3><div class="num">1 900 ₽ <small>/ занятие</small></div><ul><li>60 минут один на один</li><li>программа под вашу цель</li><li>гибкое расписание</li></ul><a href="#quiz" class="btn btn-white">Записаться</a></div>
+    <div class="head" data-reveal><h2>Цены</h2><p>Первое занятие бесплатно — чтобы понять, подходит ли вам группа.</p></div>
+    <div class="price" data-reveal-group="140">
+      <div class="sticker plan"><h3>Группа</h3><div class="num">6 400 ₽ <small>/ месяц</small></div><ul><li>8 занятий по 90 минут</li><li>до 6 человек в группе</li><li>разговорный клуб по пятницам</li></ul><button type="button" class="btn btn-white" data-plan>Записаться</button></div>
+      <div class="sticker plan hot"><h3>Индивидуально</h3><div class="num">1 900 ₽ <small>/ занятие</small></div><ul><li>60 минут один на один</li><li>программа под вашу цель</li><li>гибкое расписание</li></ul><button type="button" class="btn btn-white" data-plan>Записаться</button></div>
     </div>
   </div>
 </section>
@@ -174,11 +213,12 @@
   const RES = ["A1", "A2", "B1", "B2", "C1"];
   const $ = (id) => document.getElementById(id);
   let step = 0, score = 0;
-  function bar() { return `<div class="progress">${QUIZ.map((_, i) => `<i class="${i < step ? "on" : ""}"></i>`).join("")}</div>`; }
+  // заполненные раньше деления не анимируем заново — «наливается» только новое
+  function bar() { return `<div class="progress">${QUIZ.map((_, i) => `<i class="${i < step ? "on" : ""}${i < step - 1 ? " old" : ""}"></i>`).join("")}</div>`; }
   function show() {
     if (step < QUIZ.length) {
       const [q, opts] = QUIZ[step];
-      $("quizBody").innerHTML = `${bar()}<p class="q">${q}</p><div class="opts">${opts.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div>`;
+      $("quizBody").innerHTML = `${bar()}<p class="q in">${q}</p><div class="opts in">${opts.map((o, i) => `<button type="button" data-i="${i}" style="--i:${i}">${o}</button>`).join("")}</div>`;
     } else {
       const lvl = RES[score];
       const name = LEVELS[score][1];
@@ -194,12 +234,21 @@
     if (!ok) b.parentElement.children[QUIZ[step][2]].classList.add("right");
     if (ok) score++;
     b.parentElement.querySelectorAll("button").forEach((x) => (x.disabled = true));
-    setTimeout(() => { step++; show(); }, 650);
+    setTimeout(() => { step++; show(); }, 800);
   });
   function mark(lvl) {
     $("levelList").innerHTML = LEVELS.map(([c, n, d, s]) => `<article class="sticker lv${c === lvl ? " is-match" : ""}"><b>${c}</b><h3>${n}</h3><p>${d}</p><small>${c === lvl ? "Ваш уровень · " : ""}${s}</small></article>`).join("");
   }
   mark(); show();
+
+  // «Записаться» — своё окно вместо перехода: короткое подтверждение и тост
+  document.querySelectorAll("[data-plan]").forEach((btn) => btn.addEventListener("click", async () => {
+    const plan = btn.closest(".plan"), name = plan.querySelector("h3").textContent, price = plan.querySelector(".num").firstChild.textContent.trim();
+    const lvl = document.querySelector(".lv.is-match b");
+    const ok = await kit.confirm({ title: "Пробное занятие бесплатно", text: "Администратор напишет в течение часа и подберёт время. Это демо — заявка никуда не уходит.",
+      detail: `<b>${name}</b>${price}${lvl ? " · уровень " + lvl.textContent : ""}`, ok: "Записаться", cancel: "Позже" });
+    if (ok) kit.toast("Заявка отправлена — ждите сообщения");
+  }));
 </script>
 </body>
 </html>

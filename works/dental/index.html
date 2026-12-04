@@ -8,11 +8,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%230f766e'/><path d='M10 9c3-2 5 0 6 0s3-2 6 0c3 2 1 8 0 11s-1 5-2 5-2-5-4-5-3 5-4 5-1-2-2-5-3-9 0-11z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kit.css">
+<script src="../../assets/kit.js"></script>
 <style>
   /* Направление: спокойный, аккуратный, понятный. Мир — светлый кабинет: белые стены, мятный халат, стекло.
      Фирменная деталь — тонкая «белая линия» под заголовками и выбранными пунктами, как отметка на снимке. */
   :root { --bg: #ffffff; --soft: #eef7f5; --soft-2: #dff0ec; --text: #0f1f1d; --text-2: #4b5d5a; --muted: #6b7c79; --line: rgba(15,31,29,.09);
-          --teal: #0f766e; --teal-2: #115e59; --sans: "Commissioner", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+          --teal: #0f766e; --teal-2: #115e59; --sans: "Commissioner", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+          --kit-bg: #ffffff; --kit-fg: #0f1f1d; --kit-muted: #4b5d5a; --kit-line: rgba(15,31,29,.09); --kit-hover: #eef7f5; --kit-accent: #0f766e; --kit-on-accent: #fff;
+          --kit-radius: 20px; --kit-item-radius: 12px; --kit-font: "Commissioner", system-ui, sans-serif; --kit-title-weight: 500; --kit-title-size: 22px;
+          --kit-shadow: 0 24px 60px rgba(15,31,29,.16), 0 2px 8px rgba(15,31,29,.06); --kit-backdrop: rgba(15,31,29,.3); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -40,7 +45,24 @@
 
   .hero { padding: 72px 0 96px; display: grid; grid-template-columns: 1fr 500px; gap: 56px; align-items: center; }
   .hero h1 { font-size: clamp(44px, 5.4vw, 68px); }
-  .underline { background: linear-gradient(var(--teal), var(--teal)) 0 100% / 100% 3px no-repeat; padding-bottom: 4px; }
+  .underline { background: linear-gradient(var(--teal), var(--teal)) 0 100% / 0% 3px no-repeat; padding-bottom: 4px; transition: background-size 900ms var(--ease) 700ms; }
+  h1.kit-in .underline { background-size: 100% 3px; }
+  .chips button, .doc, .slots button { transition: box-shadow 200ms var(--ease), color 200ms var(--ease), background-color 200ms var(--ease), transform 120ms var(--ease) !important; }
+  .chips button:hover, .slots button:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 1px var(--teal); }
+  .doc:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px rgba(15,118,110,.4); }
+  .chips button:active, .doc:active, .slots button:active { transform: scale(.97); }
+  .slots button[aria-pressed="true"], .chips button[aria-pressed="true"], .doc[aria-pressed="true"] { animation: pick 380ms var(--spring); }
+  @keyframes pick { 40% { transform: scale(1.04); } }
+  .anim > * { animation: item-in 420ms var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
+  @keyframes item-in { from { opacity: 0; transform: translateY(6px); } }
+  .doc i { transition: background-color 200ms, color 200ms; }
+  .doc[aria-pressed="true"] i { background: var(--teal); color: #fff; }
+  details p { animation: none; }
+  details[open] p { animation: faq 420ms var(--ease); }
+  @keyframes faq { from { opacity: 0; transform: translateY(-6px); } }
+  .prices li { transition: padding 300ms var(--ease), background-color 200ms; }
+  .prices li:hover { padding-inline: 12px; background: var(--soft); }
+  .flow li { transition: transform 400ms var(--spring); } .flow li:hover { transform: translateY(-4px); }
   .hero .lead { color: var(--text-2); font-size: 19px; max-width: 32rem; margin: 24px 0 32px; }
   .hero .row { display: flex; gap: 10px; flex-wrap: wrap; }
   .points { list-style: none; display: flex; gap: 28px; margin-top: 40px; color: var(--text-2); font-size: 15px; flex-wrap: wrap; }
@@ -118,18 +140,18 @@
 <main>
 <div class="wrap hero">
   <div>
-    <p class="eyebrow">Стоматология на Набережной, 8</p>
-    <h1>Лечим зубы <span class="underline">без спешки</span> и сюрпризов в чеке</h1>
-    <p class="lead">До начала лечения врач составляет план с ценой каждого этапа. Вы выбираете, что делать сейчас, а что — потом.</p>
-    <div class="row"><a href="#book" class="btn btn-teal">Записаться на осмотр</a><a href="#prices" class="btn btn-soft">Цены</a></div>
-    <ul class="points">
+    <p class="eyebrow" data-reveal="fade">Стоматология на Набережной, 8</p>
+    <h1 data-words>Лечим зубы <span class="underline">без спешки</span> и сюрпризов в чеке</h1>
+    <p class="lead" data-reveal data-delay="300">До начала лечения врач составляет план с ценой каждого этапа. Вы выбираете, что делать сейчас, а что — потом.</p>
+    <div class="row" data-reveal data-delay="400"><a href="#book" class="btn btn-teal">Записаться на осмотр</a><a href="#prices" class="btn btn-soft">Цены</a></div>
+    <ul class="points" data-reveal-group="90">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>План лечения с ценой</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Работаем до 21:00</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Детский приём</li>
     </ul>
   </div>
 
-  <div class="book" id="book" aria-labelledby="book-title">
+  <div class="book" id="book" aria-labelledby="book-title" data-reveal="scale" data-delay="200">
     <h2 id="book-title">Запись к врачу</h2>
     <p class="step-t">Что беспокоит</p>
     <div class="chips" id="svc"></div>
@@ -145,8 +167,8 @@
 
 <section id="prices" style="padding-top:24px">
   <div class="wrap">
-    <div class="head"><h2>Цены</h2><p>Итоговую сумму врач называет после осмотра и снимка — до начала лечения, письменно.</p></div>
-    <ul class="prices">
+    <div class="head" data-reveal><h2>Цены</h2><p>Итоговую сумму врач называет после осмотра и снимка — до начала лечения, письменно.</p></div>
+    <ul class="prices" data-reveal-group="80">
       <li><div><b>Осмотр и план лечения</b><small>консультация, снимок, план с ценами</small></div><span>1 500 ₽</span></li>
       <li><div><b>Профессиональная чистка</b><small>ультразвук, полировка, фторирование</small></div><span>от 4 900 ₽</span></li>
       <li><div><b>Лечение кариеса</b><small>с анестезией, пломба светового отверждения</small></div><span>от 5 500 ₽</span></li>
@@ -157,8 +179,8 @@
 
 <section class="first" id="first">
   <div class="wrap">
-    <div class="head"><h2>Как проходит первый визит</h2><p>Около 40 минут. Ничего не лечим без вашего согласия.</p></div>
-    <ol class="flow">
+    <div class="head" data-reveal><h2>Как проходит первый визит</h2><p>Около 40 минут. Ничего не лечим без вашего согласия.</p></div>
+    <ol class="flow" data-reveal-group="110">
       <li><b>Знакомство</b><p>Врач расспрашивает, что беспокоит, и смотрит полость рта.</p></li>
       <li><b>Снимок</b><p>Делаем панорамный снимок прямо в кабинете.</p></li>
       <li><b>План</b><p>Получаете план лечения: этапы, сроки, цена каждого шага.</p></li>
@@ -169,7 +191,7 @@
 
 <section id="faq">
   <div class="wrap faq">
-    <p class="eyebrow">Вопросы</p>
+    <p class="eyebrow" data-reveal>Вопросы</p>
     <details open><summary>Больно ли лечить зубы?</summary><p>Перед лечением делаем анестезию. Если вы боитесь уколов, сначала наносим обезболивающий гель.</p></details>
     <details><summary>Можно ли прийти с ребёнком?</summary><p>Да, детский врач принимает по будням с 10 до 18. Первый визит — знакомство, без лечения.</p></details>
     <details><summary>Что если цена изменится в процессе?</summary><p>Цена из плана фиксирована. Если по ходу понадобится дополнительный этап, врач остановится и согласует его с вами.</p></details>
@@ -185,23 +207,38 @@
   const S = { svc: "check", doc: 0, slot: null };
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => n.toLocaleString("ru-RU").replace(/ /g, " ");
-  function render() {
+  let shownPrice = null;
+  function tweenPrice(el, to, prefix) {
+    const from = shownPrice ?? to; shownPrice = to;
+    const t0 = performance.now();
+    const step = (now) => { const p = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmt(Math.round(from + (to - from) * e)) + " ₽"; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function render(anim) {
     $("svc").innerHTML = SVC.map(([c, n]) => `<button type="button" data-c="${c}" aria-pressed="${c === S.svc}">${n}</button>`).join("");
     const docs = DOCS.map((d, i) => [d, i]).filter(([d]) => d[4].includes(S.svc));
     if (!docs.some(([, i]) => i === S.doc)) { S.doc = docs[0][1]; S.slot = null; }
-    $("docs").innerHTML = docs.map(([d, i]) => `<button type="button" class="doc" data-i="${i}" aria-pressed="${i === S.doc}"><i aria-hidden="true">${d[0]}</i><span><b>${d[1]}</b><small>${d[2]}</small></span><span class="exp">${d[3]}</span></button>`).join("");
+    $("docs").innerHTML = docs.map(([d, i], k) => `<button type="button" class="doc" style="--i:${k}" data-i="${i}" aria-pressed="${i === S.doc}"><i aria-hidden="true">${d[0]}</i><span><b>${d[1]}</b><small>${d[2]}</small></span><span class="exp">${d[3]}</span></button>`).join("");
     const times = ["09:00", "10:30", "12:00", "14:30", "16:00", "17:30", "19:00", "20:00"].filter((_, k) => (k + S.doc) % 4 !== 0);
     if (!times.includes(S.slot)) S.slot = times[0];
-    $("slots").innerHTML = times.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === S.slot}">${t}</button>`).join("");
+    $("slots").classList.toggle("anim", anim === "slots" || anim === "all");
+    $("docs").classList.toggle("anim", anim === "all");
+    $("slots").innerHTML = times.map((t, i) => `<button type="button" style="--i:${i}" data-t="${t}" aria-pressed="${t === S.slot}">${t}</button>`).join("");
     const svc = SVC.find((x) => x[0] === S.svc);
     $("sum").innerHTML = `<b>${svc[1]} · ${DOCS[S.doc][1]}</b>завтра в ${S.slot}`;
-    $("price").textContent = (svc[0] === "check" ? "" : "от ") + fmt(svc[2]) + " ₽";
+    tweenPrice($("price"), svc[2], svc[0] === "check" ? "" : "от ");
     $("go").textContent = `Записаться на ${S.slot}`;
   }
-  $("svc").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.svc = b.dataset.c; render(); } });
-  $("docs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.doc = +b.dataset.i; render(); } });
-  $("slots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.slot = b.dataset.t; render(); } });
-  $("go").addEventListener("click", () => { $("ok").textContent = `Записали: ${DOCS[S.doc][1]}, завтра в ${S.slot}. Подтверждение придёт по СМС (демо).`; });
+  $("svc").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.c !== S.svc) { S.svc = b.dataset.c; render("all"); } });
+  $("docs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && +b.dataset.i !== S.doc) { S.doc = +b.dataset.i; render("slots"); } });
+  $("slots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.t !== S.slot) { S.slot = b.dataset.t; render(); } });
+  $("go").addEventListener("click", async () => {
+    const svc = SVC.find((x) => x[0] === S.svc);
+    await kit.alert({ title: "Вы записаны", text: "Подтверждение придёт по СМС. Если планы изменятся — перенесите запись в ответном сообщении.",
+      detail: `<b>${svc[1]} · ${DOCS[S.doc][1]}</b>завтра в ${S.slot}, Набережная, 8`, ok: "Хорошо" });
+    kit.toast("Напомним за 2 часа до приёма");
+  });
   render();
 </script>
 </body>

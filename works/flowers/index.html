@@ -8,11 +8,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%231f3d2b'/><circle cx='16' cy='14' r='6' fill='%23d1495b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kit.css">
+<script src="../../assets/kit.js"></script>
 <style>
   /* Направление: мастерская флориста — розовая бумага для упаковки, тёмная зелень стеблей, одна роза-акцент.
      Фирменная деталь — букет собирается из кругов прямо на странице, а цена считается как в чеке. */
   :root { --paper: #fbeff0; --paper-2: #f5e1e3; --white: #fffafa; --green: #1f3d2b; --green-2: #2f5a40; --rose: #d1495b; --text: #1f3d2b; --text-2: #4f6656; --muted: #7d8c82;
-          --line: rgba(31,61,43,.14); --serif: "Prata", Georgia, serif; --sans: "Montserrat", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+          --line: rgba(31,61,43,.14); --serif: "Prata", Georgia, serif; --sans: "Montserrat", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+          --kit-bg: #fffafa; --kit-fg: #1f3d2b; --kit-muted: #4f6656; --kit-line: rgba(31,61,43,.14); --kit-hover: #fbeff0; --kit-accent: #1f3d2b; --kit-on-accent: #fbeff0;
+          --kit-radius: 24px; --kit-item-radius: 999px; --kit-font: "Montserrat", system-ui, sans-serif; --kit-title-font: "Prata", Georgia, serif; --kit-title-weight: 400; --kit-title-size: 28px;
+          --kit-shadow: 0 24px 60px rgba(31,61,43,.18); --kit-backdrop: rgba(31,61,43,.35); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--paper); color: var(--text); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -43,7 +48,22 @@
   .facts b { font-family: var(--serif); font-size: 32px; font-weight: 400; display: block; line-height: 1.1; }
   .facts span { font-size: 13px; color: var(--muted); }
   .hero-art { aspect-ratio: 1; border-radius: 50% 50% 24px 24px; background: var(--green); display: grid; place-items: center; overflow: hidden; }
-  .hero-art svg { width: 84%; height: auto; }
+  .hero-art svg { width: 84%; height: auto; overflow: visible; }
+  .hero-art .heads { transform-origin: 200px 380px; animation: sway 7s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  .hero-art .heads circle { transform-box: fill-box; transform-origin: center; animation: bloom 900ms var(--spring) both; animation-delay: calc(var(--i) * 90ms + 300ms); }
+  @keyframes bloom { from { transform: scale(0); } }
+  .hero-art .stem path { stroke-dasharray: 240; animation: grow 1200ms var(--ease) both; }
+  @keyframes grow { from { stroke-dashoffset: 240; } }
+  .stepper output.bump { animation: bump 360ms var(--spring); }
+  @keyframes bump { 40% { transform: scale(1.5); color: var(--rose); } }
+  .stepper button { transition: background-color 150ms, transform 120ms var(--ease); }
+  .stepper button:active:not(:disabled) { transform: scale(.88); }
+  .wrapo button { transition: background-color 250ms var(--ease), color 250ms var(--ease); }
+  .card { transition: transform 500ms var(--spring), box-shadow 400ms var(--ease); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(31,61,43,.12); }
+  .card .pic svg { transition: transform 700ms var(--ease); }
+  .card:hover .pic svg { transform: scale(1.06) rotate(-2deg); }
 
   section { padding: 104px 0; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
@@ -119,18 +139,16 @@
 <main>
 <div class="wrap hero">
   <div>
-    <h1>Букет, который вы <em>собрали сами</em></h1>
-    <p>Выберите цветы и упаковку — флорист соберёт букет в мастерской и привезёт за 2 часа. Цена видна сразу, без звонка менеджеру.</p>
-    <div class="row"><a href="#build" class="btn btn-green">Собрать букет</a><a href="#ready" class="btn btn-line">Готовые букеты</a></div>
-    <div class="facts"><div><b>2 часа</b><span>доставка по городу</span></div><div><b>с 9 до 22</b><span>каждый день</span></div><div><b>3 дня</b><span>стоят свежими</span></div></div>
+    <h1 data-words>Букет, который вы <em>собрали сами</em></h1>
+    <p data-reveal data-delay="300">Выберите цветы и упаковку — флорист соберёт букет в мастерской и привезёт за 2 часа. Цена видна сразу, без звонка менеджеру.</p>
+    <div class="row" data-reveal data-delay="400"><a href="#build" class="btn btn-green">Собрать букет</a><a href="#ready" class="btn btn-line">Готовые букеты</a></div>
+    <div class="facts" data-reveal-group="100"><div><b>2 часа</b><span>доставка по городу</span></div><div><b>с 9 до 22</b><span>каждый день</span></div><div><b>3 дня</b><span>стоят свежими</span></div></div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 400 400">
-      <g stroke="#6f9a7a" stroke-width="3" fill="none"><path d="M200 380 C200 300 190 260 170 210"/><path d="M200 380 C205 300 220 250 250 200"/><path d="M200 380 C200 300 200 240 200 180"/></g>
+      <g class="stem" stroke="#6f9a7a" stroke-width="3" fill="none"><path d="M200 380 C200 300 190 260 170 210"/><path d="M200 380 C205 300 220 250 250 200"/><path d="M200 380 C200 300 200 240 200 180"/></g>
       <ellipse cx="140" cy="250" rx="40" ry="16" fill="#3f6b4e" transform="rotate(-30 140 250)"/><ellipse cx="262" cy="262" rx="40" ry="16" fill="#3f6b4e" transform="rotate(30 262 262)"/>
-      <circle cx="170" cy="180" r="56" fill="#d1495b"/><circle cx="250" cy="170" r="48" fill="#f2b8c0"/><circle cx="205" cy="120" r="44" fill="#fbeff0"/>
-      <circle cx="120" cy="140" r="30" fill="#e98a96"/><circle cx="292" cy="112" r="26" fill="#d1495b"/><circle cx="160" cy="92" r="22" fill="#f2b8c0"/>
-      <circle cx="170" cy="180" r="18" fill="#a8323f"/><circle cx="250" cy="170" r="14" fill="#e98a96"/><circle cx="205" cy="120" r="12" fill="#f2b8c0"/>
+      <g class="heads"><circle style="--i:0" cx="170" cy="180" r="56" fill="#d1495b"/><circle style="--i:1" cx="250" cy="170" r="48" fill="#f2b8c0"/><circle style="--i:2" cx="205" cy="120" r="44" fill="#fbeff0"/><circle style="--i:3" cx="120" cy="140" r="30" fill="#e98a96"/><circle style="--i:4" cx="292" cy="112" r="26" fill="#d1495b"/><circle style="--i:5" cx="160" cy="92" r="22" fill="#f2b8c0"/><circle style="--i:6" cx="170" cy="180" r="18" fill="#a8323f"/><circle style="--i:7" cx="250" cy="170" r="14" fill="#e98a96"/><circle style="--i:8" cx="205" cy="120" r="12" fill="#f2b8c0"/></g>
       <path d="M150 300 L200 380 L250 300 Z" fill="#f5e1e3"/>
     </svg>
   </div>
@@ -138,8 +156,8 @@
 
 <section id="build" style="padding-top:24px">
   <div class="wrap">
-    <div class="head"><h2>Соберите букет</h2><p>Добавляйте цветы — они появятся на картинке, а цена пересчитается. Флорист подберёт зелень сам.</p></div>
-    <div class="builder">
+    <div class="head" data-reveal><h2>Соберите букет</h2><p>Добавляйте цветы — они появятся на картинке, а цена пересчитается. Флорист подберёт зелень сам.</p></div>
+    <div class="builder" data-reveal="scale">
       <div class="stage"><svg id="art" viewBox="0 0 400 400" role="img" aria-label="Предпросмотр букета"></svg><span class="empty" id="empty">Добавьте первый цветок</span></div>
       <div class="panel">
         <h3>Ваш букет</h3>
@@ -159,13 +177,13 @@
 
 <section id="ready">
   <div class="wrap">
-    <div class="head"><h2>Готовые букеты</h2><p>Собираем утром из свежей поставки. Если что-то закончилось — предложим замену.</p></div>
-    <div class="ready" id="readyList"></div>
+    <div class="head" data-reveal><h2>Готовые букеты</h2><p>Собираем утром из свежей поставки. Если что-то закончилось — предложим замену.</p></div>
+    <div class="ready" id="readyList" data-reveal-group="120"></div>
   </div>
 </section>
 
 <section id="delivery" style="padding-top:0">
-  <div class="wrap delivery">
+  <div class="wrap delivery" data-reveal="scale">
     <div><h2>Доставим, пока цветы свежие</h2></div>
     <ul>
       <li><b>2 часа</b><p>Курьер везёт букет в термокоробе. Перед выездом пришлём фото готового букета.</p></li>
@@ -211,6 +229,14 @@
     drawn = total;
   }
 
+  let shownSum = null, sumRaf = 0;
+  function tweenSum(to) {
+    const el = $("sum");
+    if (shownSum === null) { shownSum = to; el.textContent = fmt(to); return; }
+    const from = shownSum, t0 = performance.now(); cancelAnimationFrame(sumRaf); shownSum = to;
+    const step = (t) => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) sumRaf = requestAnimationFrame(step); };
+    sumRaf = requestAnimationFrame(step);
+  }
   function render() {
     $("stems").innerHTML = FLOWERS.map((f) => `<li><span class="dot" style="background:${f.color};box-shadow:inset 0 0 0 1px var(--line)"></span><span><b>${f.name}</b><small>${f.note} · ${f.price} ₽</small></span>
       <span class="stepper"><button type="button" data-id="${f.id}" data-d="-1" aria-label="Убрать: ${f.name}" ${S.qty[f.id] === 0 ? "disabled" : ""}>−</button><output aria-live="polite">${S.qty[f.id]}</output><button type="button" data-id="${f.id}" data-d="1" aria-label="Добавить: ${f.name}" ${S.qty[f.id] >= 25 ? "disabled" : ""}>+</button></span><span></span></li>`).join("");
@@ -225,14 +251,21 @@
     const flowersSum = mixed.reduce((s, f) => s + f.price, 0);
     $("count").textContent = plural(total, "стебель", "стебля", "стеблей") + " · " + fmt(flowersSum);
     $("wrapp").textContent = wrap[1] + " · " + fmt(wrap[2]);
-    $("sum").textContent = fmt(total ? flowersSum + wrap[2] : 0);
+    tweenSum(total ? flowersSum + wrap[2] : 0);
     $("order").disabled = total === 0;
     if (total < drawn) drawn = 0;
     drawArt(total, mixed);
   }
-  $("stems").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; S.qty[b.dataset.id] = Math.max(0, S.qty[b.dataset.id] + +b.dataset.d); $("note").textContent = ""; render(); });
+  $("stems").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; const id = b.dataset.id, d = b.dataset.d; S.qty[id] = Math.max(0, S.qty[id] + +d); $("note").textContent = ""; render();
+    const nb = $("stems").querySelector(`button[data-id="${id}"][data-d="${d}"]`); const out = nb && nb.parentElement.querySelector("output"); if (out) { out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump"); }
+    if (nb && !nb.disabled) nb.focus(); });
   $("wrapo").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.wrap = b.dataset.w; drawn = 0; render(); });
-  $("order").addEventListener("click", () => { $("note").textContent = `Заказ принят: ${$("sum").textContent}. Флорист пришлёт фото букета перед доставкой (демо).`; });
+  $("order").addEventListener("click", async () => {
+    const parts = FLOWERS.filter((f) => S.qty[f.id]).map((f) => `${f.name.toLowerCase()} × ${S.qty[f.id]}`).join(", ");
+    const wrap = WRAPS.find((w) => w[0] === S.wrap)[1].toLowerCase();
+    await kit.alert({ title: "Букет собран", text: "Флорист пришлёт фото букета перед доставкой. Это демо — заказ никуда не уходит.", detail: `${parts}<br>упаковка: ${wrap}<br><b>${fmt(shownSum)}</b>`, ok: "Отлично" });
+    kit.toast("Курьер приедет в течение 2 часов");
+  });
 
   const READY = [
     ["Утро в саду", "пионы, эустома, зелень", 4900, "#f5e1e3", ["#f2b8c0", "#fbeff0", "#e98a96"]],

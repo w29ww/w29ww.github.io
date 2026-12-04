@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js"></script>
 <style>
   /* Направление: точный, спокойный, строгий. Чёрный зал барбершопа и латунь: классика «чёрное с золотом».
      Акцент (латунь) живёт только в записи: выбранный слот и кнопки записи.
@@ -35,6 +37,11 @@
     --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kit-bg: #0d0d0d; --kit-fg: #fafafa; --kit-muted: #a3a3a3; --kit-line: rgba(255,255,255,.12); --kit-hover: #1a1a1a;
+    --kit-accent: #c8a46b; --kit-on-accent: #1a1408; --kit-danger: #e5484d; --kit-radius: 16px; --kit-item-radius: 10px;
+    --kit-shadow: 0 24px 60px rgba(0,0,0,.6); --kit-backdrop: rgba(0,0,0,.6); --kit-font: "Golos Text", system-ui, sans-serif;
+    --kit-title-font: "Literata", Georgia, serif; --kit-title-weight: 500; --kit-title-size: 24px;
+    --kit-trigger-bg: var(--bg); --kit-trigger-line: var(--line-strong); --kit-trigger-radius: var(--r-control); --kit-trigger-h: 44px;
     --fast: 150ms;
     --r-control: 10px;
     --r-card: 16px;
@@ -315,22 +322,22 @@
 
 <section class="services" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
         <p class="label">Услуги и цены</p>
         <h2 id="services-title">Цена не меняется в кресле</h2>
       </div>
       <p class="lead">Доплат за «сложность» нет. Мытьё головы и укладка входят в стоимость.</p>
     </div>
-    <ul class="menu" id="menu-list"></ul>
+    <ul class="menu" id="menu-list" data-reveal-group="60"></ul>
   </div>
 </section>
 
 <section id="about" aria-labelledby="about-title">
   <div class="container">
-    <p class="label">Как это устроено</p>
-    <h2 id="about-title">От записи до зеркала</h2>
-    <div class="steps">
+    <p class="label" data-reveal>Как это устроено</p>
+    <h2 id="about-title" data-reveal data-delay="80">От записи до зеркала</h2>
+    <div class="steps" data-reveal-group="100">
       <div class="step"><span class="n mono">01</span><h3>Выбираете время</h3><p>На сайте или в Telegram-боте видно только свободные часы.</p></div>
       <div class="step"><span class="n mono">02</span><h3>Получаете подтверждение</h3><p>Бот присылает услугу, дату и адрес. Отменить можно там же.</p></div>
       <div class="step"><span class="n mono">03</span><h3>Приходите к часу</h3><p>Один клиент на слот, поэтому мастер свободен, когда вы пришли.</p></div>
@@ -341,14 +348,14 @@
 
 <section class="reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
         <p class="label">Отзывы</p>
         <h2 id="reviews-title">Что говорят клиенты</h2>
       </div>
       <p class="lead">Пример блока: заказчик подставит свои отзывы с Яндекс Карт или 2ГИС.</p>
     </div>
-    <div class="review-grid">
+    <div class="review-grid" data-reveal-group="110">
       <article class="review"><p>Записался в боте на 19:00, пришёл в 18:58, в 19:00 уже сидел в кресле.</p><footer><span>Алексей</span><span class="rate mono" aria-label="Оценка 5 из 5">5/5</span></footer></article>
       <article class="review"><p>Бороду сделали аккуратно. Минус звезда за парковку: во дворе мест почти нет.</p><footer><span>Дмитрий</span><span class="rate mono" aria-label="Оценка 4 из 5">4/5</span></footer></article>
       <article class="review"><p>Сыну 6 лет, обычно стрижка — это слёзы. Здесь отсидел спокойно, мастер не торопился.</p><footer><span>Сергей</span><span class="rate mono" aria-label="Оценка 5 из 5">5/5</span></footer></article>
@@ -358,7 +365,7 @@
 
 <section id="booking" aria-labelledby="booking-title">
   <div class="container booking-grid">
-    <div>
+    <div data-reveal>
       <p class="label">Онлайн-запись</p>
       <h2 id="booking-title">Оставьте заявку</h2>
       <p class="lead" style="margin-top:16px" id="booking-lead">Запись работает в Telegram: выберите свободное время, подтверждение придёт в чат с ботом. Удобнее голосом — позвоните.</p>
@@ -369,7 +376,7 @@
       </ul>
     </div>
 
-    <div class="tg-card" id="tg-card">
+    <div class="tg-card" id="tg-card" data-reveal="scale" data-delay="120">
       <h3>Запись в Telegram</h3>
       <p>Откроется мини-приложение барбершопа: услуги, свободные слоты на неделю, запись в два касания. Отменить можно там же.</p>
       <a class="btn btn-accent" data-app-link target="_blank" rel="noopener">Открыть запись в Telegram</a>
@@ -387,7 +394,7 @@
       </div>
       <div class="row">
         <label class="field">Услуга
-          <select name="service" id="service-select"></select>
+          <select name="service" id="service-select" data-kit></select>
         </label>
         <label class="field">Желаемая дата
           <input name="date" type="date" id="date-input">
@@ -590,7 +597,7 @@
       window.open(appLink(param), "_blank", "noopener");
       return;
     }
-    select.value = state.svc;
+    select.value = state.svc; select.kitRefresh?.();
     dateInput.value = iso(workDays[state.day]);
     const c = document.getElementById("comment");
     c.value = c.value.replace(/^Удобное время: \d\d:\d\d\.?\s*/, "");
@@ -658,7 +665,7 @@
       await new Promise(r => setTimeout(r, Math.max(0, 600 - (performance.now() - started))));
       setBtn("done", "Заявка отправлена");
       msg.textContent = "Заявка принята, администратор скоро перезвонит";
-      form.reset(); dateInput.min = iso(today);
+      form.reset(); select.kitRefresh?.(); dateInput.min = iso(today);
       setTimeout(() => setBtn("idle", "Отправить заявку"), 3600);
     } catch (err) {
       setBtn("idle", "Отправить заявку");
