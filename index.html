@@ -68,8 +68,8 @@
 
   /* Статус «работает» — фирменная деталь */
   .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
-  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
-  .status.code::before { background: var(--muted); box-shadow: 0 0 0 3px rgba(123,114,102,.15); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); }
+  .status.code::before { background: var(--muted); }
 
   /* Первый экран */
   .hero { padding: 80px 0 96px; }
@@ -78,7 +78,7 @@
   .hero h1 span { color: var(--text-2); }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
   .phone { position: relative; width: 360px; height: 720px; border-radius: 48px; padding: 12px; background: #1f1b16;
-           box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 32px 64px rgba(31,27,22,.18), 0 8px 16px rgba(31,27,22,.08); }
+           box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 16px 40px rgba(31,27,22,.12); }
   .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #12110f; display: block; }
   .phone-cap { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; }
 
@@ -105,8 +105,24 @@
   .browser-view { position: relative; flex: 1; overflow: hidden; }
   .browser-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1000px; border: 0; transform: scale(0.42); transform-origin: 0 0; }
 
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .grid-3 .case-body { height: 100%; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-2 .case-body { height: 100%; }
+
+  /* Превью отчёта парсера: первые строки настоящего books.xlsx в стиле самого файла */
+  .wide { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .sheet-wrap { background: var(--raised); border-right: 1px solid var(--line); padding: 24px 0 24px 24px; display: flex; align-items: center; overflow: hidden; }
+  .sheet { flex: 1; background: #fff; border: 1px solid var(--line-strong); border-right: 0; border-radius: 10px 0 0 10px; overflow: hidden;
+           font-size: 13px; box-shadow: 0 8px 24px rgba(31,27,22,.06); }
+  .sheet-bar { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .sheet-bar b { color: var(--text); font-weight: 500; }
+  .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .sheet th { background: #1f4e78; color: #fff; font-weight: 500; text-align: left; padding: 8px 12px; white-space: nowrap; }
+  .sheet td { padding: 8px 12px; border-top: 1px solid rgba(31,27,22,.06); white-space: nowrap; color: var(--text); }
+  .sheet td.t { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+  .sheet td.n, .sheet th.n { text-align: right; font-family: var(--mono); }
+  .sheet td.r { color: #b8862f; letter-spacing: 1px; }
+  .sheet td.m { color: var(--muted); font-family: var(--mono); }
+  .sheet .more td { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 
   /* Чем помогаю / как работаю */
   .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
@@ -114,7 +130,9 @@
   .service h3 { font-size: 18px; margin-bottom: 8px; }
   .service p { color: var(--text-2); font-size: 15px; }
   .process { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 48px; }
-  .process li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .service .eg { display: block; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .process { margin-top: 64px; gap: 24px; }
+  .process li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 16px; }
   .process li::before { content: "0" counter(s); display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 12px; }
   .process b { display: block; font-weight: 500; margin-bottom: 4px; }
   .process span { color: var(--text-2); font-size: 14px; }
@@ -148,7 +166,9 @@
     .hero-grid, .flagship, .about-grid { grid-template-columns: 1fr; }
     .phone { margin: 0 auto; }
     .browser { border-left: 0; border-top: 1px solid var(--line); }
-    .grid-3, .services { grid-template-columns: 1fr 1fr; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .wide { grid-template-columns: 1fr; }
+    .sheet-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
     .process { grid-template-columns: 1fr 1fr; }
     .contact { grid-template-columns: 1fr; padding: 40px; }
     .contact .links { justify-content: flex-start; }
@@ -161,7 +181,8 @@
     h2 { font-size: 30px; }
     .hero { padding: 48px 0 80px; }
     .phone { width: 100%; max-width: 340px; height: 640px; }
-    .grid-3, .services, .process { grid-template-columns: 1fr; }
+    .grid-2, .services, .process { grid-template-columns: 1fr; }
+    .sheet th:nth-child(4), .sheet td:nth-child(4), .sheet th:nth-child(5), .sheet td:nth-child(5) { display: none; }
     .case-body { padding: 24px; }
     .browser { padding: 16px 0 0 16px; }
     .browser-win { min-height: 320px; }
@@ -239,18 +260,29 @@
         </div>
       </article>
 
-      <div class="grid-3">
-        <article class="case"><div class="case-body">
+      <article class="case wide">
+        <div class="sheet-wrap" aria-hidden="true">
+          <div class="sheet">
+            <div class="sheet-bar"><b>books.xlsx</b><span id="sheet-meta">лист «Книги»</span></div>
+            <table>
+              <thead><tr><th class="n">№</th><th>Название</th><th class="n">Цена, £</th><th>Рейтинг</th><th>В наличии</th></tr></thead>
+              <tbody id="sheet-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="case-body">
           <span class="status">Работает · обновляется каждую неделю</span>
           <h3>Парсер каталога в Excel</h3>
-          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам.</p>
+          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам — слева первые строки последнего отчёта.</p>
           <div class="stack"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span><span>GitHub Actions</span></div>
           <div class="links">
             <a class="btn btn-dark btn-sm" href="parser/books.xlsx" download>Скачать свежий отчёт</a>
             <a class="btn btn-quiet btn-sm" data-code="parser" hidden>Код</a>
           </div>
-        </div></article>
+        </div>
+      </article>
 
+      <div class="grid-2">
         <article class="case"><div class="case-body">
           <span class="status code">Код · Python</span>
           <h3>Бот записи на aiogram</h3>
@@ -274,12 +306,12 @@
 <section id="services" aria-labelledby="services-title">
   <div class="container">
     <p class="label">Чем помогаю</p>
-    <h2 id="services-title">Задачи, которые закрываю под ключ</h2>
+    <h2 id="services-title">Что могу сделать для вашего бизнеса</h2>
     <div class="services">
-      <div class="service"><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p></div>
-      <div class="service"><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p></div>
-      <div class="service"><h3>Сайты и лендинги</h3><p>Быстрые адаптивные страницы, которые ведут к заявке, а не просто красиво выглядят.</p></div>
-      <div class="service"><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p></div>
+      <div class="service"><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p><span class="eg">Пример: бот записи Barber Lab</span></div>
+      <div class="service"><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p><span class="eg">Пример: запись в два касания</span></div>
+      <div class="service"><h3>Сайты и лендинги</h3><p>Адаптивные страницы с одной целью: чтобы посетитель оставил заявку.</p><span class="eg">Пример: лендинг барбершопа</span></div>
+      <div class="service"><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p><span class="eg">Пример: каталог → Excel по понедельникам</span></div>
     </div>
 
     <ol class="process" aria-label="Как я работаю">
@@ -351,6 +383,16 @@
   if (PROFILE.github) document.querySelectorAll("[data-code]").forEach((a) => {
     a.href = `${PROFILE.github}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
   });
+
+  // Превью отчёта парсера: GitHub Actions каждую неделю обновляет parser/books_preview.json
+  fetch("parser/books_preview.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d) return;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    $("sheet-meta").textContent = `обновлён ${d.updated} · ${d.total.toLocaleString("ru-RU")} строк`;
+    $("sheet-rows").innerHTML = d.rows.map((b, i) => `<tr><td class="n m">${i + 1}</td><td class="t">${esc(b.title)}</td>
+      <td class="n">${b.price.toFixed(2)}</td><td class="r">${"★".repeat(b.rating)}</td><td>${b.in_stock ? "да" : "нет"}</td></tr>`).join("") +
+      `<tr class="more"><td></td><td colspan="4">ещё ${(d.total - d.rows.length).toLocaleString("ru-RU")} строк · средняя цена £${d.avg_price.toFixed(2)}</td></tr>`;
+  }).catch(() => {});
 
   // Roll links (по мотивам DesignBookmark Motion) — без пружинного движка, на CSS-переходах с задержкой по буквам
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

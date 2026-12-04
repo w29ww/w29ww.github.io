@@ -1,0 +1,43 @@
+{
+ "updated": "04.12.2026",
+ "total": 1000,
+ "avg_price": 35.07,
+ "rows": [
+  {
+   "title": "A Light in the Attic",
+   "price": 51.77,
+   "rating": 3,
+   "in_stock": true
+  },
+  {
+   "title": "Tipping the Velvet",
+   "price": 53.74,
+   "rating": 1,
+   "in_stock": true
+  },
+  {
+   "title": "Soumission",
+   "price": 50.1,
+   "rating": 1,
+   "in_stock": true
+  },
+  {
+   "title": "Sharp Objects",
+   "price": 47.82,
+   "rating": 4,
+   "in_stock": true
+  },
+  {
+   "title": "Sapiens: A Brief History of Humankind",
+   "price": 54.23,
+   "rating": 5,
+   "in_stock": true
+  },
+  {
+   "title": "The Requiem Red",
+   "price": 22.65,
+   "rating": 1,
+   "in_stock": true
+  }
+ ]
+}

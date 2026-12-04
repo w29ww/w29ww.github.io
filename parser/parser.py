@@ -144,6 +144,23 @@ def save_excel(books: list[Book], path: Path) -> None:
     wb.save(path)
 
 
+def save_preview(books: list[Book], path: Path, rows: int = 6) -> None:
+    """Короткая выжимка отчёта для сайта-портфолио: первые строки и сводка."""
+    import json
+
+    prices = [b.price for b in books] or [0]
+    data = {
+        "updated": datetime.now().strftime("%d.%m.%Y"),
+        "total": len(books),
+        "avg_price": round(sum(prices) / len(prices), 2),
+        "rows": [
+            {"title": b.title, "price": b.price, "rating": b.rating, "in_stock": b.in_stock}
+            for b in books[:rows]
+        ],
+    }
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Парсер books.toscrape.com -> Excel")
     ap.add_argument("--pages", type=int, default=None, help="сколько страниц собрать (по умолчанию все)")
@@ -155,6 +172,7 @@ def main() -> None:
     books = scrape(args.pages, args.delay)
     out = Path(args.out).resolve()
     save_excel(books, out)
+    save_preview(books, out.with_name(out.stem + "_preview.json"))
     print(f"\nГотово: {len(books)} книг за {time.time() - started:.1f} c -> {out}")
 
 
