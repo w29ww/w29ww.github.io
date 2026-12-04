@@ -448,7 +448,6 @@
     }
     function to(s, target) {
       s.t = target;
-      if (reduceMotion) { s.x = target; s.v = 0; s.onFrame && s.onFrame(s.x); return; }
       live.add(s);
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }
