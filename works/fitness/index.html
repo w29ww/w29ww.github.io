@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПУЛЬС — функциональный тренинг</title>
+<meta name="description" content="Студия функционального тренинга «Пульс»: группы до 10 человек, расписание онлайн, первая тренировка бесплатно.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0b'/><path d='M4 17h7l3-8 4 14 3-6h7' fill='none' stroke='%23c6f432' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Направление: резкий, честный, энергичный. Мир — зал в 7 утра: чёрный резиновый пол, мел, лайм на табло.
+     Фирменная деталь — линия пульса (кардиограмма), которая отмечает загрузку каждой тренировки. */
+  :root { --bg: #0b0b0b; --card: #141414; --raised: #1f1f1f; --line: rgba(255,255,255,.09); --text: #f5f5f5; --text-2: #a3a3a3; --muted: #7a7a7a;
+          --lime: #c6f432; --on-lime: #0b0b0b; --display: "Unbounded", system-ui, sans-serif; --sans: "Inter", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .95; letter-spacing: -0.02em; text-transform: uppercase; }
+  .tag { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 4px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer;
+         transition: transform 100ms var(--ease), background-color 150ms var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn-lime { background: var(--lime); color: var(--on-lime); }
+  .btn-lime:hover { background: #d4ff4a; }
+  .btn-ghost { background: var(--raised); color: var(--text); }
+  .btn-ghost:hover { background: #2a2a2a; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 20px; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+  .logo svg { width: 28px; }
+  .nav a:not(.logo):not(.btn) { color: var(--text-2); font-size: 14px; }
+  .nav a:not(.logo):not(.btn):hover { color: var(--text); }
+
+  .hero { padding: 64px 0 80px; display: grid; grid-template-columns: 1fr 460px; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(64px, 10vw, 152px); }
+  .hero h1 span { color: var(--lime); display: block; }
+  .hero p { color: var(--text-2); font-size: 18px; max-width: 30rem; margin: 28px 0 32px; }
+  .hero .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 40px; margin-top: 48px; }
+  .facts b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; }
+  .facts span { color: var(--muted); font-size: 13px; }
+
+  /* Расписание */
+  .sched { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+  .sched h2 { font-size: 18px; margin-bottom: 16px; }
+  .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 16px; }
+  .days button { height: 52px; border: 0; border-radius: 4px; background: var(--raised); color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; line-height: 1.2; }
+  .days button small { display: block; color: var(--muted); font-size: 11px; }
+  .days button[aria-pressed="true"] { background: var(--lime); color: var(--on-lime); }
+  .days button[aria-pressed="true"] small { color: var(--on-lime); opacity: .7; }
+  .classes { list-style: none; display: grid; gap: 4px; }
+  .cls { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 12px; border-radius: 4px; background: var(--bg); }
+  .cls time { font-family: var(--display); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .cls b { font-weight: 600; display: block; }
+  .cls small { color: var(--muted); font-size: 12px; }
+  .cls button { border: 1px solid var(--line); background: none; color: var(--text); border-radius: 4px; height: 34px; padding: 0 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .cls button:hover { border-color: var(--lime); }
+  .cls button.booked { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
+  .cls button:disabled { color: var(--muted); cursor: default; border-color: transparent; }
+  .pulse { grid-column: 2 / -1; height: 18px; width: 100%; }
+  .pulse path { fill: none; stroke: var(--lime); stroke-width: 1.6; stroke-linejoin: round; }
+  .pulse .bg { stroke: var(--raised); }
+
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .head h2 { font-size: clamp(36px, 5vw, 64px); }
+  .head p { color: var(--text-2); max-width: 26rem; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+  .plan.hot { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
+  .plan.hot p, .plan.hot li { color: rgba(11,11,11,.75); }
+  .plan h3 { font-size: 22px; }
+  .price { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; }
+  .price small { font-family: var(--sans); font-size: 14px; font-weight: 500; }
+  .plan ul { list-style: none; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; }
+  .plan li::before { content: "— "; }
+  .plan .btn { justify-content: center; }
+  .plan.hot .btn { background: var(--on-lime); color: var(--lime); }
+  .coaches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .coach { border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+  .ava { width: 64px; height: 64px; border-radius: 4px; background: var(--raised); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--lime); margin-bottom: 18px; }
+  .coach h3 { font-size: 16px; text-transform: none; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+  .coach p { color: var(--muted); font-size: 14px; }
+  .cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 48px; }
+  .cta h2 { font-size: clamp(32px, 4vw, 52px); }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--lime); color: var(--on-lime); padding: 14px 20px; border-radius: 4px; font-weight: 600;
+           transition: transform 320ms var(--ease); }
+  .toast.on { transform: translate(-50%, 0); }
+
+  @media (max-width: 960px) {
+    .hero, .cta { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .coaches { grid-template-columns: 1fr 1fr; }
+    .nav a:not(.logo):not(.btn) { display: none; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+<header><nav class="wrap nav" aria-label="Меню">
+  <a href="#" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17h8l3-8 4 14 3-6h10" fill="none" stroke="#c6f432" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Пульс</a>
+  <a href="#schedule">Расписание</a><a href="#plans">Абонементы</a><a href="#coaches">Тренеры</a>
+  <a href="#schedule" class="btn btn-lime">Записаться</a>
+</nav></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="tag">Функциональный тренинг · группы до 10 человек</p>
+    <h1>Сила.<span>Темп.</span>Пульс.</h1>
+    <p>Часовые тренировки со штангой, гирями и своим весом. Тренер видит каждого, а расписание открыто на неделю вперёд — места видно сразу.</p>
+    <div class="row"><a href="#schedule" class="btn btn-lime">Первая тренировка бесплатно</a><a href="#plans" class="btn btn-ghost">Абонементы</a></div>
+    <div class="facts"><div><b>10</b><span>человек в группе</span></div><div><b>60</b><span>минут тренировка</span></div><div><b>7:00</b><span>первое занятие</span></div></div>
+  </div>
+
+  <div class="sched" id="schedule" aria-labelledby="sched-title">
+    <h2 id="sched-title">Расписание</h2>
+    <div class="days" id="days"></div>
+    <ul class="classes" id="classes"></ul>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="head"><h2>Абонементы</h2><p>Без годовых контрактов: месяц, пакет или безлимит. Заморозка до двух недель в любом из них.</p></div>
+    <div class="plans">
+      <article class="plan"><h3>Пакет 8</h3><p class="price">7 900 <small>₽</small></p><ul><li>8 тренировок за 6 недель</li><li>любое время</li><li>заморозка 7 дней</li></ul><a href="#schedule" class="btn btn-ghost">Выбрать</a></article>
+      <article class="plan hot"><h3>Безлимит</h3><p class="price">11 500 <small>₽ / месяц</small></p><ul><li>все группы без ограничений</li><li>замер прогресса раз в месяц</li><li>заморозка 14 дней</li></ul><a href="#schedule" class="btn">Выбрать</a></article>
+      <article class="plan"><h3>Разово</h3><p class="price">1 200 <small>₽</small></p><ul><li>одна тренировка</li><li>попробовать формат</li><li>первая — бесплатно</li></ul><a href="#schedule" class="btn btn-ghost">Выбрать</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="coaches">
+  <div class="wrap">
+    <div class="head"><h2>Тренеры</h2><p>Каждый ведёт свои группы — к одному тренеру можно ходить всё время.</p></div>
+    <div class="coaches">
+      <article class="coach"><div class="ava" aria-hidden="true">ИК</div><h3>Илья Коваль</h3><p>Тяжёлая атлетика, техника рывка и толчка</p></article>
+      <article class="coach"><div class="ava" aria-hidden="true">МС</div><h3>Мария Соколова</h3><p>Гири и мобильность, утренние группы</p></article>
+      <article class="coach"><div class="ava" aria-hidden="true">ДН</div><h3>Денис Носов</h3><p>Выносливость, интервальные тренировки</p></article>
+      <article class="coach"><div class="ava" aria-hidden="true">АЛ</div><h3>Анна Лебедева</h3><p>Новички: первые три месяца в зале</p></article>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:0;padding-top:0">
+  <div class="wrap cta"><h2>Приходите на пробную — бесплатно</h2><a href="#schedule" class="btn btn-lime">Выбрать время</a></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Пульс · ул. Заводская, 3</span><span>Демо-проект для портфолио · компания вымышленная</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // Демо-расписание: загрузка группы (сколько мест занято) показана линией пульса
+  const CLASSES = [
+    ["07:00", "Утренний старт", "Мария", 10], ["09:00", "Штанга: техника", "Илья", 8], ["12:30", "Обед: 45 минут", "Денис", 10],
+    ["18:00", "Функциональная", "Денис", 10], ["19:15", "Тяжёлая атлетика", "Илья", 8], ["20:30", "Новички", "Анна", 10],
+  ];
+  const W = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const daysEl = document.getElementById("days"), list = document.getElementById("classes");
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const dates = []; for (let d = new Date(start); dates.length < 6; d.setDate(d.getDate() + 1)) if (d.getDay() !== 0) dates.push(new Date(d));
+  let active = 0; const booked = new Set();
+  const taken = (di, ci, cap) => (di * 7 + ci * 3 + 5) % (cap + 1);
+  const pulse = (k) => { // кардиограмма: чем больше занято, тем выше пики
+    const h = 2 + k * 14, mid = 9;
+    return `M0 ${mid} H30 L36 ${mid - h / 2} L42 ${mid + h / 2} L48 ${mid} H96 L102 ${mid - h / 2} L108 ${mid + h / 2} L114 ${mid} H200`;
+  };
+  function render() {
+    daysEl.innerHTML = dates.map((d, i) => `<button type="button" aria-pressed="${i === active}" data-i="${i}">${W[(d.getDay() + 6) % 7]}<small>${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}</small></button>`).join("");
+    list.innerHTML = CLASSES.map(([t, n, c, cap], ci) => {
+      const key = active + "-" + ci, mine = booked.has(key);
+      const busy = Math.min(cap, taken(active, ci, cap) + (mine ? 1 : 0)), free = cap - busy;
+      return `<li class="cls"><time>${t}</time><div><b>${n}</b><small>${c} · свободно ${free} из ${cap}</small></div>
+        <button type="button" data-k="${key}" class="${mine ? "booked" : ""}" ${!free && !mine ? "disabled" : ""}>${mine ? "Вы записаны" : free ? "Записаться" : "Мест нет"}</button>
+        <svg class="pulse" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M0 9H200"/><path d="${pulse(busy / cap)}"/></svg></li>`;
+    }).join("");
+  }
+  daysEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { active = +b.dataset.i; render(); } });
+  const toast = document.getElementById("toast"); let tt;
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
+    const k = b.dataset.k; booked.has(k) ? booked.delete(k) : booked.add(k); render();
+    toast.textContent = booked.has(k) ? "Место за вами. Приходите за 10 минут до начала" : "Запись отменена";
+    toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2400);
+  });
+  render();
+</script>
+</body>
+</html>

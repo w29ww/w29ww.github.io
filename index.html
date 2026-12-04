@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telegram-боты, мини-приложения и сайты — портфолио</title>
-<meta name="description" content="Портфолио: Telegram-боты, мини-приложения, сайты, парсеры и интеграции для малого бизнеса. Все проекты работают вживую.">
+<title>Армен Григорян — Telegram-боты, мини-приложения и сайты</title>
+<meta name="description" content="Армен Григорян, разработчик-фрилансер: Telegram-боты, мини-приложения, сайты, парсеры и интеграции для малого бизнеса. Все проекты можно открыть вживую.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><path d='M9 11l5 5-5 5M16 21h7' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 <script>
   // Тема до первой отрисовки: сохранённый выбор посетителя, иначе — чёрная
@@ -15,73 +15,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Направление: практичный, точный, чёрно-белый. Без цветных акцентов: главное — чёрный, белое — для действия.
-     Единственный цвет на странице — зелёная точка «работает» у живых проектов, она несёт смысл. */
-  /* Светлая версия (по переключателю): белая бумага и чёрные чернила */
+  /* Направление: практичный, точный, чёрно-белый. Цвет на странице есть только в обложках работ —
+     у каждого клиента своя палитра, а рамка вокруг них нейтральная. Зелёная точка «работает» несёт смысл. */
   :root {
-    --bg: #ffffff;
-    --card: #fafafa;
-    --raised: #f0f0f0;
-    --line: rgba(0, 0, 0, .08);
-    --line-strong: rgba(0, 0, 0, .14);
-    --text: #0a0a0a;
-    --text-2: #525252;
-    --muted: #737373;
-    --accent: #0a0a0a;
-    --accent-hover: #262626;
-    --positive: #16a34a;
+    --bg: #ffffff; --card: #fafafa; --raised: #f0f0f0;
+    --line: rgba(0, 0, 0, .08); --line-strong: rgba(0, 0, 0, .14);
+    --text: #0a0a0a; --text-2: #525252; --muted: #737373;
+    --accent: #0a0a0a; --positive: #16a34a;
     --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --header-bg: rgba(255, 255, 255, .85);
-    --phone: #0a0a0a;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+    --header-bg: rgba(255, 255, 255, .85); --phone: #0a0a0a;
     color-scheme: light;
   }
-  /* Основная версия — чёрная */
   :root[data-theme="dark"] {
-    --bg: #000000;
-    --card: #0c0c0c;
-    --raised: #171717;
-    --line: rgba(255, 255, 255, .08);
-    --line-strong: rgba(255, 255, 255, .14);
-    --text: #fafafa;
-    --text-2: #a3a3a3;
-    --muted: #8a8a8a;
-    --accent: #fafafa;
-    --accent-hover: #ffffff;
-    --positive: #4ade80;
-    --header-bg: rgba(0, 0, 0, .8);
-    --phone: #141414;
+    --bg: #000000; --card: #0c0c0c; --raised: #171717;
+    --line: rgba(255, 255, 255, .08); --line-strong: rgba(255, 255, 255, .14);
+    --text: #fafafa; --text-2: #a3a3a3; --muted: #8a8a8a;
+    --accent: #fafafa; --positive: #4ade80;
+    --header-bg: rgba(0, 0, 0, .8); --phone: #141414;
     color-scheme: dark;
   }
-  body { transition: background-color 250ms var(--ease), color 250ms var(--ease); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+         transition: background-color 250ms var(--ease), color 250ms var(--ease); }
   a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   .container { width: min(1120px, 100% - 48px); margin-inline: auto; }
   .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .skip { position: absolute; left: 16px; top: -64px; padding: 8px 16px; background: var(--text); color: var(--bg); border-radius: 8px; z-index: 20; }
   .skip:focus { top: 16px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
   h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; }
-  h2 { font-size: 36px; line-height: 1.15; }
-  .label { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -0.03em; }
+  .label { color: var(--muted); font-size: 14px; margin-bottom: 12px; font-family: var(--mono); }
   .lead { color: var(--text-2); font-size: 18px; max-width: 36rem; }
-  section { padding: 96px 0; scroll-margin-top: 64px; }
+  section { scroll-margin-top: 64px; }
+  .block { padding: 96px 0 0; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px;
-         font-weight: 500; font-size: 15px; border: 1px solid transparent; cursor: pointer;
+         font: 500 15px var(--sans); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
          transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 100ms var(--ease); }
   .btn:active { transform: scale(0.98); }
   .btn-dark { background: var(--text); color: var(--bg); }
   .btn-dark:hover { background: color-mix(in srgb, var(--text) 86%, var(--bg)); }
-  .btn-quiet { background: var(--card); border-color: var(--line-strong); }
+  .btn-quiet { background: var(--card); border-color: var(--line-strong); color: var(--text); }
   .btn-quiet:hover { border-color: color-mix(in srgb, var(--text) 28%, transparent); }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
 
-  /* Переключатель темы (по мотивам DesignBookmark Motion · Toggle Switch):
-     кружок вытягивается в сторону движения и с лёгкой пружиной встаёт на место */
+  /* Статус «работает» — фирменная деталь */
+  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); }
+  .status.code::before { background: var(--muted); }
+
+  /* ===== Шапка: имя, вкладки разделов, тема ===== */
+  header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+  @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); backdrop-filter: none; } }
+  .nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { font-weight: 600; font-size: 17px; margin-right: auto; white-space: nowrap; }
+
+  /* Сегменты с «таблеткой» (по мотивам DesignBookmark Motion · Tab Pill): подложка переезжает
+     к выбранной вкладке на пружине. Используется в шапке и в фильтре проектов. */
+  .seg { position: relative; display: inline-flex; padding: 4px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .seg > a, .seg > button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: 0; border-radius: 8px;
+                            background: none; font: 500 14px var(--sans); color: var(--text-2); cursor: pointer; white-space: nowrap; transition: color 200ms var(--ease); }
+  .seg > a:hover, .seg > button:hover { color: var(--text); }
+  .seg > [aria-current="true"], .seg > [aria-pressed="true"] { color: var(--bg); }
+  .seg > [aria-current="true"]:hover, .seg > [aria-pressed="true"]:hover { color: var(--bg); }
+  .seg .pill { position: absolute; z-index: 0; top: 4px; left: 0; height: 32px; width: 0; border-radius: 8px; background: var(--text); opacity: 0;
+               transition: transform 480ms var(--spring), width 480ms var(--spring), opacity 200ms var(--ease); }
+  .seg .n { font-family: var(--mono); font-size: 11px; opacity: .6; }
+
+  /* Переключатель темы (по мотивам DesignBookmark Motion · Toggle Switch) */
   .theme-sw { position: relative; width: 52px; height: 32px; flex: none; border: 0; border-radius: 16px; padding: 0; cursor: pointer;
               background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-strong); }
   .theme-sw i { position: absolute; left: 3px; top: 3px; height: 26px; width: 26px; border-radius: 13px; background: var(--bg);
@@ -90,133 +98,133 @@
   .theme-sw .moon { display: none; }
   :root[data-theme="dark"] .theme-sw .moon { display: block; }
   :root[data-theme="dark"] .theme-sw .sun { display: none; }
-  .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
-  .btn svg { width: 16px; height: 16px; }
 
-  /* Шапка */
-  header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
-  @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); backdrop-filter: none; } }
-  .nav { display: flex; align-items: center; gap: 32px; height: 64px; }
-  .logo { font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 8px; }
-  .nav ul { display: flex; gap: 24px; list-style: none; color: var(--text-2); font-size: 15px; margin-right: auto; }
-  .nav ul a { display: inline-flex; transition: color 150ms var(--ease); }
-  .nav ul a:hover, .nav ul a:focus-visible { color: var(--text); }
-  .roll { display: inline-flex; } .roll .ch { display: inline-block; height: 1.5em; overflow: hidden; white-space: pre; }
-  .roll .in { display: flex; flex-direction: column; will-change: transform; } .roll .in i { font-style: normal; height: 1.5em; line-height: 1.5em; }
-
-  /* Статус «работает» — фирменная деталь */
-  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
-  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); }
-  .status.code::before { background: var(--muted); }
-
-  /* Первый экран */
-  .hero { padding: 80px 0 96px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center; }
+  /* ===== Обо мне ===== */
+  .hero { padding: 80px 0 0; display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center; }
   .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 16px 0 24px; }
   .hero h1 .sub { color: var(--text-2); }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .phone { position: relative; width: 360px; height: 720px; border-radius: 48px; padding: 12px; background: var(--phone);
+           box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px rgba(0,0,0,.14); }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #000; display: block; }
+  .phone-cap { text-align: center; margin-top: 16px; }
 
-  /* Word Roll (по мотивам DesignBookmark Motion): последнее слово по буквам уезжает вверх,
-     новое въезжает снизу. Слово стоит в конце строки, поэтому смена ширины ничего не сдвигает. */
-  .wr { position: relative; display: inline-block; vertical-align: bottom; height: 1.1em; line-height: 1.1; overflow: hidden;
-        clip-path: inset(0 -0.5em); }
+  /* Word Roll (по мотивам DesignBookmark Motion): последнее слово по буквам уезжает вверх, новое въезжает снизу */
+  .wr { position: relative; display: inline-block; vertical-align: bottom; height: 1.1em; line-height: 1.1; overflow: hidden; clip-path: inset(0 -0.5em); }
   .wr-word { display: inline-flex; white-space: nowrap; }
   .wr .incoming { position: absolute; left: 0; top: 0; }
   .wr .ch { display: inline-block; white-space: pre; transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms var(--ease); }
   .wr .ch.below { transform: translateY(105%); opacity: 0; }
   .wr .ch.above { transform: translateY(-105%); opacity: 0; }
 
-  /* Magnetic Button (по мотивам DesignBookmark Motion): кнопка тянется к курсору, надпись — чуть сильнее */
-  .mag { will-change: transform; }
-  .mag-lbl { display: inline-block; will-change: transform; }
-
-  /* Odometer в шапке таблицы: цифры прокручиваются, когда превью попадает в кадр */
-  .odo { display: inline-flex; height: 1.25em; overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums; }
-  .odo .col { display: block; height: 1.25em; }
-  .odo .drum { display: flex; flex-direction: column; transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .odo .drum i { font-style: normal; height: 1.25em; line-height: 1.25em; }
-  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
-  .phone { position: relative; width: 360px; height: 720px; border-radius: 48px; padding: 12px; background: var(--phone);
-           box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px rgba(0,0,0,.14); }
-  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #12110f; display: block; }
-  .phone-cap { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; }
-
-  /* Проекты */
-  .projects { display: grid; gap: 24px; margin-top: 48px; }
-  .case { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-  .case-body { padding: 32px; display: grid; gap: 16px; align-content: start; }
-  .case h3 { font-size: 26px; line-height: 1.2; }
-  .case p { color: var(--text-2); }
-  .case ul.facts { list-style: none; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; }
-  .case ul.facts li { display: flex; gap: 10px; }
-  .case ul.facts li::before { content: "—"; color: var(--muted); }
+  .me { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-top: 112px; align-items: start; }
+  .me-text p { color: var(--text-2); font-size: 17px; }
+  .me-text p + p { margin-top: 16px; }
+  .me-text h2 { margin-bottom: 24px; }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+  .numbers div { background: var(--bg); padding: 24px; }
+  .numbers b { display: block; font-weight: 500; font-size: 40px; letter-spacing: -0.03em; line-height: 1.1; }
+  .numbers div > span { color: var(--muted); font-size: 14px; }
+  .skills { display: grid; gap: 16px; margin-top: 32px; }
+  .skills h3 { font-size: 13px; color: var(--muted); font-weight: 400; margin-bottom: 8px; letter-spacing: 0; font-family: var(--mono); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
   .stack span { font-family: var(--mono); font-size: 12px; color: var(--text-2); background: var(--raised); border-radius: 6px; padding: 4px 8px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-  .flagship { display: grid; grid-template-columns: 1fr 1.25fr; }
-  .browser { background: var(--raised); border-left: 1px solid var(--line); padding: 24px 0 0 24px; display: flex; }
-  .browser-win { flex: 1; background: #0a0a0a; border-radius: 12px 0 0 0; overflow: hidden; display: flex; flex-direction: column; min-height: 440px;
-                 box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px rgba(0,0,0,.14); }
-  .browser-bar { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #141414; }
-  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.16); }
-  .browser-bar span { margin-left: 12px; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.5); }
-  .browser-view { position: relative; flex: 1; overflow: hidden; }
-  .browser-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1000px; border: 0; transform: scale(0.42); transform-origin: 0 0; }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .grid-2 .case-body { height: 100%; }
-
-  /* Превью отчёта парсера: первые строки настоящего books.xlsx в стиле самого файла */
-  .wide { display: grid; grid-template-columns: 1.25fr 1fr; }
-  .sheet-wrap { background: var(--raised); border-right: 1px solid var(--line); padding: 24px 0 24px 24px; display: flex; align-items: center; overflow: hidden; }
-  .sheet { --text: #0a0a0a; --muted: #737373; --line: rgba(0,0,0,.08); --line-strong: rgba(0,0,0,.14);
-           flex: 1; background: #fff; border: 1px solid var(--line-strong); border-right: 0; border-radius: 10px 0 0 10px; overflow: hidden;
-           font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-  .sheet-bar { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .sheet-bar b { color: var(--text); font-weight: 500; }
-  .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .sheet th { background: #0a0a0a; color: #fff; font-weight: 500; text-align: left; padding: 8px 12px; white-space: nowrap; }
-  .sheet td { padding: 8px 12px; border-top: 1px solid rgba(0,0,0,.06); white-space: nowrap; color: var(--text); }
-  .sheet td.t { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-  .sheet td.n, .sheet th.n { text-align: right; font-family: var(--mono); }
-  .sheet td.r { color: #525252; letter-spacing: 1px; }
-  .sheet td.m { color: var(--muted); font-family: var(--mono); }
-  .sheet .more td { color: var(--muted); font-family: var(--mono); font-size: 12px; }
-
-  /* Чем помогаю / как работаю */
-  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
-  .service { padding-top: 20px; border-top: 1px solid var(--line-strong); }
-  .service h3 { font-size: 18px; margin-bottom: 8px; }
+  .do-head { padding-top: 112px; display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .service { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .service svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 16px; }
+  .service h3 { font-size: 18px; }
   .service p { color: var(--text-2); font-size: 15px; }
-  .process { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 48px; }
-  .service .eg { display: block; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .process { margin-top: 64px; gap: 24px; }
-  .process li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 16px; }
+  .service .eg { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .process { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 48px; }
+  .process li { counter-increment: s; border-top: 1px solid var(--line-strong); padding-top: 16px; }
   .process li::before { content: "0" counter(s); display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 12px; }
   .process b { display: block; font-weight: 500; margin-bottom: 4px; }
   .process span { color: var(--text-2); font-size: 14px; }
 
-  /* Обо мне */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .about-text p + p { margin-top: 16px; }
-  .about-text p { color: var(--text-2); font-size: 17px; }
-  .skills { display: grid; gap: 20px; }
-  .skills h3 { font-size: 14px; color: var(--muted); font-weight: 400; margin-bottom: 8px; letter-spacing: 0; }
+  /* ===== Мои проекты ===== */
+  .proj-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .proj-head .lead { margin-top: 16px; }
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .work { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .work.big { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; }
+  .media { position: relative; aspect-ratio: 16 / 10; background: var(--raised); overflow: hidden; border-bottom: 1px solid var(--line); }
+  .work.big .media { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 600ms var(--ease); }
+  .work:hover .media img { transform: scale(1.025); }
+  .work-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .work.big .work-body { padding: 32px; }
+  .work h3 { font-size: 22px; line-height: 1.2; }
+  .work.big h3 { font-size: 26px; }
+  .work p { color: var(--text-2); font-size: 15px; }
+  .work ul { list-style: none; display: grid; gap: 6px; color: var(--text-2); font-size: 15px; }
+  .work ul li { display: flex; gap: 10px; }
+  .work ul li::before { content: "—"; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .palette { display: inline-flex; gap: 4px; }
+  .palette i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
-  /* Контакты */
-  /* Блок контактов: в светлой версии — чёрная плашка, в чёрной — карточка с тонкой рамкой и белой кнопкой */
+  /* Превью-макеты для проектов без обложки: чат бота, вывод тестов, схема заявки */
+  .mock { position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .chat { width: min(100%, 360px); margin: 0 auto; background: var(--bg); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; }
+  .chat-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .chat-top i { width: 28px; height: 28px; border-radius: 50%; background: var(--text); }
+  .chat-top b { font-weight: 500; display: block; line-height: 1.2; }
+  .chat-top small { color: var(--muted); font-size: 11px; }
+  .chat-body { padding: 12px; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
+  .msg { max-width: 82%; padding: 8px 10px; border-radius: 12px; background: var(--raised); justify-self: start; }
+  .msg.out { justify-self: end; background: var(--text); color: var(--bg); }
+  .msg small { display: block; font-size: 10px; opacity: .6; margin-top: 2px; text-align: right; }
+  .term { width: 100%; max-width: 440px; margin: 0 auto; background: #0a0a0a; color: #d4d4d4; border-radius: 12px; padding: 16px 18px; font: 12px/1.7 var(--mono);
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .term .ok { color: #4ade80; } .term .dim { color: #737373; }
+  .flow { display: grid; gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; }
+  .flow .node { background: var(--bg); border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: inset 0 0 0 1px var(--line-strong); display: flex; justify-content: space-between; gap: 12px; }
+  .flow .node span { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .flow .arrow { justify-self: center; width: 1px; height: 14px; background: var(--line-strong); }
+  .flow .outs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .flow .outs .node { justify-content: center; }
+
+  /* Превью отчёта парсера: первые строки настоящего books.xlsx в стиле самого файла */
+  .sheet { --text: #0a0a0a; --muted: #737373; --line: rgba(0,0,0,.08);
+           position: absolute; left: 24px; top: 24px; right: -1px; bottom: -1px; background: #fff; color: #0a0a0a; border: 1px solid rgba(0,0,0,.14); border-radius: 10px 0 0 0;
+           overflow: hidden; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .sheet-bar { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .sheet-bar b { color: var(--text); font-weight: 500; }
+  .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .sheet th { background: #0a0a0a; color: #fff; font-weight: 500; text-align: left; padding: 7px 10px; white-space: nowrap; }
+  .sheet td { padding: 7px 10px; border-top: 1px solid rgba(0,0,0,.06); white-space: nowrap; }
+  .sheet td.t { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  .sheet td.n, .sheet th.n { text-align: right; font-family: var(--mono); }
+  .sheet td.r { color: #525252; letter-spacing: 1px; }
+  .sheet td.m { color: var(--muted); font-family: var(--mono); }
+  .odo { display: inline-flex; height: 1.25em; overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+  .odo .col { display: block; height: 1.25em; }
+  .odo .drum { display: flex; flex-direction: column; transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .odo .drum i { font-style: normal; height: 1.25em; line-height: 1.25em; }
+
+  /* ===== Связь со мной ===== */
   .contact { --c-bg: var(--text); --c-fg: var(--bg);
-             background: var(--c-bg); color: var(--c-fg); border-radius: 24px; padding: 64px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+             background: var(--c-bg); color: var(--c-fg); border-radius: 24px; padding: 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+  .contact > *, .hero > *, .me > * { min-width: 0; }
   :root[data-theme="dark"] .contact { --c-bg: var(--card); --c-fg: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .contact h2 { color: var(--c-fg); }
-  .contact p { color: color-mix(in srgb, var(--c-fg) 72%, transparent); margin-top: 12px; max-width: 32rem; }
+  .contact .label { color: color-mix(in srgb, var(--c-fg) 60%, transparent); }
+  .contact p { color: color-mix(in srgb, var(--c-fg) 72%, transparent); margin-top: 16px; max-width: 32rem; }
+  .contact .status { color: color-mix(in srgb, var(--c-fg) 72%, transparent); margin-top: 24px; }
   .contact .btn-light { background: var(--c-fg); color: var(--c-bg); }
   .contact .btn-light:hover { background: color-mix(in srgb, var(--c-fg) 88%, var(--c-bg)); }
   .contact .btn-ghost { border-color: color-mix(in srgb, var(--c-fg) 24%, transparent); color: var(--c-fg); }
   .contact .btn-ghost:hover { border-color: color-mix(in srgb, var(--c-fg) 50%, transparent); }
+  .contact .links { margin-top: 32px; padding-top: 0; }
+  .steps { list-style: none; counter-reset: c; display: grid; gap: 0; align-content: end; }
+  .steps li { counter-increment: c; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--c-fg) 14%, transparent); }
+  .steps li::before { content: "0" counter(c); font-family: var(--mono); font-size: 13px; color: color-mix(in srgb, var(--c-fg) 55%, transparent); padding-top: 2px; }
+  .steps b { display: block; font-weight: 500; }
+  .steps span { color: color-mix(in srgb, var(--c-fg) 66%, transparent); font-size: 15px; }
 
-  /* Ник бота с кнопкой копирования (по мотивам DesignBookmark Motion · Copy Button):
-     значок поворачивается и сменяется галочкой, слово уезжает вверх — «Скопировано» */
+  /* Ник бота с кнопкой копирования (по мотивам DesignBookmark Motion · Copy Button) */
   .cmd { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 6px 6px 6px 16px; border-radius: 14px;
          background: color-mix(in srgb, var(--c-fg) 8%, transparent); width: fit-content; max-width: 100%; }
   .cmd code { font-family: var(--mono); font-size: 14px; color: var(--c-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -234,49 +242,43 @@
   .cp.done .i-copy { opacity: 0; transform: scale(.5) rotate(-40deg); }
   .cp.done .i-ok { opacity: 1; transform: none; }
   .cp.done .word span { transform: translateY(-18px); }
-  .contact .links { justify-content: flex-end; }
 
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer { padding: 48px 0; color: var(--muted); font-size: 14px; }
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 
   .enter { opacity: 0; transform: translateY(8px); animation: enter 480ms var(--ease) forwards; }
   .enter-2 { animation-delay: 60ms; } .enter-3 { animation-delay: 120ms; }
   @keyframes enter { to { opacity: 1; transform: none; } }
-  [hidden] { display: none !important; }
 
   @media (max-width: 1000px) {
-    .hero-grid, .flagship, .about-grid { grid-template-columns: 1fr; }
+    .hero, .me, .contact, .work.big { grid-template-columns: 1fr; }
     .phone { margin: 0 auto; }
-    .browser { border-left: 0; border-top: 1px solid var(--line); }
     .services { grid-template-columns: 1fr 1fr; }
-    .wide { grid-template-columns: 1fr; }
-    .sheet-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
     .process { grid-template-columns: 1fr 1fr; }
-    .contact { grid-template-columns: 1fr; padding: 40px; }
-    .contact .links { justify-content: flex-start; }
-    .nav ul { display: none; }
-    .theme-sw { margin-left: auto; }
+    .work.big .media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    .contact { padding: 40px; gap: 32px; }
+    .me, .do-head { padding-top: 80px; }
+  }
+  @media (max-width: 760px) {
+    .logo { display: none; }
+    .nav { gap: 12px; justify-content: space-between; }
+    .works { grid-template-columns: 1fr; }
+    .proj-filter { width: 100%; overflow-x: auto; }
   }
   @media (max-width: 600px) {
-    .nav { gap: 12px; }
-    .logo { font-size: 15px; }
-    .nav .btn-sm { padding: 0 12px; font-size: 13px; }
-    .container { width: calc(100% - 40px); }
-    section { padding: 64px 0; }
-    h2 { font-size: 30px; }
-    .hero { padding: 48px 0 80px; }
+    .container { width: calc(100% - 32px); }
+    h2 { font-size: 32px; }
+    .hero { padding-top: 48px; }
     .phone { width: 100%; max-width: 340px; height: 640px; }
-    .grid-2, .services, .process { grid-template-columns: 1fr; }
-    .sheet th:nth-child(4), .sheet td:nth-child(4), .sheet th:nth-child(5), .sheet td:nth-child(5) { display: none; }
-    .sheet-wrap { padding: 16px; }
-    .sheet { border-right: 1px solid var(--line-strong); border-radius: 10px; }
-    .sheet td.t { max-width: 150px; }
-    .sheet th, .sheet td { padding: 8px; }
-    .case-body { padding: 24px; }
-    .browser { padding: 16px 0 0 16px; }
-    .browser-win { min-height: 320px; }
-    .browser-view iframe { transform: scale(0.3); }
-    .contact { padding: 32px 24px; }
+    .services, .process { grid-template-columns: 1fr; }
+    .numbers b { font-size: 32px; }
+    .block { padding-top: 72px; }
+    .seg > a, .seg > button { padding: 0 10px; }
+    .cp .word { display: none; }
+    .cp { padding: 0 9px; }
+    .work-body { padding: 20px; }
+    .contact { padding: 32px 20px; }
+    .flow .outs { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; } .enter { animation: none; opacity: 1; transform: none; } .btn:active { transform: none; }
@@ -287,127 +289,76 @@
 <a class="skip" href="#main">К содержимому</a>
 
 <header>
-  <nav class="container nav" aria-label="Основное меню">
-    <a href="#" class="logo" id="logo-name">Портфолио</a>
-    <ul>
-      <li><a href="#projects" data-roll>Проекты</a></li>
-      <li><a href="#services" data-roll>Чем помогаю</a></li>
-      <li><a href="#about" data-roll>Обо мне</a></li>
-    </ul>
+  <nav class="container nav" aria-label="Разделы">
+    <a href="#about" class="logo">Армен Григорян</a>
+    <div class="seg" id="tabs">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#about" data-sec="about">Обо мне</a>
+      <a href="#projects" data-sec="projects">Проекты</a>
+      <a href="#contact" data-sec="contact">Связь</a>
+    </div>
     <button class="theme-sw" id="theme-sw" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема">
       <i><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></i>
     </button>
-    <a href="#contact" class="btn btn-dark btn-sm">Обсудить проект</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
-    <div>
-      <span class="status enter">Принимаю заказы</span>
-      <h1 id="hero-title" class="enter" aria-label="Делаю Telegram-ботов, мини-приложения, сайты и парсеры для малого бизнеса">
-        <span aria-hidden="true">Делаю <span class="wr" id="wr"><span class="wr-word">Telegram-ботов</span></span><br><span class="sub">для малого бизнеса</span></span>
-      </h1>
-      <p class="lead enter enter-2" id="hero-lead">Делаю то, что приносит заявки: запись клиентов, приём заказов, уведомления владельцу, сбор данных в Excel. Мини-приложение на этой странице — настоящее, из моего портфолио: его можно потрогать.</p>
-      <div class="actions enter enter-2">
-        <a href="#contact" class="btn btn-dark mag" id="mag"><span class="mag-lbl" id="mag-lbl">Обсудить проект</span></a>
-        <a href="#projects" class="btn btn-quiet">Смотреть проекты</a>
+<!-- ===================== ОБО МНЕ ===================== -->
+<section id="about" aria-labelledby="hero-title" style="scroll-margin-top:200px">
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="status enter">Принимаю заказы</span>
+        <h1 id="hero-title" class="enter" aria-label="Делаю Telegram-ботов, мини-приложения, сайты и парсеры для малого бизнеса">
+          <span aria-hidden="true">Делаю <span class="wr" id="wr"><span class="wr-word">Telegram-ботов</span></span><br><span class="sub">для малого бизнеса</span></span>
+        </h1>
+        <p class="lead enter enter-2">Запись клиентов, приём заказов, уведомления владельцу, сбор данных в Excel и сайты, которые приводят заявки. Мини-приложение рядом — настоящее, из моего портфолио: его можно потрогать.</p>
+        <div class="actions enter enter-2">
+          <a href="#contact" class="btn btn-dark">Обсудить проект</a>
+          <a href="#projects" class="btn btn-quiet">Смотреть проекты</a>
+        </div>
+      </div>
+      <div class="enter enter-3">
+        <div class="phone"><iframe src="barber-cloud/webapp/index.html?v=2" title="Мини-приложение записи Barber Lab, демо" loading="eager"></iframe></div>
+        <p class="phone-cap"><span class="status">Мини-приложение · демо-режим</span></p>
       </div>
     </div>
-    <div class="enter enter-3" style="position:relative">
-      <div class="phone"><iframe src="barber-cloud/webapp/index.html?v=2" title="Мини-приложение записи Barber Lab, демо" loading="eager"></iframe></div>
-      <p class="phone-cap"><span class="status">Мини-приложение · демо-режим</span></p>
-    </div>
-  </div>
-</section>
 
-<section id="projects" aria-labelledby="projects-title">
-  <div class="container">
-    <p class="label">Проекты</p>
-    <h2 id="projects-title">Всё работает вживую — можно открыть и проверить</h2>
-
-    <div class="projects">
-      <article class="case flagship">
-        <div class="case-body">
-          <span class="status">Работает · сайт + Telegram Serverless</span>
-          <h3>Barber Lab: онлайн-запись для барбершопа</h3>
-          <p>Связка из трёх частей: сайт с живым виджетом свободного времени, бот записи и мини-приложение в Telegram. Клиент выбирает услугу и слот, владелец сразу получает уведомление.</p>
-          <ul class="facts">
-            <li>Защита от двойной записи на уровне базы</li>
-            <li>Запись в чате или в мини-приложении в два касания, отмена там же</li>
-            <li>Админ: расписание на сегодня и завтра, рассылка клиентам</li>
-            <li>Хостинг бесплатный: бот и база живут на инфраструктуре Telegram</li>
-          </ul>
-          <div class="stack"><span>JavaScript</span><span>Telegram Bot API</span><span>Mini Apps</span><span>Serverless</span><span>SQLite</span><span>HTML/CSS</span></div>
-          <div class="links">
-            <a class="btn btn-dark btn-sm" href="landing/index.html" target="_blank" rel="noopener">Открыть сайт</a>
-            <a class="btn btn-quiet btn-sm" href="https://t.me/barberlab_demo_4821_bot" target="_blank" rel="noopener">Открыть бота</a>
-            <a class="btn btn-quiet btn-sm" data-code="barber-cloud" hidden>Код</a>
-          </div>
+    <div class="me">
+      <div class="me-text">
+        <p class="label">Обо мне</p>
+        <h2>Привет, я Армен</h2>
+        <p>Разработчик-фрилансер. Делаю Telegram-ботов, мини-приложения и сайты для малого бизнеса — барбершопов, кофеен, студий, школ и мастерских.</p>
+        <p>Работаю с современными ИИ-инструментами разработки, поэтому быстро довожу идею до рабочей версии. Прежде чем отдать проект, проверяю его руками на живых данных.</p>
+        <p>Хостинг подбираю бесплатный там, где это возможно: сайты — на GitHub Pages, боты и их база — на Telegram Serverless. Платить за сервер каждый месяц не придётся.</p>
+      </div>
+      <div>
+        <div class="numbers">
+          <div><b><span class="odo" id="odo-works" aria-label="11"></span></b><span>проектов в портфолио</span></div>
+          <div><b>0 ₽</b><span>в месяц за хостинг ботов</span></div>
+          <div><b>1 день</b><span>на ответ по заявке</span></div>
+          <div><b>100%</b><span>код и доступы остаются у вас</span></div>
         </div>
-        <div class="browser" aria-hidden="true">
-          <div class="browser-win">
-            <div class="browser-bar"><i></i><i></i><i></i><span>barber-lab · лендинг</span></div>
-            <div class="browser-view"><iframe src="landing/index.html" title="Лендинг Barber Lab" loading="lazy" tabindex="-1"></iframe></div>
-          </div>
+        <div class="skills">
+          <div><h3>Языки и основа</h3><div class="stack"><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span></div></div>
+          <div><h3>Telegram</h3><div class="stack"><span>Bot API</span><span>aiogram 3</span><span>Mini Apps</span><span>Serverless</span><span>Stars</span></div></div>
+          <div><h3>Бэкенд и данные</h3><div class="stack"><span>FastAPI</span><span>SQLite</span><span>Google Sheets API</span><span>парсинг</span><span>Excel</span></div></div>
+          <div><h3>Инструменты</h3><div class="stack"><span>Git</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Claude Code</span></div></div>
         </div>
-      </article>
-
-      <article class="case wide">
-        <div class="sheet-wrap" aria-hidden="true">
-          <div class="sheet">
-            <div class="sheet-bar"><b>books.xlsx</b><span id="sheet-meta">лист «Книги»</span></div>
-            <table>
-              <thead><tr><th class="n">№</th><th>Название</th><th class="n">Цена, £</th><th>Рейтинг</th><th>В наличии</th></tr></thead>
-              <tbody id="sheet-rows"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="case-body">
-          <span class="status">Работает · обновляется каждую неделю</span>
-          <h3>Парсер каталога в Excel</h3>
-          <p>Собирает 1000 товаров с пагинацией: название, цена, рейтинг, наличие. Делает оформленный отчёт с фильтрами и листом сводки. GitHub сам запускает его по понедельникам. В превью — первые строки последнего отчёта.</p>
-          <div class="stack"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span><span>GitHub Actions</span></div>
-          <div class="links">
-            <a class="btn btn-dark btn-sm" href="parser/books.xlsx" download>Скачать свежий отчёт</a>
-            <a class="btn btn-quiet btn-sm" data-code="parser" hidden>Код</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid-2">
-        <article class="case"><div class="case-body">
-          <span class="status code">Код · Python</span>
-          <h3>Бот записи на aiogram</h3>
-          <p>Та же запись в барбершоп в классическом исполнении: Python, пошаговый диалог, SQLite. Покрыт тестом полного сценария, который гоняет настоящие апдейты без Telegram.</p>
-          <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>тесты</span></div>
-          <div class="links"><a class="btn btn-quiet btn-sm" data-code="bot" hidden>Код</a></div>
-        </div></article>
-
-        <article class="case"><div class="case-body">
-          <span class="status code">Код · Python</span>
-          <h3>Приём заявок с сайта</h3>
-          <p>Сервер для формы: проверка полей, ловушка для спам-ботов, лимит частоты, база, уведомление в Telegram и запись в Google Таблицу, выгрузка в CSV.</p>
-          <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>httpx</span><span>Google Sheets</span></div>
-          <div class="links"><a class="btn btn-quiet btn-sm" data-code="integration" hidden>Код</a></div>
-        </div></article>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="services" aria-labelledby="services-title">
-  <div class="container">
-    <p class="label">Чем помогаю</p>
-    <h2 id="services-title">Что могу сделать для вашего бизнеса</h2>
+    <div class="do-head">
+      <div><p class="label">Что я делаю</p><h2>Чем могу помочь бизнесу</h2></div>
+      <p class="lead" style="max-width:26rem">Берусь за задачу целиком: от первого созвона до запуска и инструкции, как всем пользоваться.</p>
+    </div>
     <div class="services">
-      <div class="service"><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p><span class="eg">Пример: бот записи Barber Lab</span></div>
-      <div class="service"><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p><span class="eg">Пример: запись в два касания</span></div>
-      <div class="service"><h3>Сайты и лендинги</h3><p>Адаптивные страницы с одной целью: чтобы посетитель оставил заявку.</p><span class="eg">Пример: лендинг барбершопа</span></div>
-      <div class="service"><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p><span class="eg">Пример: каталог → Excel по понедельникам</span></div>
+      <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-4 16-8-6.5M21 4 9 13.5V19l3-3.5"/></svg><h3>Telegram-боты</h3><p>Запись клиентов, приём заявок и заказов, рассылки, уведомления владельцу.</p><span class="eg">Barber Lab, бот заявок</span></div>
+      <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><h3>Мини-приложения</h3><p>Каталог, запись, личный кабинет прямо в Telegram — без установки и регистрации.</p><span class="eg">запись в два касания</span></div>
+      <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg><h3>Сайты и лендинги</h3><p>Адаптивные страницы с одной целью: чтобы посетитель оставил заявку.</p><span class="eg">7 сайтов в портфолио</span></div>
+      <div class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg><h3>Парсеры и интеграции</h3><p>Сбор данных в Excel и Google Таблицы, связка сайта, CRM и Telegram.</p><span class="eg">каталог → Excel каждую неделю</span></div>
     </div>
-
     <ol class="process" aria-label="Как я работаю">
       <li><b>Задача</b><span>Созваниваемся, фиксирую, что именно должно получиться</span></li>
       <li><b>Прототип</b><span>Показываю рабочую версию, а не картинку</span></li>
@@ -418,30 +369,195 @@
   </div>
 </section>
 
-<section id="about" aria-labelledby="about-title">
-  <div class="container about-grid">
-    <div class="about-text">
-      <p class="label">Обо мне</p>
-      <h2 id="about-title" style="margin-bottom:24px">Разработчик-фрилансер</h2>
-      <div id="about-body"></div>
+<!-- ===================== МОИ ПРОЕКТЫ ===================== -->
+<section id="projects" class="block" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="proj-head">
+      <div>
+        <p class="label">Мои проекты</p>
+        <h2 id="projects-title">Всё можно открыть и проверить</h2>
+        <p class="lead">Боты и парсер работают вживую. Сайты — демо для вымышленных компаний: у каждой своя тема, стиль и палитра.</p>
+      </div>
+      <div class="seg proj-filter" id="filter" role="group" aria-label="Тип проекта">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-f="all" aria-pressed="true">Все <span class="n"></span></button>
+        <button type="button" data-f="site" aria-pressed="false">Сайты <span class="n"></span></button>
+        <button type="button" data-f="bot" aria-pressed="false">Боты <span class="n"></span></button>
+        <button type="button" data-f="auto" aria-pressed="false">Автоматизация <span class="n"></span></button>
+      </div>
     </div>
-    <div class="skills">
-      <div><h3>Языки и основа</h3><div class="stack"><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span></div></div>
-      <div><h3>Telegram</h3><div class="stack"><span>Bot API</span><span>aiogram 3</span><span>Mini Apps</span><span>Serverless</span><span>Stars</span></div></div>
-      <div><h3>Бэкенд и данные</h3><div class="stack"><span>FastAPI</span><span>SQLite</span><span>Google Sheets API</span><span>парсинг</span><span>Excel</span></div></div>
-      <div><h3>Инструменты</h3><div class="stack"><span>Git</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Claude Code</span></div></div>
+
+    <div class="works" id="works">
+      <article class="work big" data-kind="site bot">
+        <div class="media"><img src="landing/cover.jpg" alt="Первый экран сайта Barber Lab" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <span class="status">Работает · сайт + бот + мини-приложение</span>
+          <h3>Barber Lab: онлайн-запись для барбершопа</h3>
+          <p>Сайт с живым виджетом свободного времени, бот записи и мини-приложение в Telegram. Клиент выбирает услугу и слот, владелец сразу получает уведомление.</p>
+          <ul>
+            <li>Защита от двойной записи на уровне базы</li>
+            <li>Запись и отмена в два касания</li>
+            <li>Админ: расписание, рассылка клиентам</li>
+          </ul>
+          <div class="stack"><span>JavaScript</span><span>Bot API</span><span>Mini Apps</span><span>Serverless</span></div>
+          <div class="links">
+            <a class="btn btn-dark btn-sm" href="landing/" target="_blank" rel="noopener">Открыть сайт</a>
+            <a class="btn btn-quiet btn-sm" href="https://t.me/barberlab_demo_4821_bot" target="_blank" rel="noopener">Открыть бота</a>
+            <a class="btn btn-quiet btn-sm" data-code="barber-cloud" hidden>Код</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="bot">
+        <div class="media" aria-hidden="true"><div class="mock">
+          <div class="chat">
+            <div class="chat-top"><i></i><div><b>Заявки · Армен</b><small>бот</small></div></div>
+            <div class="chat-body">
+              <div class="msg out">Здравствуйте! Нужен бот для записи в салон<small>14:02</small></div>
+              <div class="msg">Спасибо! Передал задачу Армену — ответ придёт сюда, в этот чат, в течение дня.<small>14:02</small></div>
+              <div class="msg">Армен: Добрый день! Расскажите, сколько у вас мастеров?<small>14:20</small></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="work-body">
+          <span class="status">Работает · Telegram Serverless</span>
+          <h3>Бот для заявок с сайта</h3>
+          <p>Клиенты пишут боту, а не в личку. Бот пересылает сообщения владельцу с темой и именем клиента, ответ уходит обратно в тот же чат.</p>
+          <div class="stack"><span>JavaScript</span><span>Bot API</span><span>Serverless</span></div>
+          <div class="links"><a class="btn btn-dark btn-sm" href="https://t.me/armen_dev_requests_bot?start=portfolio" target="_blank" rel="noopener">Открыть бота</a><a class="btn btn-quiet btn-sm" data-code="contact-bot" hidden>Код</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="auto">
+        <div class="media" aria-hidden="true">
+          <div class="sheet">
+            <div class="sheet-bar"><b>books.xlsx</b><span id="sheet-meta">лист «Книги»</span></div>
+            <table>
+              <thead><tr><th class="n">№</th><th>Название</th><th class="n">Цена, £</th><th>Рейтинг</th></tr></thead>
+              <tbody id="sheet-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="status">Работает · обновляется каждую неделю</span>
+          <h3>Парсер каталога в Excel</h3>
+          <p>Собирает 1000 товаров с пагинацией и делает оформленный отчёт с фильтрами и сводкой. GitHub сам запускает его по понедельникам.</p>
+          <div class="stack"><span>Python</span><span>BeautifulSoup</span><span>openpyxl</span><span>Actions</span></div>
+          <div class="links"><a class="btn btn-dark btn-sm" href="parser/books.xlsx" download>Скачать отчёт</a><a class="btn btn-quiet btn-sm" data-code="parser" hidden>Код</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/coffee/cover.jpg" alt="Сайт кофейни «Зерно и пар»" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · кофейня</span><span class="palette" aria-hidden="true"><i style="background:#f3ece2"></i><i style="background:#2b1d14"></i><i style="background:#c2502e"></i></span></div>
+          <h3>Зерно и пар</h3>
+          <p>Тёплая классика с антиквой: меню-доска с вкладками, зёрна недели со шкалой кислотности, бронь столика.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/coffee/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/fitness/cover.jpg" alt="Сайт фитнес-студии «Пульс»" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · фитнес-студия</span><span class="palette" aria-hidden="true"><i style="background:#0b0b0b"></i><i style="background:#c6f432"></i><i style="background:#f5f5f5"></i></span></div>
+          <h3>Пульс</h3>
+          <p>Чёрный с кислотным лаймом и плакатной типографикой. Расписание на неделю с местами и записью в один клик.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/fitness/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/dental/cover.jpg" alt="Сайт стоматологии «Белая линия»" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · стоматология</span><span class="palette" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#0f766e"></i><i style="background:#0f1f1d"></i></span></div>
+          <h3>Белая линия</h3>
+          <p>Спокойный белый с бирюзой. Запись к врачу: услуга, специалист и свободное время с ценой сразу.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/dental/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/flowers/cover.jpg" alt="Сайт цветочной мастерской «Флёр»" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · цветочная мастерская</span><span class="palette" aria-hidden="true"><i style="background:#fbeff0"></i><i style="background:#1f3d2b"></i><i style="background:#d1495b"></i></span></div>
+          <h3>Флёр</h3>
+          <p>Пудровый, тёмно-зелёный и роза. Конструктор букета: цветы появляются на картинке, цена считается вживую.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/flowers/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/english/cover.jpg" alt="Сайт школы английского Hello Club" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · школа английского</span><span class="palette" aria-hidden="true"><i style="background:#ffd23f"></i><i style="background:#1b1b3a"></i><i style="background:#ff6b4a"></i></span></div>
+          <h3>Hello Club</h3>
+          <p>Яркий и игривый, как стикеры в тетради. Тест уровня за минуту подсвечивает подходящий курс.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/english/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="site">
+        <div class="media"><img src="works/architect/cover.jpg" alt="Сайт архитектурного бюро «Квадрат»" loading="lazy" width="1200" height="750"></div>
+        <div class="work-body">
+          <div class="meta-row"><span class="status code">Сайт · архитектурное бюро</span><span class="palette" aria-hidden="true"><i style="background:#ecebe7"></i><i style="background:#111111"></i><i style="background:#8a877f"></i></span></div>
+          <h3>Квадрат</h3>
+          <p>Швейцарская сетка и тонкие линии. Индекс проектов как спецификация: наведите на строку — чертится план.</p>
+          <div class="links"><a class="btn btn-quiet btn-sm" href="works/architect/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="bot">
+        <div class="media" aria-hidden="true"><div class="mock">
+          <div class="term">
+            <div><span class="dim">$</span> pytest -q</div>
+            <div>tests/test_flow.py <span class="ok">.......</span></div>
+            <div class="dim">start → услуга → день → время → подтверждение</div>
+            <div class="dim">отмена записи → слот снова свободен</div>
+            <div><span class="ok">7 passed</span> <span class="dim">in 0.41s</span></div>
+          </div>
+        </div></div>
+        <div class="work-body">
+          <span class="status code">Код · Python</span>
+          <h3>Бот записи на aiogram</h3>
+          <p>Запись в барбершоп в классическом исполнении: пошаговый диалог и SQLite. Тест гоняет полный сценарий на настоящих апдейтах без Telegram.</p>
+          <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>pytest</span></div>
+          <div class="links"><a class="btn btn-quiet btn-sm" data-code="bot" hidden>Код</a></div>
+        </div>
+      </article>
+
+      <article class="work" data-kind="auto">
+        <div class="media" aria-hidden="true"><div class="mock">
+          <div class="flow">
+            <div class="node">Форма на сайте <span>POST /lead</span></div>
+            <div class="arrow"></div>
+            <div class="node">Проверка и антиспам <span>лимит · ловушка</span></div>
+            <div class="arrow"></div>
+            <div class="outs"><div class="node">Telegram</div><div class="node">Таблица</div><div class="node">CSV</div></div>
+          </div>
+        </div></div>
+        <div class="work-body">
+          <span class="status code">Код · Python</span>
+          <h3>Приём заявок с сайта</h3>
+          <p>Сервер для формы: проверка полей, ловушка для спам-ботов, лимит частоты, база, уведомление в Telegram и запись в Google Таблицу.</p>
+          <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>httpx</span><span>Google Sheets</span></div>
+          <div class="links"><a class="btn btn-quiet btn-sm" data-code="integration" hidden>Код</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="contact" aria-labelledby="contact-title" style="padding-top:0">
+<!-- ===================== СВЯЗЬ СО МНОЙ ===================== -->
+<section id="contact" class="block" aria-labelledby="contact-title" style="padding-bottom:0">
   <div class="container">
     <div class="contact">
       <div>
+        <p class="label">Связь со мной</p>
         <h2 id="contact-title">Расскажите о задаче</h2>
-        <p>Напишите боту: в чём задача, какие сроки, есть ли пример. Отвечу в течение дня прямо в этом чате — что можно сделать, как это будет работать и что понадобится от вас.</p>
-        <div class="cmd" id="bot-cmd" hidden>
-          <code id="bot-handle"></code>
+        <p>Напишите моему боту: в чём задача, какие сроки, есть ли пример. Сообщение придёт мне, а ответ — вам в тот же чат.</p>
+        <div class="cmd">
+          <code>@armen_dev_requests_bot</code>
           <button class="cp" id="cp" type="button" aria-label="Скопировать ник бота">
             <span class="ic" aria-hidden="true">
               <svg class="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg>
@@ -451,8 +567,17 @@
           </button>
           <span class="sr-only" role="status" id="cp-status"></span>
         </div>
+        <div class="links">
+          <a class="btn btn-light" href="https://t.me/armen_dev_requests_bot?start=site" target="_blank" rel="noopener">Написать боту в Telegram</a>
+          <a class="btn btn-ghost" href="https://github.com/w29ww" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <span class="status">Отвечу в течение дня</span>
       </div>
-      <div class="links" id="contact-links"></div>
+      <ol class="steps" aria-label="Как проходит первый контакт">
+        <li><div><b>Пишете боту</b><span>Пара фраз о задаче — этого достаточно, чтобы начать.</span></div></li>
+        <li><div><b>Задаю вопросы</b><span>Уточняю детали и предлагаю, как это лучше сделать.</span></div></li>
+        <li><div><b>Называю срок и цену</b><span>Фиксируем, что получится в итоге, и я берусь за работу.</span></div></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -460,54 +585,83 @@
 
 <footer>
   <div class="container">
-    <span id="footer-name"></span>
+    <span>Армен Григорян · разработчик-фрилансер</span>
     <span>Сайт размещён бесплатно на GitHub Pages, боты — на Telegram Serverless</span>
   </div>
 </footer>
 
 <script>
-  // ===== Данные о владельце портфолио. Заполняется один раз — остальное подстроится само. =====
-  const PROFILE = {
-    name: "Армен Григорян", // имя для шапки и подписи
-    about: [],           // абзацы «Обо мне»
-    bot: "armen_dev_requests_bot", // бот заявок: клиенты пишут ему, он пересылает владельцу
-    email: "",
-    github: "https://github.com/w29ww/w29ww.github.io", // репозиторий с кодом проектов
-  };
-
   const $ = (id) => document.getElementById(id);
-  if (PROFILE.name) { $("logo-name").textContent = PROFILE.name; $("about-title").textContent = PROFILE.name; $("footer-name").textContent = PROFILE.name; document.title = `${PROFILE.name} — Telegram-боты, мини-приложения и сайты`; }
-  $("about-body").innerHTML = (PROFILE.about.length ? PROFILE.about : [
-    "Делаю Telegram-ботов, мини-приложения и сайты для малого бизнеса. Работаю с современными ИИ-инструментами разработки, поэтому быстро довожу идею до рабочей версии — и проверяю её руками, прежде чем отдать.",
-  ]).map((p) => `<p>${p}</p>`).join("");
-  const links = [];
-  if (PROFILE.bot) {
-    links.push(`<a class="btn btn-light" href="https://t.me/${PROFILE.bot}?start=site" target="_blank" rel="noopener">Написать боту в Telegram</a>`);
-    $("bot-handle").textContent = "@" + PROFILE.bot;
-    $("bot-cmd").hidden = false;
-    // Copy Button: значок → галочка, «Скопировать» → «Скопировано», через 1,8 с обратно
-    const cp = $("cp"); let t = null;
-    cp.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("@" + PROFILE.bot); } catch {}
-      cp.classList.add("done"); $("cp-status").textContent = "Ник бота скопирован";
-      clearTimeout(t); t = setTimeout(() => { cp.classList.remove("done"); $("cp-status").textContent = ""; }, 1800);
-    });
-  }
-  if (PROFILE.email) links.push(`<a class="btn btn-ghost" href="mailto:${PROFILE.email}">${PROFILE.email}</a>`);
-  if (PROFILE.github) links.push(`<a class="btn btn-ghost" href="${PROFILE.github.replace(/\/[^/]+$/, "")}" target="_blank" rel="noopener">GitHub</a>`);
-  $("contact-links").innerHTML = links.join("");
-  if (PROFILE.github) document.querySelectorAll("[data-code]").forEach((a) => {
-    a.href = `${PROFILE.github}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+  const GITHUB = "https://github.com/w29ww/w29ww.github.io";
+  document.querySelectorAll("[data-code]").forEach((a) => {
+    a.href = `${GITHUB}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
   });
 
   // Микро-анимации ниже маленькие и не вызывают ощущения движения, поэтому играют всегда —
-  // даже при системной настройке «уменьшить движение» (она выключает только крупное движение и плавную прокрутку)
+  // даже при системной настройке «уменьшить движение» (она выключает только плавную прокрутку и появление блоков)
+
+  // ===== Таблетка в сегментах: подложка переезжает к выбранному пункту =====
+  function movePill(seg, el) {
+    const pill = seg.querySelector(".pill");
+    if (!el) { pill.style.opacity = "0"; return; }
+    const first = pill.style.opacity !== "1";
+    if (first) pill.style.transition = "none";
+    pill.style.width = el.offsetWidth + "px";
+    pill.style.transform = `translateX(${el.offsetLeft}px)`;
+    pill.style.opacity = "1";
+    if (first) { pill.offsetWidth; pill.style.transition = ""; }
+  }
+
+  // ===== Вкладки разделов в шапке: подсвечивают раздел, который сейчас на экране =====
+  (() => {
+    const tabs = $("tabs"), links = [...tabs.querySelectorAll("a")];
+    const secs = links.map((a) => $(a.dataset.sec));
+    let current = null, lock = 0;
+    const set = (a) => {
+      if (a === current) return; current = a;
+      links.forEach((l) => l.setAttribute("aria-current", String(l === a)));
+      movePill(tabs, a);
+    };
+    const spy = () => {
+      if (Date.now() < lock) return;
+      const y = innerHeight * 0.4;
+      let idx = 0;
+      secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) idx = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) idx = secs.length - 1;
+      set(links[idx]);
+    };
+    links.forEach((a) => a.addEventListener("click", () => { set(a); lock = Date.now() + 900; }));
+    let ticking = false;
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, { passive: true });
+    addEventListener("resize", () => { const a = current; current = null; set(a); });
+    document.fonts?.ready.then(() => { const a = current; current = null; set(a || links[0]); });
+    spy();
+  })();
+
+  // ===== Фильтр проектов =====
+  (() => {
+    const seg = $("filter"), btns = [...seg.querySelectorAll("button")];
+    const works = [...document.querySelectorAll("#works .work")];
+    btns.forEach((b) => {
+      const f = b.dataset.f;
+      b.querySelector(".n").textContent = works.filter((w) => f === "all" || w.dataset.kind.split(" ").includes(f)).length;
+    });
+    const apply = (b) => {
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      movePill(seg, b);
+      const f = b.dataset.f;
+      works.forEach((w) => { w.hidden = !(f === "all" || w.dataset.kind.split(" ").includes(f)); });
+    };
+    btns.forEach((b) => b.addEventListener("click", () => apply(b)));
+    addEventListener("resize", () => movePill(seg, btns.find((b) => b.getAttribute("aria-pressed") === "true")));
+    document.fonts?.ready.then(() => movePill(seg, btns.find((b) => b.getAttribute("aria-pressed") === "true")));
+    movePill(seg, btns[0]);
+  })();
 
   // ===== Word Roll в заголовке =====
   (() => {
     const WORDS = ["Telegram-ботов", "мини-приложения", "сайты", "парсеры"];
     const slot = $("wr");
-    if (!slot) return;
     let i = 0, current = slot.querySelector(".wr-word");
     const split = (word, cls) => {
       const el = document.createElement("span");
@@ -515,9 +669,8 @@
       [...word].forEach((ch) => { const s = document.createElement("span"); s.className = "ch" + (cls ? " " + cls : ""); s.textContent = ch; el.appendChild(s); });
       return el;
     };
-    // первое слово тоже разбиваем на буквы, чтобы оно могло уехать
     const first = split(WORDS[0]); slot.replaceChild(first, current); current = first;
-    const next = () => {
+    setInterval(() => {
       if (document.hidden) return;
       i = (i + 1) % WORDS.length;
       const incoming = split(WORDS[i], "below");
@@ -528,34 +681,7 @@
       [...incoming.children].forEach((c, k) => setTimeout(() => c.classList.remove("below"), 60 + k * 28));
       const old = current; current = incoming;
       setTimeout(() => { old.remove(); incoming.classList.remove("incoming"); slot.style.width = ""; }, 60 + incoming.children.length * 28 + 560);
-    };
-    setInterval(next, 2600);
-  })();
-
-  // ===== Magnetic Button на главной кнопке первого экрана =====
-  (() => {
-    const btn = $("mag"), lbl = $("mag-lbl");
-    if (!btn || !matchMedia("(pointer: fine)").matches) return;
-    const R = 140;
-    const S = (k, c) => ({ x: 0, v: 0, t: 0, k, c });
-    const bx = S(170, 16), by = S(170, 16), lx = S(220, 18), ly = S(220, 18);
-    let raf = 0, last = 0;
-    const tick = (now) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-      for (const s of [bx, by, lx, ly]) for (let n = 0; n < 4; n++) { const a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt / 4; s.x += s.v * dt / 4; }
-      btn.style.transform = `translate(${bx.x.toFixed(2)}px, ${by.x.toFixed(2)}px)`;
-      lbl.style.transform = `translate(${lx.x.toFixed(2)}px, ${ly.x.toFixed(2)}px)`;
-      const moving = [bx, by, lx, ly].some((s) => Math.abs(s.x - s.t) > 0.05 || Math.abs(s.v) > 0.05);
-      raf = moving ? requestAnimationFrame(tick) : 0;
-    };
-    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2 - bx.x), dy = e.clientY - (r.top + r.height / 2 - by.x);
-      const d = Math.hypot(dx, dy), pull = d < R ? 1 - (d / R) * 0.35 : 0;
-      bx.t = dx * 0.3 * pull; by.t = dy * 0.35 * pull; lx.t = dx * 0.12 * pull; ly.t = dy * 0.16 * pull;
-      kick();
-    }, { passive: true });
+    }, 2600);
   })();
 
   // ===== Odometer: столбики цифр прокручиваются до числа, когда видны =====
@@ -572,28 +698,37 @@
     });
     new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { roll(); obs.disconnect(); } }, { threshold: 0.6 }).observe(root);
   }
+  startOdometer($("odo-works"), document.querySelectorAll("#works .work").length);
+
+  // ===== Copy Button: значок → галочка, «Скопировать» → «Скопировано» =====
+  (() => {
+    const cp = $("cp"); let t = null;
+    cp.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("@armen_dev_requests_bot"); } catch {}
+      cp.classList.add("done"); $("cp-status").textContent = "Ник бота скопирован";
+      clearTimeout(t); t = setTimeout(() => { cp.classList.remove("done"); $("cp-status").textContent = ""; }, 1800);
+    });
+  })();
 
   // ===== Переключатель темы (по мотивам DesignBookmark Motion · Toggle Switch) =====
-  // Две пружины: позиция кружка и его «вытягивание». Щелчок толкает вытягивание,
-  // кружок растягивается в сторону движения и с лёгкой пружиной встаёт на место.
   (() => {
     const root = document.documentElement, sw = $("theme-sw"), knob = sw.firstElementChild;
     const spring = (x, k, c) => ({ x, v: 0, t: x, k, c });
     const on = () => root.dataset.theme === "dark";
     const P = spring(on() ? 1 : 0, 320, 22), W = spring(0, 300, 20);
     let raf = 0, last = 0;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
     const render = () => {
-      const grow = Math.min(1, Math.max(0, W.x)) * 10, x = P.x * 20;
+      const grow = clamp(W.x) * 10, x = P.x * 20;
       knob.style.width = (26 + grow).toFixed(2) + "px";
-      knob.style.transform = `translateX(${(on() ? x - grow * Math.min(1, Math.max(0, P.x)) : x).toFixed(2)}px)`;
-      sw.style.background = `color-mix(in srgb, var(--accent) ${(Math.min(1, Math.max(0, P.x)) * 100).toFixed(1)}%, var(--raised))`;
+      knob.style.transform = `translateX(${(on() ? x - grow * clamp(P.x) : x).toFixed(2)}px)`;
+      sw.style.background = `color-mix(in srgb, var(--accent) ${(clamp(P.x) * 100).toFixed(1)}%, var(--raised))`;
     };
     const tick = (now) => {
       const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
       for (const s of [P, W]) for (let i = 0; i < 4; i++) { const a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt / 4; s.x += s.v * dt / 4; }
       render();
-      const settled = [P, W].every((s) => Math.abs(s.x - s.t) < 0.001 && Math.abs(s.v) < 0.001);
-      raf = settled ? 0 : requestAnimationFrame(tick);
+      raf = [P, W].every((s) => Math.abs(s.x - s.t) < 0.001 && Math.abs(s.v) < 0.001) ? 0 : requestAnimationFrame(tick);
     };
     const sync = () => sw.setAttribute("aria-checked", String(on()));
     sw.addEventListener("click", () => {
@@ -606,33 +741,15 @@
     sync(); render();
   })();
 
-  // Превью отчёта парсера: GitHub Actions каждую неделю обновляет parser/books_preview.json
+  // ===== Превью отчёта парсера: GitHub Actions каждую неделю обновляет parser/books_preview.json =====
   fetch("parser/books_preview.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
     if (!d) return;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     $("sheet-meta").innerHTML = `обновлён ${d.updated} · <span class="odo" id="rows-odo" aria-label="${d.total}"></span> строк`;
     startOdometer($("rows-odo"), d.total);
     $("sheet-rows").innerHTML = d.rows.map((b, i) => `<tr><td class="n m">${i + 1}</td><td class="t">${esc(b.title)}</td>
-      <td class="n">${b.price.toFixed(2)}</td><td class="r">${"★".repeat(b.rating)}</td><td>${b.in_stock ? "да" : "нет"}</td></tr>`).join("") +
-      `<tr class="more"><td></td><td colspan="4">ещё ${(d.total - d.rows.length).toLocaleString("ru-RU")} строк · средняя цена £${d.avg_price.toFixed(2)}</td></tr>`;
+      <td class="n">${b.price.toFixed(2)}</td><td class="r">${"★".repeat(b.rating)}</td></tr>`).join("");
   }).catch(() => {});
-
-  // Roll links (по мотивам DesignBookmark Motion) — без пружинного движка, на CSS-переходах с задержкой по буквам
-  document.querySelectorAll("[data-roll]").forEach((link) => {
-    const word = link.textContent; link.setAttribute("aria-label", word); link.textContent = "";
-    const wrap = document.createElement("span"); wrap.className = "roll"; wrap.setAttribute("aria-hidden", "true");
-    const inners = [...word].map((ch, k) => {
-      const c = document.createElement("span"); c.className = "ch";
-      c.innerHTML = '<span class="in"><i></i><i></i></span>'; c.querySelectorAll("i").forEach((i) => (i.textContent = ch));
-      const inner = c.firstChild;
-      inner.style.transition = `transform 320ms cubic-bezier(0.22, 1, 0.36, 1) ${k * 25}ms`;
-      wrap.appendChild(c); return inner;
-    });
-    link.appendChild(wrap);
-    const set = (on) => inners.forEach((i) => (i.style.transform = on ? "translateY(-50%)" : ""));
-    ["pointerenter", "focus"].forEach((e) => link.addEventListener(e, () => set(true)));
-    ["pointerleave", "blur"].forEach((e) => link.addEventListener(e, () => set(false)));
-  });
 </script>
 </body>
 </html>

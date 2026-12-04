@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Флёр — цветочная мастерская</title>
+<meta name="description" content="Цветочная мастерская «Флёр»: соберите букет сами — цена считается сразу. Доставка по городу за 2 часа.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%231f3d2b'/><circle cx='16' cy='14' r='6' fill='%23d1495b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Направление: мастерская флориста — розовая бумага для упаковки, тёмная зелень стеблей, одна роза-акцент.
+     Фирменная деталь — букет собирается из кругов прямо на странице, а цена считается как в чеке. */
+  :root { --paper: #fbeff0; --paper-2: #f5e1e3; --white: #fffafa; --green: #1f3d2b; --green-2: #2f5a40; --rose: #d1495b; --text: #1f3d2b; --text-2: #4f6656; --muted: #7d8c82;
+          --line: rgba(31,61,43,.14); --serif: "Prata", Georgia, serif; --sans: "Montserrat", system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--text); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 999px; font: 500 15px var(--sans); border: 0; cursor: pointer;
+         transition: background-color 150ms var(--ease), transform 100ms var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn-green { background: var(--green); color: var(--paper); }
+  .btn-green:hover { background: var(--green-2); }
+  .btn-line { box-shadow: inset 0 0 0 1px var(--green); color: var(--green); background: transparent; }
+  .btn-line:hover { background: var(--paper-2); }
+
+  header .nav { display: flex; align-items: center; gap: 32px; height: 84px; }
+  .logo { font-family: var(--serif); font-size: 28px; margin-right: auto; }
+  .logo span { color: var(--rose); }
+  .nav a:not(.logo):not(.btn) { font-size: 14px; color: var(--text-2); }
+  .nav a:not(.logo):not(.btn):hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 40px 0 96px; }
+  .hero h1 { font-size: clamp(50px, 6.4vw, 92px); }
+  .hero h1 em { font-style: normal; color: var(--rose); }
+  .hero p { font-size: 18px; color: var(--text-2); max-width: 30rem; margin: 28px 0 36px; }
+  .hero .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 40px; margin-top: 48px; }
+  .facts b { font-family: var(--serif); font-size: 32px; font-weight: 400; display: block; line-height: 1.1; }
+  .facts span { font-size: 13px; color: var(--muted); }
+  .hero-art { aspect-ratio: 1; border-radius: 50% 50% 24px 24px; background: var(--green); display: grid; place-items: center; overflow: hidden; }
+  .hero-art svg { width: 84%; height: auto; }
+
+  section { padding: 104px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
+  .head h2 { font-size: clamp(38px, 4.6vw, 60px); }
+  .head p { color: var(--text-2); max-width: 26rem; }
+
+  /* Конструктор букета */
+  .builder { background: var(--white); border-radius: 32px; display: grid; grid-template-columns: 1fr 380px; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+  .stage { background: var(--paper-2); display: grid; place-items: center; padding: 32px; min-height: 480px; position: relative; }
+  .stage svg { width: min(100%, 420px); height: auto; }
+  .stage .empty { position: absolute; color: var(--muted); font-size: 14px; bottom: 28px; }
+  .stage circle.f { transform-box: fill-box; transform-origin: center; animation: pop 400ms var(--ease) both; }
+  @keyframes pop { from { transform: scale(0); } }
+  .panel { padding: 32px; display: flex; flex-direction: column; }
+  .panel h3 { font-size: 26px; margin-bottom: 4px; }
+  .panel > p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .stems { list-style: none; display: grid; gap: 4px; }
+  .stems li { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dot { width: 20px; height: 20px; border-radius: 50%; }
+  .stems b { font-weight: 500; font-size: 15px; display: block; }
+  .stems small { color: var(--muted); font-size: 12px; }
+  .stepper { display: flex; align-items: center; gap: 4px; }
+  .stepper button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--paper); color: var(--green); font: 500 18px var(--sans); cursor: pointer; line-height: 1; }
+  .stepper button:hover { background: var(--paper-2); }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper output { min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .wrapo { display: flex; gap: 6px; margin-top: 20px; }
+  .wrapo button { flex: 1; height: 40px; border-radius: 999px; border: 0; background: var(--paper); color: var(--text-2); font: 500 13px var(--sans); cursor: pointer; }
+  .wrapo button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+  .total { margin-top: auto; padding-top: 24px; }
+  .total .line { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+  .total .sum { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 16px; }
+  .total .sum b { font-family: var(--serif); font-weight: 400; font-size: 38px; font-variant-numeric: tabular-nums; }
+  .total .btn { width: 100%; }
+  .note { color: var(--green-2); font-size: 13px; margin-top: 10px; min-height: 20px; }
+
+  .ready { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--white); border-radius: 28px; overflow: hidden; }
+  .card .pic { aspect-ratio: 4/3.4; display: grid; place-items: center; }
+  .card .pic svg { width: 62%; }
+  .card .body { padding: 20px 24px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card h3 { font-size: 24px; }
+  .card small { color: var(--muted); font-size: 13px; display: block; margin-top: 4px; font-family: var(--sans); }
+  .card .price { font-weight: 600; white-space: nowrap; }
+
+  .delivery { background: var(--green); color: var(--paper); border-radius: 40px; padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .delivery h2 { font-size: clamp(36px, 4.2vw, 54px); }
+  .delivery ul { list-style: none; display: grid; gap: 20px; }
+  .delivery li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; border-top: 1px solid rgba(251,239,240,.18); padding-top: 20px; }
+  .delivery li b { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+  .delivery li p { color: rgba(251,239,240,.72); font-size: 15px; }
+  footer { padding: 48px 0 64px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .hero, .builder, .delivery { grid-template-columns: 1fr; }
+    .ready { grid-template-columns: 1fr 1fr; }
+    .nav a:not(.logo):not(.btn) { display: none; }
+    .delivery { padding: 40px 28px; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 600px) { .ready { grid-template-columns: 1fr; } .hero-art { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><nav class="wrap nav" aria-label="Меню">
+  <a href="#" class="logo">Флёр<span>.</span></a>
+  <a href="#build">Собрать букет</a><a href="#ready">Готовые</a><a href="#delivery">Доставка</a>
+  <a href="#build" class="btn btn-green">Заказать</a>
+</nav></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Букет, который вы <em>собрали сами</em></h1>
+    <p>Выберите цветы и упаковку — флорист соберёт букет в мастерской и привезёт за 2 часа. Цена видна сразу, без звонка менеджеру.</p>
+    <div class="row"><a href="#build" class="btn btn-green">Собрать букет</a><a href="#ready" class="btn btn-line">Готовые букеты</a></div>
+    <div class="facts"><div><b>2 часа</b><span>доставка по городу</span></div><div><b>с 9 до 22</b><span>каждый день</span></div><div><b>3 дня</b><span>стоят свежими</span></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <g stroke="#6f9a7a" stroke-width="3" fill="none"><path d="M200 380 C200 300 190 260 170 210"/><path d="M200 380 C205 300 220 250 250 200"/><path d="M200 380 C200 300 200 240 200 180"/></g>
+      <ellipse cx="140" cy="250" rx="40" ry="16" fill="#3f6b4e" transform="rotate(-30 140 250)"/><ellipse cx="262" cy="262" rx="40" ry="16" fill="#3f6b4e" transform="rotate(30 262 262)"/>
+      <circle cx="170" cy="180" r="56" fill="#d1495b"/><circle cx="250" cy="170" r="48" fill="#f2b8c0"/><circle cx="205" cy="120" r="44" fill="#fbeff0"/>
+      <circle cx="120" cy="140" r="30" fill="#e98a96"/><circle cx="292" cy="112" r="26" fill="#d1495b"/><circle cx="160" cy="92" r="22" fill="#f2b8c0"/>
+      <circle cx="170" cy="180" r="18" fill="#a8323f"/><circle cx="250" cy="170" r="14" fill="#e98a96"/><circle cx="205" cy="120" r="12" fill="#f2b8c0"/>
+      <path d="M150 300 L200 380 L250 300 Z" fill="#f5e1e3"/>
+    </svg>
+  </div>
+</div>
+
+<section id="build" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head"><h2>Соберите букет</h2><p>Добавляйте цветы — они появятся на картинке, а цена пересчитается. Флорист подберёт зелень сам.</p></div>
+    <div class="builder">
+      <div class="stage"><svg id="art" viewBox="0 0 400 400" role="img" aria-label="Предпросмотр букета"></svg><span class="empty" id="empty">Добавьте первый цветок</span></div>
+      <div class="panel">
+        <h3>Ваш букет</h3>
+        <p>Цены за один стебель</p>
+        <ul class="stems" id="stems"></ul>
+        <div class="wrapo" id="wrapo" role="group" aria-label="Упаковка"></div>
+        <div class="total">
+          <div class="line"><span id="count">0 стеблей</span><span id="wrapp"></span></div>
+          <div class="sum"><span>Итого</span><b id="sum">0 ₽</b></div>
+          <button class="btn btn-green" type="button" id="order" disabled>Заказать с доставкой</button>
+          <p class="note" id="note" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ready">
+  <div class="wrap">
+    <div class="head"><h2>Готовые букеты</h2><p>Собираем утром из свежей поставки. Если что-то закончилось — предложим замену.</p></div>
+    <div class="ready" id="readyList"></div>
+  </div>
+</section>
+
+<section id="delivery" style="padding-top:0">
+  <div class="wrap delivery">
+    <div><h2>Доставим, пока цветы свежие</h2></div>
+    <ul>
+      <li><b>2 часа</b><p>Курьер везёт букет в термокоробе. Перед выездом пришлём фото готового букета.</p></li>
+      <li><b>Бесплатно</b><p>При заказе от 4 000 ₽ в пределах города. Иначе — 390 ₽.</p></li>
+      <li><b>Открытка</b><p>Напишите текст в заказе — подпишем от руки.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Флёр · цветочная мастерская</span><span>Демо-проект для портфолио · компания вымышленная</span></div></footer>
+
+<script>
+  const FLOWERS = [
+    { id: "rose", name: "Роза", note: "красная, 60 см", price: 220, color: "#d1495b", core: "#a8323f", r: 30 },
+    { id: "peony", name: "Пион", note: "розовый", price: 390, color: "#f2b8c0", core: "#e98a96", r: 36 },
+    { id: "ranun", name: "Ранункулюс", note: "нежно-розовый", price: 260, color: "#e98a96", core: "#d1495b", r: 24 },
+    { id: "chamo", name: "Ромашка", note: "кустовая", price: 140, color: "#fffafa", core: "#e8c25a", r: 20 },
+    { id: "lisian", name: "Эустома", note: "белая", price: 180, color: "#fbeff0", core: "#f2b8c0", r: 26 },
+  ];
+  const WRAPS = [["kraft", "Крафт", 250], ["film", "Плёнка", 200], ["box", "Шляпная коробка", 900]];
+  const S = { qty: Object.fromEntries(FLOWERS.map((f) => [f.id, 0])), wrap: "kraft" };
+  S.qty.rose = 3; S.qty.chamo = 2;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₽";
+  const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + " " + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c); };
+
+  // Детерминированная раскладка: n-й цветок ставим по золотой спирали вокруг центра букета
+  const spot = (i) => { const a = i * 2.39996, d = 18 * Math.sqrt(i + 0.6); return [200 + Math.cos(a) * d * 1.25, 170 + Math.sin(a) * d]; };
+  let drawn = 0;
+
+  function drawArt(total, list) {
+    const art = $("art");
+    if (total === 0) { art.innerHTML = ""; drawn = 0; $("empty").hidden = false; return; }
+    $("empty").hidden = true;
+    const stems = list.map((_, i) => { const [x, y] = spot(i); return `<path d="M200 370 Q${(200 + x) / 2} ${(370 + y) / 2 + 30} ${x.toFixed(1)} ${y.toFixed(1)}" stroke="#6f9a7a" stroke-width="2.5" fill="none"/>`; }).join("");
+    const heads = list.map((f, i) => { const [x, y] = spot(i); const cls = i >= drawn ? ' class="f"' : ""; return `<g><circle${cls} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${f.r}" fill="${f.color}" stroke="rgba(31,61,43,.12)"/><circle${cls} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(f.r * 0.32).toFixed(1)}" fill="${f.core}"/></g>`; }).reverse().join("");
+    const wrapFill = S.wrap === "kraft" ? "#c9a27c" : S.wrap === "film" ? "rgba(255,255,255,.7)" : "#1f3d2b";
+    const wrap = S.wrap === "box"
+      ? `<rect x="110" y="250" width="180" height="120" rx="10" fill="${wrapFill}"/>`
+      : `<path d="M120 250 L200 380 L280 250 Z" fill="${wrapFill}" stroke="rgba(31,61,43,.15)"/>`;
+    art.innerHTML = (S.wrap === "box" ? "" : stems) + heads + wrap;
+    drawn = total;
+  }
+
+  function render() {
+    $("stems").innerHTML = FLOWERS.map((f) => `<li><span class="dot" style="background:${f.color};box-shadow:inset 0 0 0 1px var(--line)"></span><span><b>${f.name}</b><small>${f.note} · ${f.price} ₽</small></span>
+      <span class="stepper"><button type="button" data-id="${f.id}" data-d="-1" aria-label="Убрать: ${f.name}" ${S.qty[f.id] === 0 ? "disabled" : ""}>−</button><output aria-live="polite">${S.qty[f.id]}</output><button type="button" data-id="${f.id}" data-d="1" aria-label="Добавить: ${f.name}" ${S.qty[f.id] >= 25 ? "disabled" : ""}>+</button></span><span></span></li>`).join("");
+    $("wrapo").innerHTML = WRAPS.map(([id, n]) => `<button type="button" data-w="${id}" aria-pressed="${id === S.wrap}">${n}</button>`).join("");
+    const list = []; FLOWERS.forEach((f) => { for (let k = 0; k < S.qty[f.id]; k++) list.push(f); });
+    // перемешиваем порядок детерминированно, чтобы цвета не шли блоками
+    list.sort((a, b) => FLOWERS.indexOf(a) - FLOWERS.indexOf(b));
+    const mixed = []; const buckets = FLOWERS.map((f) => list.filter((x) => x === f));
+    while (buckets.some((b) => b.length)) buckets.forEach((b) => b.length && mixed.push(b.shift()));
+    const total = mixed.length;
+    const wrap = WRAPS.find((w) => w[0] === S.wrap);
+    const flowersSum = mixed.reduce((s, f) => s + f.price, 0);
+    $("count").textContent = plural(total, "стебель", "стебля", "стеблей") + " · " + fmt(flowersSum);
+    $("wrapp").textContent = wrap[1] + " · " + fmt(wrap[2]);
+    $("sum").textContent = fmt(total ? flowersSum + wrap[2] : 0);
+    $("order").disabled = total === 0;
+    if (total < drawn) drawn = 0;
+    drawArt(total, mixed);
+  }
+  $("stems").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; S.qty[b.dataset.id] = Math.max(0, S.qty[b.dataset.id] + +b.dataset.d); $("note").textContent = ""; render(); });
+  $("wrapo").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.wrap = b.dataset.w; drawn = 0; render(); });
+  $("order").addEventListener("click", () => { $("note").textContent = `Заказ принят: ${$("sum").textContent}. Флорист пришлёт фото букета перед доставкой (демо).`; });
+
+  const READY = [
+    ["Утро в саду", "пионы, эустома, зелень", 4900, "#f5e1e3", ["#f2b8c0", "#fbeff0", "#e98a96"]],
+    ["Классика", "15 красных роз", 3600, "#1f3d2b", ["#d1495b", "#d1495b", "#a8323f"]],
+    ["Полевой", "ромашки, ранункулюсы", 2700, "#e9dfc9", ["#fffafa", "#e98a96", "#fffafa"]],
+  ];
+  $("readyList").innerHTML = READY.map(([n, d, p, bg, c]) => `<article class="card"><div class="pic" style="background:${bg}"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 190 L70 120 M100 190 L130 120 M100 190 L100 110" stroke="#6f9a7a" stroke-width="3"/><circle cx="72" cy="104" r="34" fill="${c[0]}"/><circle cx="130" cy="98" r="30" fill="${c[1]}"/><circle cx="102" cy="62" r="30" fill="${c[2]}"/><circle cx="72" cy="104" r="11" fill="rgba(0,0,0,.12)"/><circle cx="130" cy="98" r="9" fill="rgba(0,0,0,.1)"/><circle cx="102" cy="62" r="9" fill="rgba(0,0,0,.1)"/></svg></div><div class="body"><div><h3>${n}</h3><small>${d}</small></div><span class="price">${fmt(p)}</span></div></article>`).join("");
+  render();
+</script>
+</body>
+</html>
