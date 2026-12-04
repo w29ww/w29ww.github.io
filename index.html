@@ -113,7 +113,28 @@
   .hero { padding: 80px 0 96px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center; }
   .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 16px 0 24px; }
-  .hero h1 span { color: var(--text-2); }
+  .hero h1 .sub { color: var(--text-2); }
+
+  /* Word Roll (по мотивам DesignBookmark Motion): последнее слово по буквам уезжает вверх,
+     новое въезжает снизу. Слово стоит в конце строки, поэтому смена ширины ничего не сдвигает. */
+  .wr { position: relative; display: inline-block; vertical-align: bottom; height: 1.1em; line-height: 1.1; overflow: hidden;
+        clip-path: inset(0 -0.5em); }
+  .wr-word { display: inline-flex; white-space: nowrap; }
+  .wr .incoming { position: absolute; left: 0; top: 0; }
+  .wr .ch { display: inline-block; white-space: pre; transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms var(--ease); }
+  .wr .ch.below { transform: translateY(105%); opacity: 0; }
+  .wr .ch.above { transform: translateY(-105%); opacity: 0; }
+
+  /* Magnetic Button (по мотивам DesignBookmark Motion): кнопка тянется к курсору, надпись — чуть сильнее */
+  .mag { will-change: transform; }
+  .mag-lbl { display: inline-block; will-change: transform; }
+
+  /* Odometer в шапке таблицы: цифры прокручиваются, когда превью попадает в кадр */
+  .odo { display: inline-flex; height: 1.25em; overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+  .odo .col { display: block; height: 1.25em; }
+  .odo .drum { display: flex; flex-direction: column; transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .odo .drum i { font-style: normal; height: 1.25em; line-height: 1.25em; }
+  @media (prefers-reduced-motion: reduce) { .wr .ch, .odo .drum { transition: none; } }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
   .phone { position: relative; width: 360px; height: 720px; border-radius: 48px; padding: 12px; background: var(--phone);
            box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px rgba(0,0,0,.14); }
@@ -287,10 +308,12 @@
   <div class="container hero-grid">
     <div>
       <span class="status enter">Принимаю заказы</span>
-      <h1 id="hero-title" class="enter">Telegram-боты, мини-приложения и сайты <span>для малого бизнеса</span></h1>
+      <h1 id="hero-title" class="enter" aria-label="Делаю Telegram-ботов, мини-приложения, сайты и парсеры для малого бизнеса">
+        <span aria-hidden="true">Делаю <span class="wr" id="wr"><span class="wr-word">Telegram-ботов</span></span><br><span class="sub">для малого бизнеса</span></span>
+      </h1>
       <p class="lead enter enter-2" id="hero-lead">Делаю то, что приносит заявки: запись клиентов, приём заказов, уведомления владельцу, сбор данных в Excel. Мини-приложение на этой странице — настоящее, из моего портфолио: его можно потрогать.</p>
       <div class="actions enter enter-2">
-        <a href="#contact" class="btn btn-dark">Обсудить проект</a>
+        <a href="#contact" class="btn btn-dark mag" id="mag"><span class="mag-lbl" id="mag-lbl">Обсудить проект</span></a>
         <a href="#projects" class="btn btn-quiet">Смотреть проекты</a>
       </div>
     </div>
@@ -479,6 +502,79 @@
     a.href = `${PROFILE.github}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
   });
 
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ===== Word Roll в заголовке =====
+  (() => {
+    const WORDS = ["Telegram-ботов", "мини-приложения", "сайты", "парсеры"];
+    const slot = $("wr");
+    if (reduceMotion || !slot) return;
+    let i = 0, current = slot.querySelector(".wr-word");
+    const split = (word, cls) => {
+      const el = document.createElement("span");
+      el.className = "wr-word";
+      [...word].forEach((ch) => { const s = document.createElement("span"); s.className = "ch" + (cls ? " " + cls : ""); s.textContent = ch; el.appendChild(s); });
+      return el;
+    };
+    // первое слово тоже разбиваем на буквы, чтобы оно могло уехать
+    const first = split(WORDS[0]); slot.replaceChild(first, current); current = first;
+    const next = () => {
+      if (document.hidden) return;
+      i = (i + 1) % WORDS.length;
+      const incoming = split(WORDS[i], "below");
+      incoming.classList.add("incoming");
+      slot.appendChild(incoming);
+      slot.style.width = Math.max(current.offsetWidth, incoming.offsetWidth) + "px";
+      [...current.children].forEach((c, k) => setTimeout(() => c.classList.add("above"), k * 22));
+      [...incoming.children].forEach((c, k) => setTimeout(() => c.classList.remove("below"), 60 + k * 28));
+      const old = current; current = incoming;
+      setTimeout(() => { old.remove(); incoming.classList.remove("incoming"); slot.style.width = ""; }, 60 + incoming.children.length * 28 + 560);
+    };
+    setInterval(next, 2600);
+  })();
+
+  // ===== Magnetic Button на главной кнопке первого экрана =====
+  (() => {
+    const btn = $("mag"), lbl = $("mag-lbl");
+    if (reduceMotion || !btn || !matchMedia("(pointer: fine)").matches) return;
+    const R = 140;
+    const S = (k, c) => ({ x: 0, v: 0, t: 0, k, c });
+    const bx = S(170, 16), by = S(170, 16), lx = S(220, 18), ly = S(220, 18);
+    let raf = 0, last = 0;
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      for (const s of [bx, by, lx, ly]) for (let n = 0; n < 4; n++) { const a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt / 4; s.x += s.v * dt / 4; }
+      btn.style.transform = `translate(${bx.x.toFixed(2)}px, ${by.x.toFixed(2)}px)`;
+      lbl.style.transform = `translate(${lx.x.toFixed(2)}px, ${ly.x.toFixed(2)}px)`;
+      const moving = [bx, by, lx, ly].some((s) => Math.abs(s.x - s.t) > 0.05 || Math.abs(s.v) > 0.05);
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2 - bx.x), dy = e.clientY - (r.top + r.height / 2 - by.x);
+      const d = Math.hypot(dx, dy), pull = d < R ? 1 - (d / R) * 0.35 : 0;
+      bx.t = dx * 0.3 * pull; by.t = dy * 0.35 * pull; lx.t = dx * 0.12 * pull; ly.t = dy * 0.16 * pull;
+      kick();
+    }, { passive: true });
+  })();
+
+  // ===== Odometer: столбики цифр прокручиваются до числа, когда видны =====
+  function startOdometer(root, value) {
+    const str = value.toLocaleString("ru-RU").replace(/ /g, " ");
+    root.innerHTML = [...str].map((ch) => /\d/.test(ch)
+      ? `<span class="col"><span class="drum">${"0123456789".split("").map((d) => `<i>${d}</i>`).join("")}</span></span>`
+      : `<span>${ch === " " ? "&thinsp;" : ch}</span>`).join("");
+    const drums = [...root.querySelectorAll(".drum")];
+    const digits = [...str].filter((ch) => /\d/.test(ch)).map(Number);
+    const roll = () => drums.forEach((dr, k) => {
+      dr.style.transitionDelay = `${(drums.length - 1 - k) * 90}ms`;
+      dr.style.transform = `translateY(${-digits[k] * 10}%)`;
+    });
+    if (reduceMotion) { drums.forEach((dr) => dr.style.transition = "none"); roll(); return; }
+    new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { roll(); obs.disconnect(); } }, { threshold: 0.6 }).observe(root);
+  }
+
   // ===== Переключатель темы (по мотивам DesignBookmark Motion · Toggle Switch) =====
   // Две пружины: позиция кружка и его «вытягивание». Щелчок толкает вытягивание,
   // кружок растягивается в сторону движения и с лёгкой пружиной встаёт на место.
@@ -518,7 +614,8 @@
   fetch("parser/books_preview.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
     if (!d) return;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    $("sheet-meta").textContent = `обновлён ${d.updated} · ${d.total.toLocaleString("ru-RU")} строк`;
+    $("sheet-meta").innerHTML = `обновлён ${d.updated} · <span class="odo" id="rows-odo" aria-label="${d.total}"></span> строк`;
+    startOdometer($("rows-odo"), d.total);
     $("sheet-rows").innerHTML = d.rows.map((b, i) => `<tr><td class="n m">${i + 1}</td><td class="t">${esc(b.title)}</td>
       <td class="n">${b.price.toFixed(2)}</td><td class="r">${"★".repeat(b.rating)}</td><td>${b.in_stock ? "да" : "нет"}</td></tr>`).join("") +
       `<tr class="more"><td></td><td colspan="4">ещё ${(d.total - d.rows.length).toLocaleString("ru-RU")} строк · средняя цена £${d.avg_price.toFixed(2)}</td></tr>`;

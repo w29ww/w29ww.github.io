@@ -9,25 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&display=block" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1280px; height: 640px; overflow: hidden; background: #161513; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: #000000; }
   .banner {
     position: relative; width: 1280px; height: 640px; display: grid; grid-template-columns: 1fr 520px; align-items: center;
-    padding: 0 80px; color: #efe9de; font-family: "Golos Text", sans-serif;
-    background: radial-gradient(900px 640px at 78% 50%, #1f1d1a 0%, #161513 70%);
+    padding: 0 80px; color: #fafafa; font-family: "Golos Text", sans-serif;
+    background: radial-gradient(900px 640px at 78% 50%, #000000 0%, #000000 70%);
   }
-  .banner::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(239,233,222,.08); border-radius: 24px; pointer-events: none; }
-  .label { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #8a847a; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+  .banner::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; pointer-events: none; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #8a8a8a; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
   .label i { width: 10px; height: 10px; border-radius: 50%; background: #c8a46b; }
   h1 { font-family: "Literata", serif; font-weight: 400; font-size: 84px; line-height: 1.02; letter-spacing: -0.03em; }
-  p { margin-top: 28px; font-size: 28px; line-height: 1.4; color: #aaa398; max-width: 560px; }
+  p { margin-top: 28px; font-size: 28px; line-height: 1.4; color: #a3a3a3; max-width: 560px; }
   .art { width: 520px; height: 520px; display: grid; place-items: center; }
   svg { width: 440px; height: 440px; overflow: visible; }
-  .ink { fill: none; stroke: #efe9de; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .ink { fill: none; stroke: #fafafa; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
   .thin { stroke-width: 4; }
   .brass { fill: #c8a46b; }
   .brass-ink { fill: none; stroke: #c8a46b; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-  .muted { stroke: #5a554e; }
-  .mono { font-family: "JetBrains Mono", monospace; fill: #efe9de; }
+  .muted { stroke: #525252; }
+  .mono { font-family: "JetBrains Mono", monospace; fill: #fafafa; }
 </style>
 </head>
 <body>
@@ -65,11 +65,11 @@
         for (let i = -6; i < 8; i++) {
           const y = i * 80 + shift;
           stripes += `<path d="M150 ${y} L250 ${y - 60} L250 ${y - 30} L150 ${y + 30} Z" fill="#c8a46b"/>`;
-          stripes += `<path d="M150 ${y + 40} L250 ${y - 20} L250 ${y - 8} L150 ${y + 52} Z" fill="#efe9de" opacity=".85"/>`;
+          stripes += `<path d="M150 ${y + 40} L250 ${y - 20} L250 ${y - 8} L150 ${y + 52} Z" fill="#fafafa" opacity=".85"/>`;
         }
         return `
           <defs><clipPath id="glass"><rect x="150" y="70" width="100" height="260" rx="50"/></clipPath></defs>
-          <rect x="150" y="70" width="100" height="260" rx="50" fill="#1c1a18"/>
+          <rect x="150" y="70" width="100" height="260" rx="50" fill="#0d0d0d"/>
           <g clip-path="url(#glass)">${stripes}</g>
           <rect class="ink" x="150" y="70" width="100" height="260" rx="50"/>
           <rect x="132" y="40" width="136" height="34" rx="12" fill="#c8a46b"/>
@@ -95,7 +95,7 @@
         <g transform="rotate(-14 200 220)">
           <path class="ink" d="M110 110 L300 110 L300 340 L110 340 L110 170 Z"/>
           <path d="M110 110 L300 110 L300 150 L110 150 Z" fill="#c8a46b"/>
-          <circle cx="150" cy="130" r="9" fill="#161513"/>
+          <circle cx="150" cy="130" r="9" fill="#000000"/>
           <text class="mono" x="132" y="232" font-size="52" font-weight="500">900</text>
           <text class="mono" x="246" y="232" font-size="40" fill="#c8a46b" style="fill:#c8a46b">₽</text>
           <path class="ink thin muted" d="M136 270h130M136 300h90"/>
@@ -109,7 +109,7 @@
           const x = 70 + c * 46, y = 160 + r * 46;
           cells += (r === 1 && c === 3)
             ? `<rect x="${x}" y="${y}" width="36" height="36" rx="8" fill="#c8a46b"/>`
-            : `<rect x="${x}" y="${y}" width="36" height="36" rx="8" fill="none" stroke="${c === 5 && r === 3 ? '#5a554e' : '#efe9de'}" stroke-width="3" opacity="${c === 5 && r === 3 ? 1 : .55}"/>`;
+            : `<rect x="${x}" y="${y}" width="36" height="36" rx="8" fill="none" stroke="${c === 5 && r === 3 ? '#525252' : '#fafafa'}" stroke-width="3" opacity="${c === 5 && r === 3 ? 1 : .55}"/>`;
         }
         return `<rect class="ink" x="44" y="80" width="312" height="300" rx="24"/>
           <path class="ink" d="M44 136h312"/><path class="ink" d="M120 56v48M280 56v48"/>${cells}`;
@@ -148,7 +148,7 @@
       art: () => `
         <path class="ink thin muted" d="M20 120h360M20 270h360M110 20v360M290 20v360M20 360 L380 40"/>
         <path d="M200 80c-50 0-86 38-86 86 0 66 86 150 86 150s86-84 86-150c0-48-36-86-86-86z" fill="#c8a46b"/>
-        <circle cx="200" cy="166" r="30" fill="#161513"/>`,
+        <circle cx="200" cy="166" r="30" fill="#000000"/>`,
     },
     admin: {
       t: 'Расписание', s: 'Записи на сегодня и завтра',

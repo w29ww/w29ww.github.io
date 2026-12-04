@@ -6,17 +6,18 @@
 <title>Barber Lab — запись</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  /* Цвета берутся из темы Telegram пользователя, поэтому приложение выглядит родным и в светлой, и в тёмной теме.
-     Фолбэки — тёплая тёмная палитра сайта Barber Lab (для демо-режима в браузере). Латунь — акцент бренда. */
+  /* Всегда чёрная тема в стиле Barber Lab — независимо от темы Telegram у пользователя.
+     Чёрный зал и латунь: латунь — единственный акцент, ею отмечены выбранное время и кнопка записи. */
   :root {
-    --bg: var(--tg-theme-secondary-bg-color, #12110f);
-    --section: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #1c1a18));
-    --text: var(--tg-theme-text-color, #efe9de);
-    --hint: var(--tg-theme-hint-color, #8a847a);
-    --sub: var(--tg-theme-subtitle-text-color, var(--tg-theme-hint-color, #aaa398));
-    --sep: var(--tg-theme-section-separator-color, rgba(239,233,222,.08));
-    --link: var(--tg-theme-link-color, #d4b27a);
-    --destructive: var(--tg-theme-destructive-text-color, #e5484d);
+    --bg: #000000;
+    --section: #0d0d0d;
+    --text: #fafafa;
+    --hint: #8a8a8a;
+    --sub: #a3a3a3;
+    --sep: rgba(255,255,255,.08);
+    --link: #d4b27a;
+    --destructive: #e5484d;
+    color-scheme: dark;
     --accent: #c8a46b;
     --on-accent: #1a1408;
     --raised: color-mix(in srgb, var(--text) 7%, var(--section));
@@ -30,7 +31,7 @@
   .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 
-  .demo { background: color-mix(in srgb, var(--accent) 14%, var(--section)); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; font-size: 14px; color: var(--sub); }
+  .demo { background: var(--section); box-shadow: inset 0 0 0 1px var(--sep); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; font-size: 14px; color: var(--sub); }
   .demo a { color: var(--link); }
 
   .top { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px 12px; }
@@ -364,7 +365,11 @@
     }));
   }
 
-  if (inTelegram) { tg.ready(); tg.expand(); } else $('demo').hidden = false;
+  if (inTelegram) {
+    tg.ready(); tg.expand();
+    // Шапка и фон вокруг приложения в Telegram — тоже чёрные
+    try { tg.setHeaderColor('#000000'); tg.setBackgroundColor('#000000'); tg.setBottomBarColor && tg.setBottomBarColor('#000000'); } catch (e) {}
+  } else $('demo').hidden = false;
   load().catch((e) => { $('err').textContent = 'Не удалось загрузить расписание. Попробуйте позже.'; console.error(e); });
 })();
 </script>

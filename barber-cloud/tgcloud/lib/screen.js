@@ -3,7 +3,7 @@
 import { api, BotApiError } from 'sdk';
 import { MINI_APP_URL } from './config.js';
 
-const VERSION = 3; // поднимать при перерисовке баннеров, чтобы Telegram не брал старую копию из кэша
+const VERSION = 4; // поднимать при перерисовке баннеров, чтобы Telegram не брал старую копию из кэша
 
 export function bannerMedia(key, caption) {
   const animated = key === 'welcome';

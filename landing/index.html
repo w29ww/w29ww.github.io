@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barber Lab — мужские стрижки с онлайн-записью</title>
 <meta name="description" content="Барбершоп Barber Lab на Примерной, 10: стрижки, борода, детские стрижки. Выберите свободное время онлайн и приходите к назначенному часу.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23161513'/><path d='M11 8v16M21 8v16M11 16h10' stroke='%23c8a46b' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><path d='M11 8v16M21 8v16M11 16h10' stroke='%23c8a46b' stroke-width='2.5' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <style>
-  /* Направление: точный, спокойный, тёплый. Мир — вечерний барбершоп: тёмное дерево, кожа, латунь.
+  /* Направление: точный, спокойный, строгий. Чёрный зал барбершопа и латунь: классика «чёрное с золотом».
      Акцент (латунь) живёт только в записи: выбранный слот и кнопки записи.
      Фирменная деталь: время и длительности набраны моноширинным, как в талончике. */
   :root {
-    --bg-deep: #12110f;
-    --bg: #161513;
-    --card: #1c1a18;
-    --raised: #262421;
-    --line: rgba(239, 233, 222, .08);
-    --line-strong: rgba(239, 233, 222, .14);
-    --text: #efe9de;
-    --text-2: #aaa398;
-    --muted: #8a847a;
+    --bg-deep: #000000;
+    --bg: #000000;
+    --card: #0d0d0d;
+    --raised: #1a1a1a;
+    --line: rgba(255, 255, 255, .08);
+    --line-strong: rgba(255, 255, 255, .14);
+    --text: #fafafa;
+    --text-2: #a3a3a3;
+    --muted: #8a8a8a;
+    color-scheme: dark;
     --accent: #c8a46b;
     --accent-hover: #d4b27a;
     --on-accent: #1a1408;
@@ -67,13 +68,13 @@
   .btn-light { background: var(--text); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
   .btn-light:hover { background: #fff; }
   .btn-quiet { background: var(--raised); border-color: var(--line); color: var(--text); }
-  .btn-quiet:hover { border-color: var(--line-strong); background: #2c2a26; }
+  .btn-quiet:hover { border-color: var(--line-strong); background: #262626; }
   .btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
 
   /* Шапка: полупрозрачный слой, контент прокручивается под ним */
   header { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent;
            transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
-  header.scrolled { background: rgba(22, 21, 19, .82); backdrop-filter: blur(16px) saturate(140%); border-color: var(--line); }
+  header.scrolled { background: rgba(0, 0, 0, .8); backdrop-filter: blur(16px) saturate(140%); border-color: var(--line); }
   @media (prefers-reduced-transparency: reduce) { header.scrolled { background: var(--bg); backdrop-filter: none; } }
   .nav { display: flex; align-items: center; gap: 40px; height: 64px; }
   .logo { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
@@ -118,7 +119,7 @@
           font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text);
           transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease); }
   .slot:hover:not(:disabled) { border-color: var(--line-strong); background: var(--raised); }
-  .slot:disabled { cursor: default; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(138,132,122,.6); border-color: transparent; }
+  .slot:disabled { cursor: default; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(138,138,138,.6); border-color: transparent; }
   .slot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .svc { display: grid; gap: 4px; margin-bottom: 20px; border: 0; }
   .svc label { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 8px; cursor: pointer;
@@ -147,7 +148,7 @@
   .odo .cur { margin-left: .2em; color: var(--text-2); }
 
   /* Прайс в виде меню */
-  .services { background: var(--bg-deep); }
+  .services { background: var(--bg-deep); border-block: 1px solid var(--line); }
   .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 48px; }
   .section-head .lead { font-size: 16px; justify-self: end; }
   .menu { list-style: none; border-top: 1px solid var(--line); }
@@ -165,7 +166,7 @@
   .step p { color: var(--text-2); font-size: 15px; }
 
   /* Отзывы */
-  .reviews { background: var(--bg-deep); }
+  .reviews { background: var(--bg-deep); border-block: 1px solid var(--line); }
   .review-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-top: 48px; }
   .review { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px;
             display: flex; flex-direction: column; gap: 16px; }
@@ -192,7 +193,7 @@
                             border-radius: var(--r-control); color: var(--text); font: inherit; font-size: 15px;
                             transition: border-color var(--fast) var(--ease); color-scheme: dark; }
   textarea { height: auto; min-height: 96px; padding: 12px; resize: vertical; }
-  input:hover, select:hover, textarea:hover { border-color: rgba(239,233,222,.24); }
+  input:hover, select:hover, textarea:hover { border-color: rgba(255,255,255,.24); }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; border-radius: var(--r-control); }
   input[aria-invalid="true"] { border-color: var(--negative); }
   .hp { position: absolute; left: -9999px; }
