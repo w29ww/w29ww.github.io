@@ -3,9 +3,66 @@
    - <select data-kit> превращается в красивый выпадающий список (настоящий select остаётся для формы);
    - kit.confirm({...}) / kit.alert({...}) — своё окно вместо браузерного, возвращают Promise;
    - kit.toast("текст") — всплывающее уведомление снизу;
-   - [data-reveal], [data-reveal-group] — плавное появление при прокрутке, [data-words] — заголовок по словам. */
+   - [data-reveal], [data-reveal-group] — плавное появление при прокрутке, [data-words] — заголовок по словам;
+   - <html data-kit-i18n> — два языка: русский в разметке, английский в data-en (и data-en-<атрибут> + data-i18n),
+     в скриптах — kit.t("рус", "eng"); язык выбирается сам, переключатель RU/EN — в углу страницы. */
 (() => {
-  document.documentElement.classList.add("kit-js");
+  const H = document.documentElement;
+  H.classList.add("kit-js");
+
+  // ===================== Язык (решаем до первой отрисовки) =====================
+  // ?lang=en в ссылке → выбор посетителя (общий для всех страниц сайта) → язык браузера.
+  const I18N = H.hasAttribute("data-kit-i18n");
+  let lang = "ru";
+  if (I18N) {
+    let l = null;
+    try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch {}
+    if (l !== "ru" && l !== "en") l = (navigator.languages || [navigator.language || ""]).some((x) => /^(ru|be|kk|ky|hy)/i.test(x)) ? "ru" : "en";
+    lang = l; H.lang = l;
+    // пока английский текст не подставлен, страницу не показываем (с запасным таймером на случай ошибки)
+    if (l === "en") { H.classList.add("i18n-wait"); setTimeout(() => H.classList.remove("i18n-wait"), 1500); }
+  }
+  const t = (ru, en) => (lang === "en" ? en : ru);
+  // Подставляет английский один раз и снимает пометки, поэтому повторный вызов безопасен.
+  // Страница зовёт kit.applyLang() первой строкой своего скрипта — дальше её код видит уже английский текст.
+  function applyLang(root = document) {
+    if (lang !== "en") return;
+    root.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.tagName === "TITLE") document.title = el.dataset.en; else el.innerHTML = el.dataset.en;
+      el.removeAttribute("data-en");
+    });
+    root.querySelectorAll("[data-i18n]").forEach((el) => {
+      [...el.attributes].forEach(({ name, value }) => { const m = name.match(/^data-en-(.+)$/); if (m) { el.setAttribute(m[1], value); el.removeAttribute(name); } });
+      el.removeAttribute("data-i18n");
+    });
+  }
+  function langSwitch() {
+    const box = document.createElement("div");
+    box.className = "kit-lang";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", t("Язык", "Language"));
+    box.innerHTML = ["ru", "en"].map((l) => `<button type="button" lang="${l}" data-l="${l}" aria-pressed="${l === lang}" title="${l === "ru" ? "Русский" : "English"}">${l.toUpperCase()}</button>`).join("");
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
+      try { localStorage.setItem("lang", b.dataset.l); } catch {}
+      const u = new URL(location.href); u.searchParams.delete("lang");
+      H.classList.add("kit-lang-leave");
+      setTimeout(() => location.replace(u.href), 160);
+    });
+    document.body.appendChild(box);
+    // при прокрутке вниз прячется, чтобы не закрывать текст; при прокрутке вверх, наверху и внизу страницы — снова виден
+    let lastY = scrollY, ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 40;
+        if (Math.abs(y - lastY) < 6 && !end) return;
+        box.classList.toggle("away", y > lastY && y > 120 && !end && !box.contains(document.activeElement));
+        lastY = y;
+      });
+    }, { passive: true });
+  }
   const ICONS = {
     chev: '<svg class="kit-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     check: '<svg class="kit-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -276,6 +333,7 @@
   setInterval(() => pending.length && check(), 400);
 
   function init() {
+    if (I18N) { applyLang(); langSwitch(); H.classList.remove("i18n-wait"); }
     document.querySelectorAll("select[data-kit]").forEach(enhanceSelect);
     reveal();
   }
@@ -283,9 +341,12 @@
 
   window.kit = {
     select: enhanceSelect,
-    confirm: (o) => dialog({ ok: "Да", cancel: "Отмена", ...o }),
-    alert: (o) => dialog({ ok: "Понятно", ...o, cancel: null }),
+    confirm: (o) => dialog({ ok: t("Да", "Yes"), cancel: t("Отмена", "Cancel"), ...o }),
+    alert: (o) => dialog({ ok: t("Понятно", "OK"), ...o, cancel: null }),
     toast,
     reveal,
+    get lang() { return lang; },
+    t,
+    applyLang,
   };
 })();

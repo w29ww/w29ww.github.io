@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-kit-i18n>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Флёр — цветочная мастерская</title>
-<meta name="description" content="Цветочная мастерская «Флёр»: соберите букет сами — цена считается сразу. Доставка по городу за 2 часа.">
+<title data-en="Fleur — flower studio">Флёр — цветочная мастерская</title>
+<meta name="description" data-en-content="Fleur flower studio: build your own bouquet and see the price right away. Delivery across the city in 2 hours." data-i18n content="Цветочная мастерская «Флёр»: соберите букет сами — цена считается сразу. Доставка по городу за 2 часа.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%231f3d2b'/><circle cx='16' cy='14' r='6' fill='%23d1495b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css">
-<script src="../../assets/kit.js"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=3">
+<script src="../../assets/kit.js?v=3"></script>
 <style>
   /* Направление: мастерская флориста — розовая бумага для упаковки, тёмная зелень стеблей, одна роза-акцент.
      Фирменная деталь — букет собирается из кругов прямо на странице, а цена считается как в чеке. */
@@ -130,19 +130,19 @@
 </style>
 </head>
 <body>
-<header><nav class="wrap nav" aria-label="Меню">
-  <a href="#" class="logo">Флёр<span>.</span></a>
-  <a href="#build">Собрать букет</a><a href="#ready">Готовые</a><a href="#delivery">Доставка</a>
-  <a href="#build" class="btn btn-green">Заказать</a>
+<header><nav class="wrap nav" aria-label="Меню" data-en-aria-label="Menu" data-i18n>
+  <a href="#" class="logo" data-en="Fleur&lt;span&gt;.&lt;/span&gt;">Флёр<span>.</span></a>
+  <a href="#build" data-en="Build a bouquet">Собрать букет</a><a href="#ready" data-en="Ready-made">Готовые</a><a href="#delivery" data-en="Delivery">Доставка</a>
+  <a href="#build" class="btn btn-green" data-en="Order">Заказать</a>
 </nav></header>
 
 <main>
 <div class="wrap hero">
   <div>
-    <h1 data-words>Букет, который вы <em>собрали сами</em></h1>
-    <p data-reveal data-delay="300">Выберите цветы и упаковку — флорист соберёт букет в мастерской и привезёт за 2 часа. Цена видна сразу, без звонка менеджеру.</p>
-    <div class="row" data-reveal data-delay="400"><a href="#build" class="btn btn-green">Собрать букет</a><a href="#ready" class="btn btn-line">Готовые букеты</a></div>
-    <div class="facts" data-reveal-group="100"><div><b>2 часа</b><span>доставка по городу</span></div><div><b>с 9 до 22</b><span>каждый день</span></div><div><b>3 дня</b><span>стоят свежими</span></div></div>
+    <h1 data-words data-en="A bouquet &lt;em&gt;you built yourself&lt;/em&gt;">Букет, который вы <em>собрали сами</em></h1>
+    <p data-reveal data-delay="300" data-en="Pick the flowers and wrapping: the florist will make the bouquet in the studio and deliver it in 2 hours. You see the price right away, no need to call a manager.">Выберите цветы и упаковку — флорист соберёт букет в мастерской и привезёт за 2 часа. Цена видна сразу, без звонка менеджеру.</p>
+    <div class="row" data-reveal data-delay="400"><a href="#build" class="btn btn-green" data-en="Build a bouquet">Собрать букет</a><a href="#ready" class="btn btn-line" data-en="Ready-made bouquets">Готовые букеты</a></div>
+    <div class="facts" data-reveal-group="100"><div><b data-en="2 hours">2 часа</b><span data-en="city delivery">доставка по городу</span></div><div><b data-en="9⁠–⁠22">с 9 до 22</b><span data-en="open daily">каждый день</span></div><div><b data-en="3 days">3 дня</b><span data-en="they stay fresh">стоят свежими</span></div></div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 400 400">
@@ -156,18 +156,18 @@
 
 <section id="build" style="padding-top:24px">
   <div class="wrap">
-    <div class="head" data-reveal><h2>Соберите букет</h2><p>Добавляйте цветы — они появятся на картинке, а цена пересчитается. Флорист подберёт зелень сам.</p></div>
+    <div class="head" data-reveal><h2 data-en="Build a bouquet">Соберите букет</h2><p data-en="Add flowers: they appear in the picture and the price updates. The florist will pick the greenery.">Добавляйте цветы — они появятся на картинке, а цена пересчитается. Флорист подберёт зелень сам.</p></div>
     <div class="builder" data-reveal="scale">
-      <div class="stage"><svg id="art" viewBox="0 0 400 400" role="img" aria-label="Предпросмотр букета"></svg><span class="empty" id="empty">Добавьте первый цветок</span></div>
+      <div class="stage"><svg id="art" viewBox="0 0 400 400" role="img" aria-label="Предпросмотр букета" data-en-aria-label="Bouquet preview" data-i18n></svg><span class="empty" id="empty" data-en="Add your first flower">Добавьте первый цветок</span></div>
       <div class="panel">
-        <h3>Ваш букет</h3>
-        <p>Цены за один стебель</p>
+        <h3 data-en="Your bouquet">Ваш букет</h3>
+        <p data-en="Prices per stem">Цены за один стебель</p>
         <ul class="stems" id="stems"></ul>
-        <div class="wrapo" id="wrapo" role="group" aria-label="Упаковка"></div>
+        <div class="wrapo" id="wrapo" role="group" aria-label="Упаковка" data-en-aria-label="Wrapping" data-i18n></div>
         <div class="total">
-          <div class="line"><span id="count">0 стеблей</span><span id="wrapp"></span></div>
-          <div class="sum"><span>Итого</span><b id="sum">0 ₽</b></div>
-          <button class="btn btn-green" type="button" id="order" disabled>Заказать с доставкой</button>
+          <div class="line"><span id="count" data-en="0 stems">0 стеблей</span><span id="wrapp"></span></div>
+          <div class="sum"><span data-en="Total">Итого</span><b id="sum">0 ₽</b></div>
+          <button class="btn btn-green" type="button" id="order" disabled data-en="Order with delivery">Заказать с доставкой</button>
           <p class="note" id="note" role="status"></p>
         </div>
       </div>
@@ -177,34 +177,35 @@
 
 <section id="ready">
   <div class="wrap">
-    <div class="head" data-reveal><h2>Готовые букеты</h2><p>Собираем утром из свежей поставки. Если что-то закончилось — предложим замену.</p></div>
+    <div class="head" data-reveal><h2 data-en="Ready-made bouquets">Готовые букеты</h2><p data-en="Made every morning from a fresh delivery. If something runs out, we’ll offer a substitute.">Собираем утром из свежей поставки. Если что-то закончилось — предложим замену.</p></div>
     <div class="ready" id="readyList" data-reveal-group="120"></div>
   </div>
 </section>
 
 <section id="delivery" style="padding-top:0">
   <div class="wrap delivery" data-reveal="scale">
-    <div><h2>Доставим, пока цветы свежие</h2></div>
+    <div><h2 data-en="Delivered while the flowers are fresh">Доставим, пока цветы свежие</h2></div>
     <ul>
-      <li><b>2 часа</b><p>Курьер везёт букет в термокоробе. Перед выездом пришлём фото готового букета.</p></li>
-      <li><b>Бесплатно</b><p>При заказе от 4 000 ₽ в пределах города. Иначе — 390 ₽.</p></li>
-      <li><b>Открытка</b><p>Напишите текст в заказе — подпишем от руки.</p></li>
+      <li><b data-en="2 hours">2 часа</b><p data-en="The courier carries the bouquet in a thermal box. We send a photo of it before heading out.">Курьер везёт букет в термокоробе. Перед выездом пришлём фото готового букета.</p></li>
+      <li><b data-en="Free">Бесплатно</b><p data-en="For orders from 4 000 ₽ within the city. Otherwise 390 ₽.">При заказе от 4 000 ₽ в пределах города. Иначе — 390 ₽.</p></li>
+      <li><b data-en="Card">Открытка</b><p data-en="Write the text in your order and we’ll sign it by hand.">Напишите текст в заказе — подпишем от руки.</p></li>
     </ul>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Флёр · цветочная мастерская</span><span>Демо-проект для портфолио · компания вымышленная</span></div></footer>
+<footer><div class="wrap"><span data-en="Fleur · flower studio">Флёр · цветочная мастерская</span><span data-en="Portfolio demo · fictional company">Демо-проект для портфолио · компания вымышленная</span></div></footer>
 
 <script>
+  kit.applyLang();
   const FLOWERS = [
-    { id: "rose", name: "Роза", note: "красная, 60 см", price: 220, color: "#d1495b", core: "#a8323f", r: 30 },
-    { id: "peony", name: "Пион", note: "розовый", price: 390, color: "#f2b8c0", core: "#e98a96", r: 36 },
-    { id: "ranun", name: "Ранункулюс", note: "нежно-розовый", price: 260, color: "#e98a96", core: "#d1495b", r: 24 },
-    { id: "chamo", name: "Ромашка", note: "кустовая", price: 140, color: "#fffafa", core: "#e8c25a", r: 20 },
-    { id: "lisian", name: "Эустома", note: "белая", price: 180, color: "#fbeff0", core: "#f2b8c0", r: 26 },
+    { id: "rose", name: kit.t("Роза", "Rose"), note: kit.t("красная, 60 см", "red, 60 cm"), price: 220, color: "#d1495b", core: "#a8323f", r: 30 },
+    { id: "peony", name: kit.t("Пион", "Peony"), note: kit.t("розовый", "pink"), price: 390, color: "#f2b8c0", core: "#e98a96", r: 36 },
+    { id: "ranun", name: kit.t("Ранункулюс", "Ranunculus"), note: kit.t("нежно-розовый", "blush pink"), price: 260, color: "#e98a96", core: "#d1495b", r: 24 },
+    { id: "chamo", name: kit.t("Ромашка", "Daisy"), note: kit.t("кустовая", "spray"), price: 140, color: "#fffafa", core: "#e8c25a", r: 20 },
+    { id: "lisian", name: kit.t("Эустома", "Lisianthus"), note: kit.t("белая", "white"), price: 180, color: "#fbeff0", core: "#f2b8c0", r: 26 },
   ];
-  const WRAPS = [["kraft", "Крафт", 250], ["film", "Плёнка", 200], ["box", "Шляпная коробка", 900]];
+  const WRAPS = [["kraft", kit.t("Крафт", "Kraft"), 250], ["film", kit.t("Плёнка", "Film"), 200], ["box", kit.t("Шляпная коробка", "Hat box"), 900]];
   const S = { qty: Object.fromEntries(FLOWERS.map((f) => [f.id, 0])), wrap: "kraft" };
   S.qty.rose = 3; S.qty.chamo = 2;
   const $ = (id) => document.getElementById(id);
@@ -239,7 +240,7 @@
   }
   function render() {
     $("stems").innerHTML = FLOWERS.map((f) => `<li><span class="dot" style="background:${f.color};box-shadow:inset 0 0 0 1px var(--line)"></span><span><b>${f.name}</b><small>${f.note} · ${f.price} ₽</small></span>
-      <span class="stepper"><button type="button" data-id="${f.id}" data-d="-1" aria-label="Убрать: ${f.name}" ${S.qty[f.id] === 0 ? "disabled" : ""}>−</button><output aria-live="polite">${S.qty[f.id]}</output><button type="button" data-id="${f.id}" data-d="1" aria-label="Добавить: ${f.name}" ${S.qty[f.id] >= 25 ? "disabled" : ""}>+</button></span><span></span></li>`).join("");
+      <span class="stepper"><button type="button" data-id="${f.id}" data-d="-1" aria-label="${kit.t("Убрать", "Remove")}: ${f.name}" ${S.qty[f.id] === 0 ? "disabled" : ""}>−</button><output aria-live="polite">${S.qty[f.id]}</output><button type="button" data-id="${f.id}" data-d="1" aria-label="${kit.t("Добавить", "Add")}: ${f.name}" ${S.qty[f.id] >= 25 ? "disabled" : ""}>+</button></span><span></span></li>`).join("");
     $("wrapo").innerHTML = WRAPS.map(([id, n]) => `<button type="button" data-w="${id}" aria-pressed="${id === S.wrap}">${n}</button>`).join("");
     const list = []; FLOWERS.forEach((f) => { for (let k = 0; k < S.qty[f.id]; k++) list.push(f); });
     // перемешиваем порядок детерминированно, чтобы цвета не шли блоками
@@ -249,7 +250,7 @@
     const total = mixed.length;
     const wrap = WRAPS.find((w) => w[0] === S.wrap);
     const flowersSum = mixed.reduce((s, f) => s + f.price, 0);
-    $("count").textContent = plural(total, "стебель", "стебля", "стеблей") + " · " + fmt(flowersSum);
+    $("count").textContent = kit.t(plural(total, "стебель", "стебля", "стеблей"), `${total} ${total === 1 ? "stem" : "stems"}`) + " · " + fmt(flowersSum);
     $("wrapp").textContent = wrap[1] + " · " + fmt(wrap[2]);
     tweenSum(total ? flowersSum + wrap[2] : 0);
     $("order").disabled = total === 0;
@@ -263,14 +264,14 @@
   $("order").addEventListener("click", async () => {
     const parts = FLOWERS.filter((f) => S.qty[f.id]).map((f) => `${f.name.toLowerCase()} × ${S.qty[f.id]}`).join(", ");
     const wrap = WRAPS.find((w) => w[0] === S.wrap)[1].toLowerCase();
-    await kit.alert({ title: "Букет собран", text: "Флорист пришлёт фото букета перед доставкой. Это демо — заказ никуда не уходит.", detail: `${parts}<br>упаковка: ${wrap}<br><b>${fmt(shownSum)}</b>`, ok: "Отлично" });
-    kit.toast("Курьер приедет в течение 2 часов");
+    await kit.alert({ title: kit.t("Букет собран", "Bouquet ready"), text: kit.t("Флорист пришлёт фото букета перед доставкой. Это демо — заказ никуда не уходит.", "The florist will send a photo of the bouquet before delivery. This is a demo, so the order goes nowhere."), detail: `${parts}<br>${kit.t("упаковка", "wrapping")}: ${wrap}<br><b>${fmt(shownSum)}</b>`, ok: kit.t("Отлично", "Great") });
+    kit.toast(kit.t("Курьер приедет в течение 2 часов", "The courier will arrive within 2 hours"));
   });
 
   const READY = [
-    ["Утро в саду", "пионы, эустома, зелень", 4900, "#f5e1e3", ["#f2b8c0", "#fbeff0", "#e98a96"]],
-    ["Классика", "15 красных роз", 3600, "#1f3d2b", ["#d1495b", "#d1495b", "#a8323f"]],
-    ["Полевой", "ромашки, ранункулюсы", 2700, "#e9dfc9", ["#fffafa", "#e98a96", "#fffafa"]],
+    [kit.t("Утро в саду", "Garden morning"), kit.t("пионы, эустома, зелень", "peonies, lisianthus, greenery"), 4900, "#f5e1e3", ["#f2b8c0", "#fbeff0", "#e98a96"]],
+    [kit.t("Классика", "Classic"), kit.t("15 красных роз", "15 red roses"), 3600, "#1f3d2b", ["#d1495b", "#d1495b", "#a8323f"]],
+    [kit.t("Полевой", "Wildflower"), kit.t("ромашки, ранункулюсы", "daisies, ranunculus"), 2700, "#e9dfc9", ["#fffafa", "#e98a96", "#fffafa"]],
   ];
   $("readyList").innerHTML = READY.map(([n, d, p, bg, c]) => `<article class="card"><div class="pic" style="background:${bg}"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 190 L70 120 M100 190 L130 120 M100 190 L100 110" stroke="#6f9a7a" stroke-width="3"/><circle cx="72" cy="104" r="34" fill="${c[0]}"/><circle cx="130" cy="98" r="30" fill="${c[1]}"/><circle cx="102" cy="62" r="30" fill="${c[2]}"/><circle cx="72" cy="104" r="11" fill="rgba(0,0,0,.12)"/><circle cx="130" cy="98" r="9" fill="rgba(0,0,0,.1)"/><circle cx="102" cy="62" r="9" fill="rgba(0,0,0,.1)"/></svg></div><div class="body"><div><h3>${n}</h3><small>${d}</small></div><span class="price">${fmt(p)}</span></div></article>`).join("");
   render();

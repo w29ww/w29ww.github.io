@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-kit-i18n>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Квадрат — архитектурное бюро</title>
-<meta name="description" content="Архитектурное бюро «Квадрат»: частные дома, интерьеры и общественные пространства. 64 реализованных проекта с 2012 года.">
+<title data-en="Kvadrat — architecture firm">Квадрат — архитектурное бюро</title>
+<meta name="description" data-en-content="Kvadrat architecture firm: private houses, interiors and public spaces. 64 completed projects since 2012." data-i18n content="Архитектурное бюро «Квадрат»: частные дома, интерьеры и общественные пространства. 64 реализованных проекта с 2012 года.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/><rect x='8' y='8' width='16' height='16' fill='none' stroke='%23ecebe7' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css">
-<script src="../../assets/kit.js"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=3">
+<script src="../../assets/kit.js?v=3"></script>
 <style>
   /* Направление: швейцарская сетка, как лист чертежа. Мир — калька, рейсшина, штамп в углу листа.
      Фирменная деталь — индекс проектов как спецификация на чертеже; при наведении строка показывает план этажа. */
@@ -133,34 +133,34 @@
 </head>
 <body>
 <header><div class="wrap grid">
-  <a href="#" class="logo"><i aria-hidden="true"></i>Квадрат</a>
-  <nav aria-label="Меню"><a href="#works">Проекты</a><a href="#services">Услуги</a><a href="#contact">Контакты</a></nav>
-  <a href="#contact" class="cta"><span>Обсудить проект</span></a>
+  <a href="#" class="logo"><i aria-hidden="true"></i><span data-en="Kvadrat">Квадрат</span></a>
+  <nav aria-label="Меню" data-en-aria-label="Menu" data-i18n><a href="#works" data-en="Projects">Проекты</a><a href="#services" data-en="Services">Услуги</a><a href="#contact" data-en="Contact">Контакты</a></nav>
+  <a href="#contact" class="cta"><span data-en="Discuss a project">Обсудить проект</span></a>
 </div></header>
 
 <main>
 <div class="wrap grid hero">
-  <h1 data-words>Проектируем дома, в которых удобно жить, а не только красиво снимать</h1>
+  <h1 data-words data-en="We design homes that are good to live in, not just to photograph">Проектируем дома, в которых удобно жить, а не только красиво снимать</h1>
   <div class="meta" data-reveal="fade">
-    <div style="--i:0"><span class="mono">Основано</span><b>2012</b></div>
-    <div style="--i:1"><span class="mono">Реализовано</span><b>64 проекта</b></div>
-    <div style="--i:2"><span class="mono">Площадь</span><b>41 200 м²</b></div>
-    <div style="--i:3"><span class="mono">Город</span><b>Казань</b></div>
+    <div style="--i:0"><span class="mono" data-en="Founded">Основано</span><b>2012</b></div>
+    <div style="--i:1"><span class="mono" data-en="Completed">Реализовано</span><b data-en="64 projects">64 проекта</b></div>
+    <div style="--i:2"><span class="mono" data-en="Area">Площадь</span><b data-en="41 200 m²">41 200 м²</b></div>
+    <div style="--i:3"><span class="mono" data-en="City">Город</span><b data-en="Kazan">Казань</b></div>
   </div>
 </div>
 
 <section id="works">
   <div class="wrap grid">
-    <div class="sec-h" data-reveal="fade"><span class="mono">01 — Индекс</span><h2>Избранные проекты. Наведите на строку, чтобы увидеть план.</h2></div>
+    <div class="sec-h" data-reveal="fade"><span class="mono" data-en="01 — Index">01 — Индекс</span><h2 data-en="Selected projects. Hover over a row to see the plan.">Избранные проекты. Наведите на строку, чтобы увидеть план.</h2></div>
     <div class="index" data-reveal data-delay="150">
-      <div class="filters" role="group" aria-label="Тип проекта" id="filters"></div>
+      <div class="filters" role="group" aria-label="Тип проекта" data-en-aria-label="Project type" data-i18n id="filters"></div>
       <table>
-        <thead><tr><th>№</th><th>Проект</th><th class="hide">Тип</th><th class="num">Площадь</th><th class="num">Год</th></tr></thead>
+        <thead><tr><th>№</th><th data-en="Project">Проект</th><th class="hide" data-en="Type">Тип</th><th class="num" data-en="Area">Площадь</th><th class="num" data-en="Year">Год</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
     <aside class="plan" aria-live="polite" data-reveal data-delay="300">
-      <div class="sheet"><svg id="planSvg" viewBox="0 0 300 300" role="img" aria-label="План этажа"></svg>
+      <div class="sheet"><svg id="planSvg" viewBox="0 0 300 300" role="img" aria-label="План этажа" data-en-aria-label="Floor plan" data-i18n></svg>
         <div class="stamp" id="stamp"></div>
       </div>
     </aside>
@@ -169,11 +169,11 @@
 
 <section id="services">
   <div class="wrap grid">
-    <div class="sec-h" data-reveal="fade"><span class="mono">02 — Услуги</span><h2>От эскиза до авторского надзора на стройке.</h2></div>
+    <div class="sec-h" data-reveal="fade"><span class="mono" data-en="02 — Services">02 — Услуги</span><h2 data-en="From the first sketch to design supervision on site.">От эскиза до авторского надзора на стройке.</h2></div>
     <div class="services" data-reveal-group="120">
-      <div><span class="mono">2.1</span><h3>Эскизный проект</h3><p>Планировки, объёмы, фасады. Три варианта на выбор и встреча на участке.</p><p class="price">от 1 200 ₽ / м²</p></div>
-      <div><span class="mono">2.2</span><h3>Рабочая документация</h3><p>Полный комплект чертежей для строителей: конструктив, инженерия, спецификации.</p><p class="price">от 2 400 ₽ / м²</p></div>
-      <div><span class="mono">2.3</span><h3>Авторский надзор</h3><p>Выезжаем на объект, проверяем, что строят по проекту, и решаем вопросы на месте.</p><p class="price">от 60 000 ₽ / мес</p></div>
+      <div><span class="mono">2.1</span><h3 data-en="Concept design">Эскизный проект</h3><p data-en="Layouts, volumes, facades. Three options to choose from and a meeting on site.">Планировки, объёмы, фасады. Три варианта на выбор и встреча на участке.</p><p class="price" data-en="from 1 200 ₽ / m²">от 1 200 ₽ / м²</p></div>
+      <div><span class="mono">2.2</span><h3 data-en="Construction documents">Рабочая документация</h3><p data-en="A full set of drawings for the builders: structure, engineering, specifications.">Полный комплект чертежей для строителей: конструктив, инженерия, спецификации.</p><p class="price" data-en="from 2 400 ₽ / m²">от 2 400 ₽ / м²</p></div>
+      <div><span class="mono">2.3</span><h3 data-en="Design supervision">Авторский надзор</h3><p data-en="We visit the site, check it’s built to the design and solve issues on the spot.">Выезжаем на объект, проверяем, что строят по проекту, и решаем вопросы на месте.</p><p class="price" data-en="from 60 000 ₽ / month">от 60 000 ₽ / мес</p></div>
     </div>
   </div>
 </section>
@@ -181,20 +181,21 @@
 <section id="contact">
   <div class="wrap grid">
     <div class="contact" data-reveal="fade">
-      <h2 data-words>Расскажите об участке — предложим решение</h2>
+      <h2 data-words data-en="Tell us about your plot and we’ll propose a solution">Расскажите об участке — предложим решение</h2>
       <div class="side">
-        <span class="mono">Ответим в течение рабочего дня</span>
+        <span class="mono" data-en="We reply within one business day">Ответим в течение рабочего дня</span>
         <a href="#contact" class="big" id="mail">studio@kvadrat.example</a>
-        <span class="mono">ул. Профсоюзная, 12, офис 4</span>
+        <span class="mono" data-en="12 Profsoyuznaya St, office 4">ул. Профсоюзная, 12, офис 4</span>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap grid mono"><span>© Квадрат, 2012–2026</span><span>Демо-проект для портфолио · бюро вымышленное</span></div></footer>
+<footer><div class="wrap grid mono"><span data-en="© Kvadrat, 2012–2026">© Квадрат, 2012–2026</span><span data-en="Portfolio demo · fictional firm">Демо-проект для портфолио · бюро вымышленное</span></div></footer>
 
 <script>
+  kit.applyLang();
   // Планы: прямоугольники комнат [x, y, w, h] в сетке 300×300
   const P = {
     house: [[30, 30, 140, 110], [170, 30, 100, 70], [170, 100, 100, 40], [30, 140, 90, 130], [120, 140, 150, 130]],
@@ -205,16 +206,16 @@
     office: [[30, 30, 80, 80], [110, 30, 160, 80], [30, 110, 240, 100], [30, 210, 120, 60], [150, 210, 120, 60]],
   };
   const WORKS = [
-    ["Дом у сосен", "Частный дом", 286, 2025, "house", "Пестрецы"],
-    ["Лофт на Тукая", "Интерьер", 140, 2024, "loft", "Казань"],
-    ["Кофейня «Зерно»", "Общественное", 96, 2024, "cafe", "Казань"],
-    ["Библиотека в Лаишево", "Общественное", 410, 2023, "lib", "Лаишево"],
-    ["Квартира-галерея", "Интерьер", 118, 2023, "flat", "Казань"],
-    ["Офис IT-команды", "Интерьер", 520, 2022, "office", "Иннополис"],
-    ["Дом с двориком", "Частный дом", 212, 2021, "house", "Высокая Гора"],
+    [kit.t("Дом у сосен", "House by the pines"), kit.t("Частный дом", "Private house"), 286, 2025, "house", kit.t("Пестрецы", "Pestretsy")],
+    [kit.t("Лофт на Тукая", "Loft on Tukaya St"), kit.t("Интерьер", "Interior"), 140, 2024, "loft", kit.t("Казань", "Kazan")],
+    [kit.t("Кофейня «Зерно»", "Zerno coffee shop"), kit.t("Общественное", "Public"), 96, 2024, "cafe", kit.t("Казань", "Kazan")],
+    [kit.t("Библиотека в Лаишево", "Library in Laishevo"), kit.t("Общественное", "Public"), 410, 2023, "lib", kit.t("Лаишево", "Laishevo")],
+    [kit.t("Квартира-галерея", "Gallery apartment"), kit.t("Интерьер", "Interior"), 118, 2023, "flat", kit.t("Казань", "Kazan")],
+    [kit.t("Офис IT-команды", "IT team office"), kit.t("Интерьер", "Interior"), 520, 2022, "office", kit.t("Иннополис", "Innopolis")],
+    [kit.t("Дом с двориком", "House with a courtyard"), kit.t("Частный дом", "Private house"), 212, 2021, "house", kit.t("Высокая Гора", "Vysokaya Gora")],
   ];
-  const TYPES = ["Все", "Частный дом", "Интерьер", "Общественное"];
-  const S = { type: "Все", sel: 0 };
+  const TYPES = [kit.t("Все", "All"), kit.t("Частный дом", "Private house"), kit.t("Интерьер", "Interior"), kit.t("Общественное", "Public")];
+  const S = { type: kit.t("Все", "All"), sel: 0 };
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => n.toLocaleString("ru-RU").replace(/ /g, " ");
   function planSvg(key) {
@@ -222,13 +223,13 @@
     const grid = Array.from({ length: 9 }, (_, i) => `<line x1="${30 + i * 30}" y1="20" x2="${30 + i * 30}" y2="280" stroke="rgba(17,17,17,.06)"/><line x1="20" y1="${30 + i * 30}" x2="280" y2="${30 + i * 30}" stroke="rgba(17,17,17,.06)"/>`).join("");
     const walls = rooms.map(([x, y, w, h]) => `<rect class="draw" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#111" stroke-width="2"/>`).join("");
     const doors = rooms.slice(1).map(([x, y, w, h]) => `<path class="draw" d="M${x + 12} ${y} a14 14 0 0 1 14 14" fill="none" stroke="#111" stroke-width="1"/>`).join("");
-    return grid + walls + doors + `<text x="30" y="294" font-family="JetBrains Mono" font-size="9" fill="#8a877f">М 1:200</text>`;
+    return grid + walls + doors + `<text x="30" y="294" font-family="JetBrains Mono" font-size="9" fill="#8a877f">${kit.t("М", "S")} 1:200</text>`;
   }
   function render() {
     $("filters").innerHTML = TYPES.map((t) => `<button type="button" aria-pressed="${t === S.type}">${t}</button>`).join("");
-    const list = WORKS.map((w, i) => [w, i]).filter(([w]) => S.type === "Все" || w[1] === S.type);
+    const list = WORKS.map((w, i) => [w, i]).filter(([w]) => S.type === kit.t("Все", "All") || w[1] === S.type);
     if (!list.some(([, i]) => i === S.sel)) S.sel = list[0][1];
-    $("rows").innerHTML = list.map(([w, i], k) => `<tr class="in" style="--i:${k}" data-i="${i}" tabindex="0" aria-selected="${i === S.sel}"><td>${String(i + 1).padStart(2, "0")}</td><td class="name">${w[0]}</td><td class="hide">${w[1]}</td><td class="num">${fmt(w[2])} м²</td><td class="num">${w[3]}</td></tr>`).join("");
+    $("rows").innerHTML = list.map(([w, i], k) => `<tr class="in" style="--i:${k}" data-i="${i}" tabindex="0" aria-selected="${i === S.sel}"><td>${String(i + 1).padStart(2, "0")}</td><td class="name">${w[0]}</td><td class="hide">${w[1]}</td><td class="num">${fmt(w[2])} ${kit.t("м²", "m²")}</td><td class="num">${w[3]}</td></tr>`).join("");
     showPlan();
   }
   let shown = -1;
@@ -237,7 +238,7 @@
     shown = S.sel;
     const w = WORKS[S.sel];
     $("planSvg").innerHTML = planSvg(w[4]);
-    $("stamp").innerHTML = `<div><span class="mono">Объект</span><b>${w[0]}</b></div><div><span class="mono">Место</span><b>${w[5]}</b></div><div><span class="mono">Площадь</span><b>${fmt(w[2])} м²</b></div><div><span class="mono">Год</span><b>${w[3]}</b></div>`;
+    $("stamp").innerHTML = `<div><span class="mono">${kit.t("Объект", "Project")}</span><b>${w[0]}</b></div><div><span class="mono">${kit.t("Место", "Location")}</span><b>${w[5]}</b></div><div><span class="mono">${kit.t("Площадь", "Area")}</span><b>${fmt(w[2])} ${kit.t("м²", "m²")}</b></div><div><span class="mono">${kit.t("Год", "Year")}</span><b>${w[3]}</b></div>`;
   }
   function pick(tr) { if (!tr) return; S.sel = +tr.dataset.i; document.querySelectorAll("#rows tr").forEach((r) => r.setAttribute("aria-selected", r === tr)); showPlan(); }
   $("rows").addEventListener("mouseover", (e) => pick(e.target.closest("tr")));
@@ -253,7 +254,7 @@
     // буфер обмена может не ответить (нет разрешения) — тогда через полсекунды просто показываем адрес
     const copied = navigator.clipboard ? navigator.clipboard.writeText(mail).then(() => true, () => false) : Promise.resolve(false);
     const ok = await Promise.race([copied, new Promise((r) => setTimeout(() => r(false), 500))]);
-    kit.toast(ok ? "Адрес скопирован" : mail);
+    kit.toast(ok ? kit.t("Адрес скопирован", "Address copied") : mail);
   });
 </script>
 </body>

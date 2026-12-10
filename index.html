@@ -18,8 +18,8 @@
     h.lang = l;
     if (l === "en") { h.classList.add("i18n-wait"); setTimeout(() => h.classList.remove("i18n-wait"), 1500); } })();
 </script>
-<link rel="stylesheet" href="assets/kit.css">
-<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css?v=3">
+<script src="assets/kit.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -764,10 +764,20 @@
       return el;
     };
     const first = split(WORDS[0]); slot.replaceChild(first, current); current = first;
+    // Ширину окошка держим по самому длинному слову: тогда строки заголовка не перескакивают,
+    // когда короткое слово сменяется длинным, и страница под ним не прыгает
+    const fit = () => {
+      let max = 0;
+      WORDS.forEach((w) => { const m = split(w); m.style.cssText = "position:absolute;visibility:hidden;left:0;top:0"; slot.appendChild(m); max = Math.max(max, m.offsetWidth); m.remove(); });
+      slot.style.width = Math.ceil(max) + "px";
+    };
+    fit();
+    addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
     addEventListener("langchange", () => {
       WORDS = ALL[I18N.lang];
       slot.querySelectorAll(".wr-word").forEach((w) => { if (w !== current) w.remove(); });
-      const now = split(WORDS[i]); slot.replaceChild(now, current); current = now; slot.style.width = "";
+      const now = split(WORDS[i]); slot.replaceChild(now, current); current = now; fit();
     });
     setInterval(() => {
       if (document.hidden) return;
@@ -775,11 +785,10 @@
       const incoming = split(WORDS[i], "below");
       incoming.classList.add("incoming");
       slot.appendChild(incoming);
-      slot.style.width = Math.max(current.offsetWidth, incoming.offsetWidth) + "px";
       [...current.children].forEach((c, k) => setTimeout(() => c.classList.add("above"), k * 22));
       [...incoming.children].forEach((c, k) => setTimeout(() => c.classList.remove("below"), 60 + k * 28));
       const old = current; current = incoming;
-      setTimeout(() => { old.remove(); incoming.classList.remove("incoming"); slot.style.width = ""; }, 60 + incoming.children.length * 28 + 560);
+      setTimeout(() => { old.remove(); incoming.classList.remove("incoming"); }, 60 + incoming.children.length * 28 + 560);
     }, 2600);
   })();
 

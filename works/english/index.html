@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-kit-i18n>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello Club — английский в маленьких группах</title>
-<meta name="description" content="Школа английского Hello Club: группы до 6 человек, разговорная практика с первого урока. Пройдите тест и узнайте свой уровень за минуту.">
+<title data-en="Hello Club — English in small groups">Hello Club — английский в маленьких группах</title>
+<meta name="description" data-en-content="Hello Club English school: groups of up to 6, speaking practice from the very first lesson. Take the test and find your level in a minute." data-i18n content="Школа английского Hello Club: группы до 6 человек, разговорная практика с первого урока. Пройдите тест и узнайте свой уровень за минуту.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%23ffd23f'/><path d='M8 10h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z' fill='%231b1b3a'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css">
-<script src="../../assets/kit.js"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=3">
+<script src="../../assets/kit.js?v=3"></script>
 <style>
   /* Направление: дружелюбно и бодро, как разговорный клуб. Мир — жёлтые стикеры, облачка реплик, толстый маркер.
      Фирменная деталь — плашки-облачка с тёмной обводкой и сдвинутой тенью, как наклейки на тетради. */
@@ -144,65 +144,66 @@
 </style>
 </head>
 <body>
-<header><nav class="wrap nav" aria-label="Меню">
+<header><nav class="wrap nav" aria-label="Меню" data-en-aria-label="Menu" data-i18n>
   <a href="#" class="logo"><i aria-hidden="true"></i>Hello Club</a>
-  <a href="#levels">Уровни</a><a href="#how">Как учимся</a><a href="#price">Цены</a>
-  <a href="#quiz" class="btn btn-white">Тест уровня</a>
+  <a href="#levels" data-en="Levels">Уровни</a><a href="#how" data-en="How we learn">Как учимся</a><a href="#price" data-en="Prices">Цены</a>
+  <a href="#quiz" class="btn btn-white" data-en="Level test">Тест уровня</a>
 </nav></header>
 
 <main>
 <div class="wrap hero">
   <div>
-    <h1 data-words>Заговорите <span class="nw">по-английски</span> <span class="hl">с первого урока</span></h1>
-    <p class="lead" data-reveal data-delay="350">Группы до 6 человек, где каждый говорит минимум 20 минут за занятие. Грамматику учим на живых диалогах, а не на таблицах.</p>
-    <div class="row" data-reveal data-delay="450"><a href="#quiz" class="btn btn-coral">Узнать свой уровень</a><a href="#price" class="btn btn-white">Цены</a></div>
+    <h1 data-words data-en="Start speaking &lt;span class=&quot;nw&quot;&gt;English&lt;/span&gt; &lt;span class=&quot;hl&quot;&gt;from the first lesson&lt;/span&gt;">Заговорите <span class="nw">по-английски</span> <span class="hl">с первого урока</span></h1>
+    <p class="lead" data-reveal data-delay="350" data-en="Groups of up to 6, where everyone speaks for at least 20 minutes per lesson. We learn grammar through real dialogues, not tables.">Группы до 6 человек, где каждый говорит минимум 20 минут за занятие. Грамматику учим на живых диалогах, а не на таблицах.</p>
+    <div class="row" data-reveal data-delay="450"><a href="#quiz" class="btn btn-coral" data-en="Find your level">Узнать свой уровень</a><a href="#price" class="btn btn-white" data-en="Prices">Цены</a></div>
     <div class="bubbles" aria-hidden="true" data-reveal-group="140"><span>How are you?</span><span>I'm good, thanks!</span><span>Let's talk</span></div>
   </div>
 
   <div class="sticker quiz" id="quiz" aria-live="polite" data-reveal="scale" data-delay="200">
-    <span class="tag">Тест за минуту</span>
+    <span class="tag" data-en="One-minute test">Тест за минуту</span>
     <div id="quizBody"></div>
   </div>
 </div>
 
 <section id="levels" style="padding-top:24px">
   <div class="wrap">
-    <div class="head" data-reveal><h2>Уровни и курсы</h2><p>Каждый курс — 3 месяца, 2 занятия в неделю по 90 минут. В конце — разговорный экзамен с носителем.</p></div>
+    <div class="head" data-reveal><h2 data-en="Levels and courses">Уровни и курсы</h2><p data-en="Each course lasts 3 months, two 90-minute lessons a week. It ends with a speaking exam with a native speaker.">Каждый курс — 3 месяца, 2 занятия в неделю по 90 минут. В конце — разговорный экзамен с носителем.</p></div>
     <div class="levels" id="levelList" data-reveal-group="80"></div>
   </div>
 </section>
 
 <section class="how" id="how">
   <div class="wrap">
-    <div class="head" data-reveal><h2>Как проходит занятие</h2><p>90 минут, из них 60 — вы говорите.</p></div>
+    <div class="head" data-reveal><h2 data-en="How a lesson works">Как проходит занятие</h2><p data-en="90 minutes, and you do the talking for 60 of them.">90 минут, из них 60 — вы говорите.</p></div>
     <div class="how-grid" data-reveal-group="120">
-      <div><b>15 минут</b><h3>Разминка</h3><p>Small talk в парах: как прошла неделя, что посмотрели, куда собираетесь.</p></div>
-      <div><b>45 минут</b><h3>Тема урока</h3><p>Новая грамматика и слова сразу в диалогах и ролевых играх: кафе, собеседование, путешествие.</p></div>
-      <div><b>30 минут</b><h3>Разговорный клуб</h3><p>Обсуждаем видео или статью. Преподаватель записывает ошибки и разбирает их в конце.</p></div>
+      <div><b data-en="15 minutes">15 минут</b><h3 data-en="Warm-up">Разминка</h3><p data-en="Small talk in pairs: how your week went, what you watched, where you’re going.">Small talk в парах: как прошла неделя, что посмотрели, куда собираетесь.</p></div>
+      <div><b data-en="45 minutes">45 минут</b><h3 data-en="Lesson topic">Тема урока</h3><p data-en="New grammar and words straight into dialogues and role-plays: a café, a job interview, a trip.">Новая грамматика и слова сразу в диалогах и ролевых играх: кафе, собеседование, путешествие.</p></div>
+      <div><b data-en="30 minutes">30 минут</b><h3 data-en="Speaking club">Разговорный клуб</h3><p data-en="We discuss a video or an article. The teacher notes mistakes and goes over them at the end.">Обсуждаем видео или статью. Преподаватель записывает ошибки и разбирает их в конце.</p></div>
     </div>
   </div>
 </section>
 
 <section id="price">
   <div class="wrap">
-    <div class="head" data-reveal><h2>Цены</h2><p>Первое занятие бесплатно — чтобы понять, подходит ли вам группа.</p></div>
+    <div class="head" data-reveal><h2 data-en="Prices">Цены</h2><p data-en="Your first lesson is free, so you can see if the group suits you.">Первое занятие бесплатно — чтобы понять, подходит ли вам группа.</p></div>
     <div class="price" data-reveal-group="140">
-      <div class="sticker plan"><h3>Группа</h3><div class="num">6 400 ₽ <small>/ месяц</small></div><ul><li>8 занятий по 90 минут</li><li>до 6 человек в группе</li><li>разговорный клуб по пятницам</li></ul><button type="button" class="btn btn-white" data-plan>Записаться</button></div>
-      <div class="sticker plan hot"><h3>Индивидуально</h3><div class="num">1 900 ₽ <small>/ занятие</small></div><ul><li>60 минут один на один</li><li>программа под вашу цель</li><li>гибкое расписание</li></ul><button type="button" class="btn btn-white" data-plan>Записаться</button></div>
+      <div class="sticker plan"><h3 data-en="Group">Группа</h3><div class="num">6 400 ₽ <small data-en="/ month">/ месяц</small></div><ul><li data-en="8 lessons of 90 minutes">8 занятий по 90 минут</li><li data-en="up to 6 people per group">до 6 человек в группе</li><li data-en="speaking club on Fridays">разговорный клуб по пятницам</li></ul><button type="button" class="btn btn-white" data-plan data-en="Sign up">Записаться</button></div>
+      <div class="sticker plan hot"><h3 data-en="One-to-one">Индивидуально</h3><div class="num">1 900 ₽ <small data-en="/ lesson">/ занятие</small></div><ul><li data-en="60 minutes one-to-one">60 минут один на один</li><li data-en="a programme built around your goal">программа под вашу цель</li><li data-en="flexible schedule">гибкое расписание</li></ul><button type="button" class="btn btn-white" data-plan data-en="Sign up">Записаться</button></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Hello Club · школа английского</span><span>Демо-проект для портфолио · школа вымышленная</span></div></footer>
+<footer><div class="wrap"><span data-en="Hello Club · English school">Hello Club · школа английского</span><span data-en="Portfolio demo · fictional school">Демо-проект для портфолио · школа вымышленная</span></div></footer>
 
 <script>
+  kit.applyLang();
   const LEVELS = [
-    ["A1", "Beginner", "Знакомитесь, заказываете еду, спрашиваете дорогу.", "старт каждый месяц"],
-    ["A2", "Elementary", "Рассказываете о себе и планах, понимаете простые диалоги.", "старт 12 января"],
-    ["B1", "Intermediate", "Свободно общаетесь в поездках, смотрите сериалы с субтитрами.", "старт 19 января"],
-    ["B2", "Upper-Intermediate", "Обсуждаете работу и новости, проходите собеседования.", "старт 26 января"],
-    ["C1", "Advanced", "Говорите как на родном: шутки, споры, презентации.", "по набору"],
+    ["A1", "Beginner", kit.t("Знакомитесь, заказываете еду, спрашиваете дорогу.", "You introduce yourself, order food, ask for directions."), kit.t("старт каждый месяц", "starts every month")],
+    ["A2", "Elementary", kit.t("Рассказываете о себе и планах, понимаете простые диалоги.", "You talk about yourself and your plans and follow simple dialogues."), kit.t("старт 12 января", "starts 12 January")],
+    ["B1", "Intermediate", kit.t("Свободно общаетесь в поездках, смотрите сериалы с субтитрами.", "You get by easily when travelling and watch series with subtitles."), kit.t("старт 19 января", "starts 19 January")],
+    ["B2", "Upper-Intermediate", kit.t("Обсуждаете работу и новости, проходите собеседования.", "You discuss work and the news and pass job interviews."), kit.t("старт 26 января", "starts 26 January")],
+    ["C1", "Advanced", kit.t("Говорите как на родном: шутки, споры, презентации.", "You speak like a native: jokes, debates, presentations."), kit.t("по набору", "when a group fills")],
   ];
   const QUIZ = [
     ["She <u>___</u> to work every day.", ["go", "goes", "going"], 1],
@@ -222,7 +223,7 @@
     } else {
       const lvl = RES[score];
       const name = LEVELS[score][1];
-      $("quizBody").innerHTML = `${bar()}<div class="result"><div class="lvl">${lvl}</div><p>Похоже, ваш уровень — ${name}. Приходите на бесплатное занятие: преподаватель уточнит уровень в разговоре.</p><div class="row"><a href="#levels" class="btn btn-coral">Курс ${lvl}</a><button type="button" class="btn btn-white" id="again">Пройти заново</button></div></div>`;
+      $("quizBody").innerHTML = `${bar()}<div class="result"><div class="lvl">${lvl}</div><p>${kit.t(`Похоже, ваш уровень — ${name}. Приходите на бесплатное занятие: преподаватель уточнит уровень в разговоре.`, `Looks like your level is ${name}. Come to a free lesson and the teacher will confirm it in conversation.`)}</p><div class="row"><a href="#levels" class="btn btn-coral">${kit.t("Курс", "Course")} ${lvl}</a><button type="button" class="btn btn-white" id="again">${kit.t("Пройти заново", "Try again")}</button></div></div>`;
       $("again").onclick = () => { step = 0; score = 0; mark(); show(); };
       mark(lvl);
     }
@@ -237,7 +238,7 @@
     setTimeout(() => { step++; show(); }, 800);
   });
   function mark(lvl) {
-    $("levelList").innerHTML = LEVELS.map(([c, n, d, s]) => `<article class="sticker lv${c === lvl ? " is-match" : ""}"><b>${c}</b><h3>${n}</h3><p>${d}</p><small>${c === lvl ? "Ваш уровень · " : ""}${s}</small></article>`).join("");
+    $("levelList").innerHTML = LEVELS.map(([c, n, d, s]) => `<article class="sticker lv${c === lvl ? " is-match" : ""}"><b>${c}</b><h3>${n}</h3><p>${d}</p><small>${c === lvl ? kit.t("Ваш уровень · ", "Your level · ") : ""}${s}</small></article>`).join("");
   }
   mark(); show();
 
@@ -245,9 +246,9 @@
   document.querySelectorAll("[data-plan]").forEach((btn) => btn.addEventListener("click", async () => {
     const plan = btn.closest(".plan"), name = plan.querySelector("h3").textContent, price = plan.querySelector(".num").firstChild.textContent.trim();
     const lvl = document.querySelector(".lv.is-match b");
-    const ok = await kit.confirm({ title: "Пробное занятие бесплатно", text: "Администратор напишет в течение часа и подберёт время. Это демо — заявка никуда не уходит.",
-      detail: `<b>${name}</b>${price}${lvl ? " · уровень " + lvl.textContent : ""}`, ok: "Записаться", cancel: "Позже" });
-    if (ok) kit.toast("Заявка отправлена — ждите сообщения");
+    const ok = await kit.confirm({ title: kit.t("Пробное занятие бесплатно", "Your trial lesson is free"), text: kit.t("Администратор напишет в течение часа и подберёт время. Это демо — заявка никуда не уходит.", "The administrator will message you within an hour to find a time. This is a demo, so the request goes nowhere."),
+      detail: `<b>${name}</b>${price}${lvl ? kit.t(" · уровень ", " · level ") + lvl.textContent : ""}`, ok: kit.t("Записаться", "Sign up"), cancel: kit.t("Позже", "Later") });
+    if (ok) kit.toast(kit.t("Заявка отправлена — ждите сообщения", "Request sent, watch for a message"));
   }));
 </script>
 </body>

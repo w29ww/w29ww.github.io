@@ -133,3 +133,16 @@ html.kit-js .kit-rv.kit-in { opacity: 1; transform: none; }
   .kit-w > span { transform: none; opacity: 0; transition: opacity 600ms ease; transition-delay: calc(var(--i) * 30ms); }
   [data-words].kit-in .kit-w > span { opacity: 1; }
 }
+
+/* ===== Язык: страница прячется, пока подставляется английский; переключатель RU / EN в углу ===== */
+html.i18n-wait body { opacity: 0; }
+html.kit-lang-leave body { opacity: 0; transition: opacity 150ms ease; }
+.kit-lang { position: fixed; left: 16px; bottom: 16px; z-index: 900; display: flex; padding: 3px; gap: 2px; border-radius: 999px;
+  background: var(--kit-bg); border: 1px solid var(--kit-line); box-shadow: 0 6px 20px rgba(0,0,0,.12); font-family: var(--kit-font); }
+.kit-lang { transition: transform 350ms var(--kit-ease), opacity 250ms var(--kit-ease); }
+.kit-lang.away { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+.kit-lang button { height: 30px; min-width: 38px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--kit-muted);
+  font: 600 12px/1 var(--kit-font); letter-spacing: .04em; cursor: pointer; transition: background-color 200ms var(--kit-ease), color 200ms var(--kit-ease); }
+.kit-lang button:hover { color: var(--kit-fg); }
+.kit-lang button[aria-pressed="true"] { background: var(--kit-accent); color: var(--kit-on-accent); cursor: default; }
+@media print { .kit-lang { display: none; } }

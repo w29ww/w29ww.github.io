@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-kit-i18n>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Зерно и пар — кофейня спешелти</title>
-<meta name="description" content="Кофейня «Зерно и пар»: обжариваем сами, варим по-разному каждый день. Меню, часы работы и бронь столика.">
+<title data-en="Bean &amp; Steam — specialty coffee">Зерно и пар — кофейня спешелти</title>
+<meta name="description" data-en-content="Bean &amp; Steam coffee shop: we roast our own beans and brew them differently every day. Menu, opening hours and table booking." data-i18n content="Кофейня «Зерно и пар»: обжариваем сами, варим по-разному каждый день. Меню, часы работы и бронь столика.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%232b1d14'/><ellipse cx='16' cy='16' rx='6' ry='9' fill='%23f3ece2' transform='rotate(25 16 16)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css">
-<script src="../../assets/kit.js"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=3">
+<script src="../../assets/kit.js?v=3"></script>
 <style>
   /* Направление: неспешный, тёплый, ремесленный. Мир — обжарочный цех и бумажный стаканчик:
      крафт, эспрессо, терракота. Фирменная деталь — карточка меню с пунктирными линиями до цены, как в старых кафе. */
@@ -122,19 +122,19 @@
 </style>
 </head>
 <body>
-<header><nav class="wrap nav" aria-label="Меню">
-  <a href="#" class="logo">Зерно и пар</a>
-  <a href="#menu">Меню</a><a href="#roast">Обжарка</a><a href="#visit">Как найти</a>
-  <a href="#visit" class="btn btn-ink">Забронировать столик</a>
+<header><nav class="wrap nav" aria-label="Меню" data-en-aria-label="Menu" data-i18n>
+  <a href="#" class="logo" data-en="Bean &amp;amp; Steam">Зерно и пар</a>
+  <a href="#menu" data-en="Menu">Меню</a><a href="#roast" data-en="Roastery">Обжарка</a><a href="#visit" data-en="Find us">Как найти</a>
+  <a href="#visit" class="btn btn-ink" data-en="Book a table">Забронировать столик</a>
 </nav></header>
 
 <main>
 <div class="wrap hero">
   <div>
-    <p class="label" data-reveal="fade">Кофейня и обжарка · ул. Садовая, 14</p>
-    <h1 data-words>Кофе, который мы <em>обжарили</em> сами</h1>
-    <p data-reveal data-delay="350">Каждую неделю привозим зелёное зерно, обжариваем небольшими партиями и варим тремя способами. Заходите на эспрессо по пути или оставайтесь на воронку и десерт.</p>
-    <div class="row" data-reveal data-delay="450"><a href="#menu" class="btn btn-ink">Смотреть меню</a><a href="#visit" class="btn btn-line">Часы работы</a></div>
+    <p class="label" data-reveal="fade" data-en="Café and roastery · 14 Sadovaya St">Кофейня и обжарка · ул. Садовая, 14</p>
+    <h1 data-words data-en="Coffee we &lt;em&gt;roasted&lt;/em&gt; ourselves">Кофе, который мы <em>обжарили</em> сами</h1>
+    <p data-reveal data-delay="350" data-en="Every week we bring in green beans, roast them in small batches and brew them three ways. Grab an espresso on the go or stay for a pour-over and dessert.">Каждую неделю привозим зелёное зерно, обжариваем небольшими партиями и варим тремя способами. Заходите на эспрессо по пути или оставайтесь на воронку и десерт.</p>
+    <div class="row" data-reveal data-delay="450"><a href="#menu" class="btn btn-ink" data-en="See the menu">Смотреть меню</a><a href="#visit" class="btn btn-line" data-en="Opening hours">Часы работы</a></div>
   </div>
 
   <div class="board" id="menu" aria-labelledby="board-title" data-reveal="scale" data-delay="250">
@@ -144,12 +144,12 @@
       <rect x="26" y="58" width="58" height="18" fill="#c2502e"/>
       <g class="steam" fill="none" stroke="#8c7765" stroke-width="2.5" stroke-linecap="round"><path d="M44 30c-4-6 4-10 0-16"/><path d="M58 30c-4-6 4-10 0-16"/><path d="M72 30c-4-6 4-10 0-16"/></g>
     </svg>
-    <h2 id="board-title">Меню на сегодня</h2>
+    <h2 id="board-title" data-en="Today’s menu">Меню на сегодня</h2>
     <p class="day" id="day"></p>
     <div class="tabs" role="tablist"><span class="pill" aria-hidden="true"></span>
-      <button role="tab" aria-selected="true" data-t="coffee">Кофе</button>
-      <button role="tab" aria-selected="false" data-t="alt">Альтернатива</button>
-      <button role="tab" aria-selected="false" data-t="sweet">Десерты</button>
+      <button role="tab" aria-selected="true" data-t="coffee" data-en="Coffee">Кофе</button>
+      <button role="tab" aria-selected="false" data-t="alt" data-en="Not coffee">Альтернатива</button>
+      <button role="tab" aria-selected="false" data-t="sweet" data-en="Desserts">Десерты</button>
     </div>
     <ul class="menu" id="menu-list"></ul>
   </div>
@@ -158,24 +158,24 @@
 <section class="origins" id="roast">
   <div class="wrap">
     <div class="split">
-      <div data-reveal><p class="label">Обжарка</p><h2 class="big">Три зерна этой недели</h2></div>
-      <p style="color:var(--ink-2);font-size:18px;align-self:end" data-reveal data-delay="120">Светлая обжарка для фильтра, средняя — для эспрессо. Шкала под каждым зерном показывает кислотность: чем больше делений, тем ярче вкус.</p>
+      <div data-reveal><p class="label" data-en="Roastery">Обжарка</p><h2 class="big" data-en="Three beans of the week">Три зерна этой недели</h2></div>
+      <p style="color:var(--ink-2);font-size:18px;align-self:end" data-reveal data-delay="120" data-en="Light roast for filter, medium for espresso. The scale under each bean shows acidity: the more bars, the brighter the taste.">Светлая обжарка для фильтра, средняя — для эспрессо. Шкала под каждым зерном показывает кислотность: чем больше делений, тем ярче вкус.</p>
     </div>
     <div class="beans" data-reveal-group="120">
-      <article class="bean"><p class="c">Эфиопия · Иргачеффе</p><h3>Цветочный</h3><p>Мытая обработка, светлая обжарка. Хорош в воронке и аэропрессе.</p><div class="meter" aria-label="Кислотность 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="notes"><span>жасмин</span><span>бергамот</span><span>персик</span></div></article>
-      <article class="bean"><p class="c">Колумбия · Уила</p><h3>Карамельный</h3><p>Средняя обжарка, сладкий и плотный. Основа наших капучино.</p><div class="meter" aria-label="Кислотность 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="notes"><span>карамель</span><span>какао</span><span>фундук</span></div></article>
-      <article class="bean"><p class="c">Кения · Ньери</p><h3>Ягодный</h3><p>Светлая обжарка, сочная кислотность. Для тех, кто любит яркий фильтр.</p><div class="meter" aria-label="Кислотность 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="notes"><span>смородина</span><span>томат</span><span>грейпфрут</span></div></article>
+      <article class="bean"><p class="c" data-en="Ethiopia · Yirgacheffe">Эфиопия · Иргачеффе</p><h3 data-en="Floral">Цветочный</h3><p data-en="Washed process, light roast. Great in a pour-over or AeroPress.">Мытая обработка, светлая обжарка. Хорош в воронке и аэропрессе.</p><div class="meter" aria-label="Кислотность 4 из 5" data-en-aria-label="Acidity 4 out of 5" data-i18n><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="notes"><span data-en="jasmine">жасмин</span><span data-en="bergamot">бергамот</span><span data-en="peach">персик</span></div></article>
+      <article class="bean"><p class="c" data-en="Colombia · Huila">Колумбия · Уила</p><h3 data-en="Caramel">Карамельный</h3><p data-en="Medium roast, sweet and full-bodied. The base of our cappuccinos.">Средняя обжарка, сладкий и плотный. Основа наших капучино.</p><div class="meter" aria-label="Кислотность 2 из 5" data-en-aria-label="Acidity 2 out of 5" data-i18n><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="notes"><span data-en="caramel">карамель</span><span data-en="cocoa">какао</span><span data-en="hazelnut">фундук</span></div></article>
+      <article class="bean"><p class="c" data-en="Kenya · Nyeri">Кения · Ньери</p><h3 data-en="Berry">Ягодный</h3><p data-en="Light roast, juicy acidity. For those who love a bright filter.">Светлая обжарка, сочная кислотность. Для тех, кто любит яркий фильтр.</p><div class="meter" aria-label="Кислотность 5 из 5" data-en-aria-label="Acidity 5 out of 5" data-i18n><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="notes"><span data-en="blackcurrant">смородина</span><span data-en="tomato">томат</span><span data-en="grapefruit">грейпфрут</span></div></article>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap split">
-    <div data-reveal><p class="label">Как мы работаем</p><h2 class="big">От мешка до чашки — за одну неделю</h2></div>
+    <div data-reveal><p class="label" data-en="How we work">Как мы работаем</p><h2 class="big" data-en="From sack to cup in one week">От мешка до чашки — за одну неделю</h2></div>
     <ol class="steps" data-reveal-group="120">
-      <li><div><h3>Привозим зелёное зерно</h3><p>Небольшими партиями, чтобы кофе не залёживался.</p></div></li>
-      <li><div><h3>Обжариваем по средам</h3><p>Профиль под каждое зерно — отдельно для фильтра и эспрессо.</p></div></li>
-      <li><div><h3>Варим до воскресенья</h3><p>Остаток недели продаём в пачках по 250 граммов.</p></div></li>
+      <li><div><h3 data-en="We bring in green beans">Привозим зелёное зерно</h3><p data-en="In small batches, so the coffee never sits around.">Небольшими партиями, чтобы кофе не залёживался.</p></div></li>
+      <li><div><h3 data-en="We roast on Wednesdays">Обжариваем по средам</h3><p data-en="A profile for each bean, separately for filter and espresso.">Профиль под каждое зерно — отдельно для фильтра и эспрессо.</p></div></li>
+      <li><div><h3 data-en="We brew until Sunday">Варим до воскресенья</h3><p data-en="What’s left of the week we sell in 250-gram bags.">Остаток недели продаём в пачках по 250 граммов.</p></div></li>
     </ol>
   </div>
 </section>
@@ -183,31 +183,36 @@
 <section id="visit" style="padding-top:0">
   <div class="wrap visit" data-reveal-group="140">
     <div class="card">
-      <p class="label">Бронь столика</p>
-      <h2 class="big" style="font-size:44px">Придержим место у окна</h2>
+      <p class="label" data-en="Table booking">Бронь столика</p>
+      <h2 class="big" style="font-size:44px" data-en="We’ll save you a window seat">Придержим место у окна</h2>
       <form id="book" novalidate>
-        <div class="two"><input name="name" placeholder="Имя" aria-label="Имя" required><input name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" required></div>
+        <div class="two"><input name="name" placeholder="Имя" data-en-placeholder="Name" data-i18n aria-label="Имя" data-en-aria-label="Name" data-i18n required><input name="phone" type="tel" placeholder="Телефон" data-en-placeholder="Phone" data-i18n aria-label="Телефон" data-en-aria-label="Phone" data-i18n required></div>
         <div class="two">
-          <select name="time" aria-label="Время" data-kit><option>Сегодня, 18:00</option><option>Сегодня, 19:30</option><option>Сегодня, 20:30</option><option>Завтра, 10:00</option><option>Завтра, 13:00</option><option>Завтра, 16:00</option></select>
-          <select name="guests" aria-label="Гостей" data-kit><option>1 гость</option><option selected>2 гостя</option><option>3 гостя</option><option>4 гостя</option><option>5–6 гостей</option></select>
+          <select name="time" aria-label="Время" data-en-aria-label="Time" data-i18n data-kit><option data-en="Today at 18:00">Сегодня, 18:00</option><option data-en="Today at 19:30">Сегодня, 19:30</option><option data-en="Today at 20:30">Сегодня, 20:30</option><option data-en="Tomorrow at 10:00">Завтра, 10:00</option><option data-en="Tomorrow at 13:00">Завтра, 13:00</option><option data-en="Tomorrow at 16:00">Завтра, 16:00</option></select>
+          <select name="guests" aria-label="Гостей" data-en-aria-label="Guests" data-i18n data-kit><option data-en="1 guest">1 гость</option><option selected data-en="2 guests">2 гостя</option><option data-en="3 guests">3 гостя</option><option data-en="4 guests">4 гостя</option><option data-en="5–6 guests">5–6 гостей</option></select>
         </div>
-        <button class="btn btn-ink" type="submit" style="justify-content:center">Забронировать</button>
+        <button class="btn btn-ink" type="submit" style="justify-content:center" data-en="Book">Забронировать</button>
         <p class="ok" id="ok" role="status"></p>
       </form>
     </div>
     <div class="card">
-      <p class="label">Часы работы</p>
+      <p class="label" data-en="Opening hours">Часы работы</p>
       <ul class="hours" id="hours"></ul>
-      <p style="margin-top:24px;color:var(--ink-2)">ул. Садовая, 14 · вход со двора<br>Обжарка открыта для экскурсий по средам</p>
+      <p style="margin-top:24px;color:var(--ink-2)" data-en="14 Sadovaya St · entrance from the yard&lt;br&gt;The roastery is open for tours on Wednesdays">ул. Садовая, 14 · вход со двора<br>Обжарка открыта для экскурсий по средам</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Зерно и пар</span><span>Демо-проект для портфолио · компания вымышленная</span></div></footer>
+<footer><div class="wrap"><span data-en="Bean &amp;amp; Steam">Зерно и пар</span><span data-en="Portfolio demo · fictional company">Демо-проект для портфолио · компания вымышленная</span></div></footer>
 
 <script>
-  const MENU = {
+  kit.applyLang();
+  const MENU = kit.lang === "en" ? {
+    coffee: [["Espresso", 180, "Colombia, medium roast"], ["Cappuccino", 260, "200 ml, oat milk available"], ["Flat white", 280, "double ristretto"], ["Pour-over", 320, "bean of the week, your pick"]],
+    alt: [["Matcha latte", 300, "ceremonial grade tea"], ["Cocoa", 250, "70% chocolate"], ["Oolong tea", 220, "400 ml pot"]],
+    sweet: [["Basque cheesecake", 290, "baked every morning"], ["Croissant", 190, "82% butter"], ["Carrot cake", 270, "with orange zest"]],
+  } : {
     coffee: [["Эспрессо", 180, "Колумбия, средняя обжарка"], ["Капучино", 260, "200 мл, можно на овсяном"], ["Флэт уайт", 280, "двойной ристретто"], ["Воронка", 320, "зерно недели на выбор"]],
     alt: [["Матча латте", 300, "церемониальный чай"], ["Какао", 250, "70% шоколад"], ["Чай улун", 220, "чайник 400 мл"]],
     sweet: [["Баскский чизкейк", 290, "печём утром"], ["Круассан", 190, "сливочное масло 82%"], ["Морковный торт", 270, "с апельсиновой цедрой"]],
@@ -229,25 +234,26 @@
   document.fonts?.ready.then(() => movePill(tabs.querySelector('[aria-selected="true"]')));
   render("coffee");
   document.querySelectorAll(".meter").forEach((m) => [...m.children].forEach((i, k) => i.style.setProperty("--i", k)));
-  const days = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+  const days = kit.t(["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
   const now = new Date();
-  document.getElementById("day").textContent = `${days[now.getDay()]}, ${now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}`;
-  const H = [["Пн–Пт", "08:00–21:00"], ["Суббота", "09:00–22:00"], ["Воскресенье", "10:00–20:00"]];
+  document.getElementById("day").textContent = `${days[now.getDay()]}, ${now.toLocaleDateString(kit.t("ru-RU", "en-GB"), { day: "numeric", month: "long" })}`;
+  const H = [[kit.t("Пн–Пт", "Mon–Fri"), "08:00–21:00"], [kit.t("Суббота", "Saturday"), "09:00–22:00"], [kit.t("Воскресенье", "Sunday"), "10:00–20:00"]];
   const todayIdx = now.getDay() === 0 ? 2 : now.getDay() === 6 ? 1 : 0;
-  document.getElementById("hours").innerHTML = H.map(([d, h], i) => `<li class="${i === todayIdx ? "today" : ""}"><span>${d}${i === todayIdx ? " · сегодня" : ""}</span><span>${h}</span></li>`).join("");
+  document.getElementById("hours").innerHTML = H.map(([d, h], i) => `<li class="${i === todayIdx ? "today" : ""}"><span>${d}${i === todayIdx ? kit.t(" · сегодня", " · today") : ""}</span><span>${h}</span></li>`).join("");
   document.getElementById("book").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, ok = document.getElementById("ok");
     const bad = !f.name.value.trim() ? f.name : f.phone.value.replace(/\D/g, "").length < 10 ? f.phone : null;
     if (bad) {
       ok.style.color = "var(--accent)";
-      ok.textContent = bad === f.name ? "Как к вам обращаться?" : "Проверьте телефон: нужно 10–11 цифр";
+      ok.textContent = bad === f.name ? kit.t("Как к вам обращаться?", "What’s your name?") : kit.t("Проверьте телефон: нужно 10–11 цифр", "Check the phone: it needs 10–11 digits");
       bad.classList.remove("shake"); void bad.offsetWidth; bad.classList.add("shake"); bad.focus();
       return;
     }
     ok.textContent = "";
-    kit.alert({ title: "Столик ваш", text: `${f.name.value.trim()}, ждём вас ${f.time.value.toLowerCase()}. Держим место 15 минут.`,
-                detail: `<b>${f.guests.value}</b>у окна, ул. Садовая, 14`, ok: "Отлично" });
+    kit.alert({ title: kit.t("Столик ваш", "The table is yours"),
+                text: kit.t(`${f.name.value.trim()}, ждём вас ${f.time.value.toLowerCase()}. Держим место 15 минут.`, `${f.name.value.trim()}, see you ${f.time.value.toLowerCase()}. We hold the table for 15 minutes.`),
+                detail: `<b>${f.guests.value}</b>${kit.t("у окна, ул. Садовая, 14", "by the window, 14 Sadovaya St")}`, ok: kit.t("Отлично", "Great") });
     f.reset(); f.querySelectorAll("select").forEach((s) => s.kitRefresh && s.kitRefresh());
   });
 </script>
