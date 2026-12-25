@@ -56,14 +56,14 @@ export default async function (message) {
   // ----- Клиент -----
   if (text.startsWith('/start')) {
     const source = text.split(' ')[1] || null;
-    await saveClient(from, source ? { source } : {});
+    await saveClient(from, { source, topic: null, lastIn: 0, lastAck: 0 });
     await send(from.id, welcomeText(from.first_name, ru), { reply_markup: topicsKb(ru) });
     return;
   }
 
   const before = await getClient(from.id);
   const t = now();
-  const client = await saveClient(from, { lastIn: t });
+  const client = await saveClient(from);
 
   // Шапка с данными клиента — в начале разговора, дальше сообщения идут подряд без лишнего шума
   if (!before || t - (before.lastIn ?? 0) > HEADER_GAP_SEC) {
@@ -72,6 +72,7 @@ export default async function (message) {
   }
   const copy = await api.copyMessage({ chat_id: OWNER_ID, from_chat_id: from.id, message_id: message.message_id });
   await link(copy.message_id, from.id);
+  await saveClient(from, { lastIn: t });
 
   if (t - (before?.lastAck ?? 0) > ACK_GAP_SEC) {
     await send(from.id, ackText(ru));

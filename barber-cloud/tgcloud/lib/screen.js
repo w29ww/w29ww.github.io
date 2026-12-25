@@ -6,10 +6,11 @@ import { MINI_APP_URL } from './config.js';
 const VERSION = 4; // поднимать при перерисовке баннеров, чтобы Telegram не брал старую копию из кэша
 
 export function bannerMedia(key, caption, ru) {
+  const version = ['confirm', 'my', 'cancelled', 'done'].includes(key) ? 5 : VERSION;
   const animated = key === 'welcome';
   return {
     type: animated ? 'animation' : 'photo',
-    media: `${MINI_APP_URL}banners/${ru ? '' : 'en/'}${key}.${animated ? 'gif' : 'jpg'}?v=${VERSION}`,
+    media: `${MINI_APP_URL}banners/${ru ? '' : 'en/'}${key}.${animated ? 'gif' : 'jpg'}?v=${version}`,
     caption,
     parse_mode: 'HTML',
   };
@@ -19,15 +20,23 @@ export function bannerMedia(key, caption, ru) {
 export async function show(chatId, key, caption, reply_markup, ru) {
   const m = bannerMedia(key, caption, ru);
   const params = { chat_id: chatId, caption, parse_mode: 'HTML', reply_markup };
-  return m.type === 'animation'
-    ? api.sendAnimation({ ...params, animation: m.media })
-    : api.sendPhoto({ ...params, photo: m.media });
+  try {
+    return m.type === 'animation'
+      ? await api.sendAnimation({ ...params, animation: m.media })
+      : await api.sendPhoto({ ...params, photo: m.media });
+  } catch (error) {
+    if (!(error instanceof BotApiError)) throw error;
+    return api.sendMessage({ chat_id: chatId, text: caption, parse_mode: 'HTML', reply_markup });
+  }
 }
 
 // Сменить экран в существующем сообщении. Старые текстовые сообщения редактировать в фото нельзя —
 // тогда показываем новый экран.
 export async function swap(msg, key, caption, reply_markup, ru) {
-  if (!msg.photo && !msg.animation) return show(msg.chat.id, key, caption, reply_markup, ru);
+  if (!msg.photo && !msg.animation) {
+    await api.editMessageReplyMarkup({ chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: [] } }).catch(() => {});
+    return show(msg.chat.id, key, caption, reply_markup, ru);
+  }
   try {
     return await api.editMessageMedia({
       chat_id: msg.chat.id, message_id: msg.message_id, media: bannerMedia(key, caption, ru), reply_markup,

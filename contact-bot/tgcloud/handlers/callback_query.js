@@ -20,7 +20,8 @@ export default async function (query) {
   }
   if (data.startsWith('topic:') && TOPICS[data.slice(6)]) {
     const topic = data.slice(6);
-    await saveClient(query.from, { topic });
+    // A selected topic starts a separate request, even inside the quiet period.
+    await saveClient(query.from, { topic, lastIn: 0, lastAck: 0 });
     await api.editMessageText({
       chat_id: query.message.chat.id, message_id: query.message.message_id,
       text: askDetailsText(topic, await isRussian(id)), parse_mode: 'HTML',

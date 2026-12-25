@@ -45,11 +45,11 @@
   const frame = +(q.get('f') || 0), frames = +(q.get('n') || 16);
 
   // Билетик — фирменная деталь: время записи как в талончике
-  const ticket = (x, y, extra = '', time = '15:00') => `
+  const ticket = (x, y, extra = '') => `
     <g transform="translate(${x} ${y})">
       <path class="ink" d="M0 16a16 16 0 0 1 16-16h248a16 16 0 0 1 16 16v44a20 20 0 0 0 0 40v44a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16v-44a20 20 0 0 0 0-40z"/>
       <path class="ink thin muted" d="M200 14v132" stroke-dasharray="6 10"/>
-      <text class="mono" x="28" y="70" font-size="40" font-weight="500">${time}</text>
+      <text class="mono" x="28" y="70" font-size="40" font-weight="500">BL</text>
       <path class="ink thin muted" d="M30 104h120M30 128h80"/>
       <circle class="brass" cx="240" cy="80" r="14"/>
       ${extra}
@@ -137,7 +137,7 @@
     },
     my: {
       t: 'Ваши записи', s: 'Отменить можно здесь же',
-      art: () => `<g opacity=".35">${ticket(90, 60, '', '11:00')}</g><g opacity=".6">${ticket(65, 130, '', '13:00')}</g>${ticket(40, 200, '', '15:00')}`,
+      art: () => `<g opacity=".35">${ticket(90, 60)}</g><g opacity=".6">${ticket(65, 130)}</g>${ticket(40, 200)}`,
     },
     cancelled: {
       t: 'Запись отменена', s: 'Слот снова свободен для других',

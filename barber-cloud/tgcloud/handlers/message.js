@@ -77,7 +77,7 @@ export default async function (message) {
   }
 
   // Шаги записи, где клиент пишет текст
-  const dialog = await getDialog(from.id);
+  let dialog = await getDialog(from.id);
   if (dialog?.step === 'name' && text) {
     if (text.length < 2 || text.length > 50) { await send(chatId, ru ? 'Имя — от 2 до 50 символов. Напишите ещё раз.' : 'Send a name between 2 and 50 characters.'); return; }
     await setDialog(from.id, 'phone', { ...dialog.data, name: text });
@@ -90,8 +90,12 @@ export default async function (message) {
     const err = validate(data, ru);
     if (err) { await send(chatId, err); return; }
     await setDialog(from.id, 'confirm', data);
+    dialog = { step: 'confirm', data };
+  }
+  if (dialog?.step === 'confirm') {
+    const data = dialog.data;
+    await send(chatId, `<b>${ru ? 'Проверьте запись' : 'Review your booking'}</b>\n\n${bookingText(data, ru)}`, { reply_markup: confirmKb(ru) });
     await dropReplyKeyboard(chatId);
-    await show(chatId, 'confirm', `<b>${ru ? 'Проверьте запись' : 'Review your booking'}</b>\n\n${bookingText(data, ru)}`, confirmKb(ru), ru);
     return;
   }
 
