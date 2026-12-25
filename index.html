@@ -21,16 +21,16 @@
   // Тема до первой отрисовки: сохранённый выбор посетителя, иначе — чёрная
   (() => { let t = null; try { t = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; })();
-  // Язык до первой отрисовки: ?lang=en в ссылке → сохранённый выбор → язык браузера.
-  // Русский — для тех, у кого в браузере русский или язык соседних стран; остальным — английский.
+  // Язык до первой отрисовки: ?lang=en в ссылке → сохранённый выбор → английский.
+  // При первом посещении открываем английскую версию.
   (() => { const h = document.documentElement; let l = null;
     try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch {}
-    if (l !== "ru" && l !== "en") l = (navigator.languages || [navigator.language || ""]).some((x) => /^(ru|be|kk|ky|hy)\b/i.test(x)) ? "ru" : "en";
+    if (l !== "ru" && l !== "en") l = "en";
     h.lang = l;
     if (l === "en") { h.classList.add("i18n-wait"); setTimeout(() => h.classList.remove("i18n-wait"), 1500); } })();
 </script>
-<link rel="stylesheet" href="assets/kit.css?v=4">
-<script src="assets/kit.js?v=5"></script>
+<link rel="stylesheet" href="assets/kit.css?v=6">
+<script src="assets/kit.js?v=6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -329,6 +329,16 @@
   :root[data-theme="dark"] { --gold:#f5ca87; }
   #about { overflow:clip; background:radial-gradient(ellipse 52% 540px at 78% 365px, color-mix(in srgb,var(--glow) 15%,transparent),transparent); }
   .hero { padding-top:44px; }
+  @media (prefers-reduced-motion:no-preference) {
+    body, header, .phone, .contact, .service, .seg, .me-text p, .hero .sub, .hero .lead {
+      transition:background-color 420ms ease, color 340ms ease, border-color 340ms ease;
+    }
+    .hero .enter { animation-duration:740ms; }
+    .hero .enter-2 { animation-delay:100ms; }
+    .hero .enter-3 { animation-delay:170ms; }
+    .work .media img { transition:transform 850ms var(--ease); }
+    .work:hover .media img { transform:scale(1.045); }
+  }
   .hero .enter-3 { position:relative; isolation:isolate; }
   .hero .enter-3::before,.hero .enter-3::after {
     content:""; position:absolute; z-index:-1; pointer-events:none; inset:7% -22% 12%;
@@ -409,8 +419,8 @@
         </div>
       </div>
       <div class="enter enter-3">
-        <div class="phone"><iframe src="barber-cloud/webapp/index.html?v=3" title="Мини-приложение записи Barber Lab, демо" data-en-title="Barber Lab booking Mini App, demo" data-i18n loading="eager"></iframe></div>
-        <p class="phone-cap"><span class="status" data-en="Mini App · demo, in Russian">Мини-приложение · демо-режим</span></p>
+        <div class="phone"><iframe src="barber-cloud/webapp/index.html?v=4" title="Мини-приложение записи Barber Lab, демо" data-en-title="Barber Lab booking Mini App, demo" data-i18n loading="eager"></iframe></div>
+        <p class="phone-cap"><span class="status" data-en="Mini App · interactive demo">Мини-приложение · демо-режим</span></p>
       </div>
     </div>
 
@@ -513,7 +523,7 @@
       <div>
         <p class="label" data-en="My projects">Мои проекты</p>
         <h2 id="projects-title" data-en="Open any of them and try it">Всё можно открыть и проверить</h2>
-        <p class="lead" data-en="The bots and the scraper run live. The websites are demos for fictional companies, each with its own theme, style and palette (the demos are in Russian).">Боты и парсер работают вживую. Сайты — демо для вымышленных компаний: у каждой своя тема, стиль и палитра.</p>
+        <p class="lead" data-en="The bots and the scraper run live. The websites are demos for fictional companies, each with its own theme, style and palette.">Боты и парсер работают вживую. Сайты — демо для вымышленных компаний: у каждой своя тема, стиль и палитра.</p>
       </div>
       <div class="seg proj-filter" id="filter" role="group" aria-label="Тип проекта" data-en-aria-label="Project type" data-i18n>
         <span class="pill" aria-hidden="true"></span>
@@ -757,6 +767,7 @@
         const go = () => {
           html.lang = lang; api.apply(lang);
           document.querySelectorAll("#lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+          document.querySelector(".phone iframe").src = "barber-cloud/webapp/index.html?v=4&lang=" + lang;
           dispatchEvent(new Event("langchange"));
           dispatchEvent(new Event("resize")); // таблетки вкладок и фильтра пересчитывают ширину под новые слова
         };
@@ -767,6 +778,9 @@
       },
     };
     if (api.lang === "en") api.apply("en");
+    if (new URLSearchParams(location.search).has("lang")) {
+      document.querySelector(".phone iframe").src = "barber-cloud/webapp/index.html?v=4&lang=" + api.lang;
+    }
     html.classList.remove("i18n-wait");
     return api;
   })();
@@ -844,12 +858,19 @@
       btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       movePill(seg, b);
       const f = b.dataset.f;
-      let k = 0;
+      if (b === apply.last) return;
+      const visible = [];
       works.forEach((w) => {
         const show = f === "all" || w.dataset.kind.split(" ").includes(f);
         w.hidden = !show;
-        // показанные карточки коротко «въезжают» по очереди — фильтр ощущается, а не просто мигает
-        if (show && b !== apply.last) { w.classList.remove("refilter"); void w.offsetWidth; w.style.setProperty("--k", k++); w.classList.add("refilter"); }
+        w.classList.remove("refilter");
+        if (show) visible.push(w);
+      });
+      // One layout pass for the whole grid, even when all projects return.
+      void seg.offsetWidth;
+      visible.forEach((w, i) => {
+        w.style.setProperty("--k", Math.min(i, 4));
+        w.classList.add("refilter");
       });
       apply.last = b;
     };

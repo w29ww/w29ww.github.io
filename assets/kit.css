@@ -117,7 +117,7 @@
 /* ===== Появление при прокрутке (класс kit-rv ставит скрипт только тем блокам, за которыми следит) ===== */
 /* html.kit-js в селекторе — чтобы собственные transition/transform блока (hover и т.п.) не перебивали появление.
    Когда появление закончилось, скрипт снимает kit-rv, и hover-эффекты сайта снова работают как обычно. */
-html.kit-js .kit-rv { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--kit-ease), transform 900ms var(--kit-ease); transition-delay: var(--kit-d, 0ms); }
+html.kit-js .kit-rv { opacity: 0; transform: translateY(18px); transition: opacity 520ms ease-out, transform 800ms var(--kit-ease); transition-delay: var(--kit-d, 0ms); }
 html.kit-js .kit-rv[data-reveal="fade"] { transform: none; }
 html.kit-js .kit-rv[data-reveal="scale"] { transform: scale(.96); }
 html.kit-js .kit-rv.kit-in { opacity: 1; transform: none; }
@@ -127,7 +127,7 @@ html.kit-js .kit-rv.kit-in { opacity: 1; transform: none; }
 }
 /* Заголовок по словам: каждое слово выезжает снизу из-под маски, по очереди */
 .kit-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.kit-w > span { display: inline-block; transform: translateY(110%); transition: transform 900ms var(--kit-ease); transition-delay: calc(var(--i) * 45ms + 60ms); }
+.kit-w > span { display: inline-block; transform: translateY(110%); transition: transform 760ms var(--kit-ease); transition-delay: min(360ms, calc(var(--i) * 54ms + 40ms)); }
 [data-words].kit-in .kit-w > span { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .kit-w > span { transform: none; opacity: 0; transition: opacity 600ms ease; transition-delay: calc(var(--i) * 30ms); }
@@ -147,3 +147,61 @@ html.kit-lang-leave body { opacity: 0; transition: opacity 150ms ease; }
 .kit-lang button[aria-pressed="true"] { background: var(--kit-accent); color: var(--kit-on-accent); cursor: default; }
 .kit-lang-space { height: 64px; }
 @media print { .kit-lang, .kit-lang-space { display: none; } }
+
+
+/* Shared motion uses each site's own accent and easing. */
+@media (prefers-reduced-motion: no-preference) {
+  html.kit-js header nav { animation: kit-nav-in 600ms var(--kit-ease) backwards; }
+  @keyframes kit-nav-in { from { opacity: 0; translate: 0 -8px; } }
+  html[data-kit-i18n] nav a[href^="#"]:not(.btn,.logo) {
+    background-image: linear-gradient(currentColor,currentColor);
+    background-size: 0 1px;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    transition: background-size 380ms var(--kit-ease), color 240ms ease;
+  }
+  html[data-kit-i18n] nav a[href^="#"]:not(.btn,.logo):is(:hover,:focus-visible) {
+    background-position: left bottom;
+    background-size: 100% 1px;
+  }
+  @supports (animation-timeline: scroll()) {
+    html.kit-js body::after {
+      content:""; position:fixed; z-index:90; inset:0 0 auto; height:2px;
+      pointer-events:none; background:var(--gold,var(--kit-accent)); transform-origin:left;
+      animation:kit-progress linear both; animation-timeline:scroll(root block);
+    }
+    @keyframes kit-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html.kit-js main :is(.service,.work,.bean,.booker,.board,.sched,.book,.quiz):not(.kit-rv) {
+      transition:translate 460ms var(--kit-ease), transform 460ms var(--kit-ease), background-color 340ms ease, box-shadow 420ms ease, border-color 300ms ease;
+    }
+    html.kit-js main :is(.service,.work,.bean):not(.kit-rv):hover { translate:0 -5px; }
+    html.kit-js main :is(.booker,.board,.sched,.book,.quiz):not(.kit-rv):hover { translate:0 -3px; }
+  }
+  @supports (animation-timeline:view()) {
+    .hero-art svg {
+      animation-name:kit-drift;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+      animation-fill-mode:both;
+      animation-timing-function:linear;
+    }
+    @keyframes kit-drift { from { translate:0 0; } to { translate:0 16px; } }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .choices details { interpolate-size:allow-keywords; }
+    .choices details::details-content {
+      block-size:0; overflow:clip;
+      transition:block-size 420ms var(--kit-ease),content-visibility 420ms allow-discrete;
+    }
+    .choices details[open]::details-content { block-size:auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.kit-js { scroll-behavior:auto; }
+  html.kit-js *, html.kit-js *::before, html.kit-js *::after {
+    animation-duration:.01ms!important; animation-delay:0s!important;
+    animation-iteration-count:1!important; transition-duration:.01ms!important; transition-delay:0s!important;
+  }
+}

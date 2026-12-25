@@ -11,13 +11,13 @@
   H.classList.add("kit-js");
 
   // ===================== Язык (решаем до первой отрисовки) =====================
-  // ?lang=en в ссылке → выбор посетителя (общий для всех страниц сайта) → язык браузера.
+  // ?lang=en в ссылке → выбор посетителя (общий для всех страниц сайта) → английский.
   const I18N = H.hasAttribute("data-kit-i18n");
   let lang = "ru";
   if (I18N) {
     let l = null;
     try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch {}
-    if (l !== "ru" && l !== "en") l = (navigator.languages || [navigator.language || ""]).some((x) => /^(ru|be|kk|ky|hy)\b/i.test(x)) ? "ru" : "en";
+    if (l !== "ru" && l !== "en") l = "en";
     lang = l; H.lang = l;
     // пока английский текст не подставлен, страницу не показываем (с запасным таймером на случай ошибки)
     if (l === "en") { H.classList.add("i18n-wait"); setTimeout(() => H.classList.remove("i18n-wait"), 1500); }
@@ -304,36 +304,35 @@
     root.querySelectorAll("[data-reveal]").forEach((el) => { el.style.setProperty("--kit-d", (el.dataset.delay || 0) + "ms"); items.push(el); });
     root.querySelectorAll("[data-reveal-group]").forEach((g) => {
       const step = +g.dataset.revealGroup || 80;
-      [...g.children].forEach((c, k) => { c.style.setProperty("--kit-d", k * step + "ms"); items.push(c); });
+      [...g.children].forEach((c, k) => { c.style.setProperty("--kit-d", Math.min(k * step, 240) + "ms"); items.push(c); });
     });
-    items.forEach((el) => { if (!el.hasAttribute("data-words")) el.classList.add("kit-rv"); });
-    pending.push(...items);
-    check();
+    for (const el of new Set(items)) {
+      if (el.classList.contains("kit-in")) continue;
+      if (!observer || reduced.matches) { el.classList.add("kit-in"); continue; }
+      if (!el.hasAttribute("data-words")) el.classList.add("kit-rv");
+      observer.observe(el);
+    }
   }
-  // Проверяем, какие блоки уже на экране: при загрузке, прокрутке и изменении размера.
-  // Работает и после программной прокрутки (переход по якорю), где наблюдатель браузера иногда опаздывает.
-  let pending = [], queued = false;
-  function check() {
-    queued = false;
-    if (!pending.length) return;
-    const limit = innerHeight - 24;
-    pending = pending.filter((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < limit && r.bottom > 0) {
-        el.classList.add("kit-in");
-        // после появления убираем служебные классы: блок уже в обычном виде, а его собственные hover-анимации снова свободны
-        if (el.classList.contains("kit-rv")) setTimeout(() => { el.classList.remove("kit-rv"); el.style.removeProperty("--kit-d"); }, (parseFloat(el.style.getPropertyValue("--kit-d")) || 0) + 1000);
-        return false;
-      }
-      return true;
-    });
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function show(el) {
+    observer?.unobserve(el);
+    el.classList.add("kit-in");
+    if (!el.classList.contains("kit-rv")) return;
+    const delay = parseFloat(el.style.getPropertyValue("--kit-d")) || 0;
+    setTimeout(() => {
+      el.classList.remove("kit-rv");
+      el.style.removeProperty("--kit-d");
+    }, delay + 850);
   }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  addEventListener("load", queue);
-  // запасной таймер: если кадры не идут (фоновая вкладка), всё равно догоняем
-  setInterval(() => pending.length && check(), 400);
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) show(entry.target);
+  }, { rootMargin: "0px 0px 36px" }) : null;
+  document.addEventListener("focusin", e => {
+    const block = e.target.closest(".kit-rv:not(.kit-in)");
+    if (block) show(block);
+  });
+  addEventListener("pageshow", () => H.classList.remove("kit-lang-leave"));
 
   function init() {
     if (I18N) { applyLang(); langSwitch(); H.classList.remove("i18n-wait"); }

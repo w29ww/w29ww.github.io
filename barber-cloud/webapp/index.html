@@ -146,7 +146,7 @@
   .done p { color: var(--sub); }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
-  .view { animation: in 260ms var(--ease); }
+  .view { animation: in 400ms var(--ease); }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
   [hidden] { display: none !important; }
 
@@ -166,6 +166,9 @@
   @media (max-width: 400px) {
     .svc .meta { display: none; }
     .svc .price { min-width: 0; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms!important; animation-delay:0s!important; transition-duration:.01ms!important; }
   }
 </style>
 </head>
@@ -216,6 +219,24 @@
   const tg = window.Telegram && Telegram.WebApp;
   const inTelegram = !!(tg && tg.initData);
   const $ = (id) => document.getElementById(id);
+  // Browser demo follows the portfolio. Telegram keeps its original locale.
+  let english = !inTelegram;
+  try {
+    if (english) english = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang')) !== 'ru';
+  } catch {}
+  const t = (ru, en) => english ? en : ru;
+  if (english) {
+    document.documentElement.lang = 'en';
+    $('demo').firstChild.textContent = 'Demo only. To make a booking, open ';
+    $('demo').querySelector('a').textContent = 'the Telegram bot';
+    $('tab-book').textContent = 'Book';
+    $('tab-mine').firstChild.textContent = 'My bookings';
+    $('hours').textContent = 'Mon–Sat 10:00–20:00';
+    $('svc').setAttribute('aria-label', 'Service');
+    const labels = ['Service', 'Day', 'Time', 'Contact details', 'Name', 'Phone'];
+    document.querySelectorAll('#view-book h2, .field > span').forEach((el,i) => el.textContent = labels[i]);
+    $('name').placeholder = 'Your name';
+  }
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ');
   const haptic = {
     pick: () => inTelegram && tg.HapticFeedback.selectionChanged(),
@@ -235,11 +256,11 @@
 
   function demoBackend() {
     const SERVICES = {
-      haircut: { title: 'Мужская стрижка', price: 1500, min: 60 }, beard: { title: 'Стрижка бороды', price: 900, min: 30 },
-      combo: { title: 'Стрижка + борода', price: 2200, min: 60 }, kids: { title: 'Детская стрижка', price: 1000, min: 60 },
+      haircut: { title: t('Мужская стрижка', 'Men’s haircut'), price: 1500, min: 60 }, beard: { title: t('Стрижка бороды', 'Beard trim'), price: 900, min: 30 },
+      combo: { title: t('Стрижка + борода', 'Haircut + beard'), price: 2200, min: 60 }, kids: { title: t('Детская стрижка', 'Kids’ haircut'), price: 1000, min: 60 },
     };
     const SLOTS = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
-    const W = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+    const W = english ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
     const mine = []; let nextId = 1;
     const days = () => {
       const out = []; const d = new Date(); d.setHours(0, 0, 0, 0);
@@ -262,14 +283,14 @@
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     return async (name, input) => {
       await wait(350);
-      if (name === 'getState') return { services: SERVICES, days: days(), mine: [...mine], firstName: '', business: { hours: 'Пн–Сб 10:00–20:00' } };
+      if (name === 'getState') return { services: SERVICES, days: days(), mine: [...mine], firstName: '', business: { hours: t('Пн–Сб 10:00–20:00', 'Mon–Sat 10:00–20:00') } };
       if (name === 'book') {
         const d = days().find((x) => x.day === input.day);
-        if (!d || !d.free.includes(input.slot)) throw { type: 'ENDPOINT_ERROR', message: 'Это время только что заняли, выберите другое' };
+        if (!d || !d.free.includes(input.slot)) throw { type: 'ENDPOINT_ERROR', message: t('Это время только что заняли, выберите другое', 'This time is taken. Choose another slot.') };
         const b = { id: nextId++, service: input.service, day: input.day, label: d.label, slot: input.slot };
         mine.push(b); return b;
       }
-      if (name === 'cancel') { const i = mine.findIndex((m) => m.id === input.id); if (i < 0) throw { type: 'ENDPOINT_ERROR', message: 'Запись не найдена' }; mine.splice(i, 1); return { ok: true }; }
+      if (name === 'cancel') { const i = mine.findIndex((m) => m.id === input.id); if (i < 0) throw { type: 'ENDPOINT_ERROR', message: t('Запись не найдена', 'Booking not found') }; mine.splice(i, 1); return { ok: true }; }
     };
   }
 
@@ -300,20 +321,20 @@
   function renderServices() {
     $('svc').innerHTML = Object.entries(state.services).map(([code, s]) => `
       <label><input type="radio" name="svc" value="${code}" ${code === state.svc ? 'checked' : ''}>
-      <span class="name">${s.title}</span><span class="meta mono">${s.min} мин</span><span class="price mono">${fmt(s.price)} ₽</span></label>`).join('');
+      <span class="name">${s.title}</span><span class="meta mono">${s.min} ${t('мин', 'min')}</span><span class="price mono">${fmt(s.price)} ₽</span></label>`).join('');
   }
   function renderDays(animate) {
     $('days').classList.toggle('stagger', !!animate);
     $('days').innerHTML = state.days.map((d, i) => `
       <button type="button" class="day" style="--i:${i}" data-day="${d.day}" aria-pressed="${d.day === state.day}" ${d.free.length ? '' : 'disabled'}
-        aria-label="${d.label}, свободно ${d.free.length}">${d.label.split(', ')[0]}<small class="mono">${d.label.split(', ')[1]}</small></button>`).join('');
+        aria-label="${d.label}, ${t('свободно', 'available')} ${d.free.length}">${d.label.split(', ')[0]}<small class="mono">${d.label.split(', ')[1]}</small></button>`).join('');
   }
   function renderSlots() {
     const d = state.days.find((x) => x.day === state.day);
     $('slots').classList.add('stagger');
     $('slots').innerHTML = d && d.free.length
       ? d.free.map((s, i) => `<button type="button" class="slot" style="--i:${i}" data-slot="${s}" aria-pressed="${s === state.slot}">${s}</button>`).join('')
-      : '<p class="empty">На этот день свободного времени нет</p>';
+      : '<p class="empty">' + t('На этот день свободного времени нет', 'No times available today') + '</p>';
   }
   let lastCount = null;
   function renderMine() {
@@ -323,9 +344,9 @@
     lastCount = state.mine.length;
     $('mine-list').innerHTML = state.mine.length
       ? state.mine.map((b) => `<div class="mine-item" data-id="${b.id}"><div class="in"><div class="txt"><b>${state.services[b.service]?.title ?? ''}</b>
-          <small>${b.label} в <span class="mono">${b.slot}</span></small></div>
-          <button type="button" data-cancel="${b.id}">Отменить</button></div></div>`).join('')
-      : '<p class="empty" style="padding:16px">Предстоящих записей нет</p>';
+          <small>${b.label} ${t("в","at")} <span class="mono">${b.slot}</span></small></div>
+          <button type="button" data-cancel="${b.id}">${t('Отменить', 'Cancel')}</button></div></div>`).join('')
+      : '<p class="empty" style="padding:16px">' + t('Предстоящих записей нет', 'No upcoming bookings') + '</p>';
   }
 
   // ---------- Своё окно подтверждения и уведомления (вместо системных окон) ----------
@@ -349,13 +370,13 @@
         <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="sh-t" aria-describedby="sh-d">
           <div class="grab"></div>
           <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
-          <h3 id="sh-t">Отменить запись?</h3>
-          <p id="sh-d">Время освободится, и его смогут занять другие клиенты.</p>
+          <h3 id="sh-t">${t('Отменить запись?', 'Cancel booking?')}</h3>
+          <p id="sh-d">${t('Время освободится, и его смогут занять другие клиенты.', 'The time will become available to other customers.')}</p>
           <div class="booking"><div><b></b><small></small></div><span class="price"></span></div>
-          <div class="acts"><button type="button" class="danger">Отменить запись</button><button type="button" class="keep">Оставить</button></div>
+          <div class="acts"><button type="button" class="danger">${t('Отменить запись', 'Cancel booking')}</button><button type="button" class="keep">${t('Оставить', 'Keep booking')}</button></div>
         </div>`;
       w.querySelector('.booking b').textContent = s.title || '';
-      w.querySelector('.booking small').textContent = `${b.label} в ${b.slot}`;
+      w.querySelector('.booking small').textContent = `${b.label} ${t("в","at")} ${b.slot}`;
       w.querySelector('.booking .price').textContent = s.price ? `${fmt(s.price)} ₽` : '';
       document.body.appendChild(w);
       if (inTelegram) tg.HapticFeedback.impactOccurred('medium');
@@ -394,8 +415,8 @@
       const s = state.services[state.svc];
       const d = state.days.find((x) => x.day === state.day);
       const ready = s && d && state.slot && $('name').value.trim().length >= 2 && $('phone').value.replace(/\D/g, '').length >= 10;
-      main.set(state.slot ? `Записаться на ${d.label} в ${state.slot} · ${fmt(s.price)} ₽` : 'Выберите время', !!ready && !state.busy);
-    } else if (!$('view-done').hidden) main.set('Мои записи', !state.busy);
+      main.set(state.slot ? `${t('Записаться на', 'Book')} ${d.label} ${t("в","at")} ${state.slot} · ${fmt(s.price)} ₽` : t('Выберите время', 'Choose a time'), !!ready && !state.busy);
+    } else if (!$('view-done').hidden) main.set(t('Мои записи', 'My bookings'), !state.busy);
     else main.hide();
   }
   function pickFirstFree() {
@@ -421,7 +442,7 @@
       state.svc = pre.svc;
       const d = state.days.find((x) => x.day === pre.day);
       if (d) { state.day = d.day; state.slot = d.free.includes(pre.slot) ? pre.slot : null; }
-      if (!d || !state.slot) $('err').textContent = `Время ${pre.slot} уже занято — выберите другое`;
+      if (!d || !state.slot) $('err').textContent = t(`Время ${pre.slot} уже занято — выберите другое`, `${pre.slot} is unavailable. Choose another time.`);
     }
     const unavailable = !loaded && pre && !state.slot;
     pickFirstFree();
@@ -437,15 +458,15 @@
     try {
       const b = await call('book', { service: state.svc, day: state.day, slot: state.slot, name: $('name').value.trim(), phone: $('phone').value.trim() });
       haptic.ok();
-      document.querySelector('#view-done h2').textContent = inTelegram ? 'Вы записаны' : 'Тестовая запись создана';
-      $('done-text').textContent = `${state.services[b.service].title}, ${b.label} в ${b.slot}. ` +
-        (inTelegram ? 'Проверить запись можно в разделе «Мои записи».' : 'Это демо. Данные остались в браузере, сообщение в Telegram не отправлялось.');
+      document.querySelector('#view-done h2').textContent = inTelegram ? 'Вы записаны' : t('Тестовая запись создана', 'Demo booking created');
+      $('done-text').textContent = `${state.services[b.service].title}, ${b.label} ${t("в","at")} ${b.slot}. ` +
+        (inTelegram ? 'Проверить запись можно в разделе «Мои записи».' : t('Это демо. Данные остались в браузере, сообщение в Telegram не отправлялось.', 'This booking stays in your browser. No Telegram message was sent.'));
       state.slot = null;
       showView('done');
-      await load().catch(() => toast('Запись создана. Откройте приложение заново, чтобы обновить расписание.', true));
+      await load().catch(() => toast(t('Запись создана. Откройте приложение заново, чтобы обновить расписание.', 'Booking created. Reopen the app to refresh the schedule.'), true));
     } catch (e) {
       haptic.fail();
-      $('err').textContent = e && e.message ? e.message : 'Проверьте «Мои записи» перед повторной попыткой.';
+      $('err').textContent = e && e.message ? e.message : t('Проверьте «Мои записи» перед повторной попыткой.', 'Check My bookings before trying again.');
       await load().catch(() => {});
     } finally {
       state.busy = false; main.progress(false); updateMain();
@@ -479,9 +500,9 @@
       haptic.ok();
       const row = $('mine-list').querySelector(`.mine-item[data-id="${id}"]`);
       if (row) { row.classList.add('gone'); await new Promise((r) => setTimeout(r, 380)); }
-      toast('Запись отменена');
+      toast(t('Запись отменена', 'Booking cancelled'));
       await load();
-    } catch (err) { haptic.fail(); toast((err && err.message) || 'Не удалось отменить', true); }
+    } catch (err) { haptic.fail(); toast((err && err.message) || t('Не удалось отменить', 'Could not cancel booking'), true); }
   });
 
   // Телефон из Telegram в один тап (пользователь подтверждает в нативном окне)
@@ -498,7 +519,7 @@
     // Шапка и фон вокруг приложения в Telegram — тоже чёрные
     try { tg.setHeaderColor('#000000'); tg.setBackgroundColor('#000000'); tg.setBottomBarColor && tg.setBottomBarColor('#000000'); } catch (e) {}
   } else $('demo').hidden = false;
-  load().catch((e) => { $('err').textContent = 'Не удалось загрузить расписание. Попробуйте позже.'; console.error(e); });
+  load().catch((e) => { $('err').textContent = t('Не удалось загрузить расписание. Попробуйте позже.', 'Could not load the schedule. Try again later.'); console.error(e); });
 })();
 </script>
 </body>
