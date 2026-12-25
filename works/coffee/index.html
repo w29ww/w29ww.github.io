@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%232b1d14'/><ellipse cx='16' cy='16' rx='6' ry='9' fill='%23f3ece2' transform='rotate(25 16 16)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css?v=3">
-<script src="../../assets/kit.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=4">
+<script src="../../assets/kit.js?v=4"></script>
 <style>
   /* Направление: неспешный, тёплый, ремесленный. Мир — обжарочный цех и бумажный стаканчик:
      крафт, эспрессо, терракота. Фирменная деталь — карточка меню с пунктирными линиями до цены, как в старых кафе. */
@@ -37,7 +37,7 @@
 
   header { padding: 24px 0; }
   .nav { display: flex; align-items: center; gap: 32px; }
-  .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-right: auto; }
+  .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-right: auto; white-space: nowrap; }
   .nav a:not(.logo):not(.btn) { color: var(--ink-2); font-size: 15px; }
   .nav a:not(.logo):not(.btn):hover { color: var(--ink); }
 
@@ -113,11 +113,23 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
-    .hero, .split, .visit { grid-template-columns: 1fr; }
+    .hero, .split, .visit { grid-template-columns: minmax(0, 1fr); }
     .beans { grid-template-columns: 1fr; }
     .nav a:not(.logo):not(.btn) { display: none; }
-    .board .cup { width: 88px; right: -8px; top: -36px; }
+    .board .cup { width: 80px; right: 4px; top: -36px; }
     section { padding: 64px 0; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: min(56px, 12.6vw); }
+    .nav { gap: 12px; }
+    .logo { font-size: 22px; }
+    .nav .btn { height: 40px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) {
+    .wrap { width: calc(100% - 32px); }
+    .nav .opt { display: none; }
+    .tabs button { padding-inline: 10px; }
   }
 </style>
 </head>
@@ -125,7 +137,7 @@
 <header><nav class="wrap nav" aria-label="Меню" data-en-aria-label="Menu" data-i18n>
   <a href="#" class="logo" data-en="Bean &amp;amp; Steam">Зерно и пар</a>
   <a href="#menu" data-en="Menu">Меню</a><a href="#roast" data-en="Roastery">Обжарка</a><a href="#visit" data-en="Find us">Как найти</a>
-  <a href="#visit" class="btn btn-ink" data-en="Book a table">Забронировать столик</a>
+  <a href="#visit" class="btn btn-ink" data-en="Book &lt;span class=&quot;opt&quot;&gt;a table&lt;/span&gt;">Забронировать <span class="opt">столик</span></a>
 </nav></header>
 
 <main>
@@ -188,7 +200,7 @@
       <form id="book" novalidate>
         <div class="two"><input name="name" placeholder="Имя" data-en-placeholder="Name" data-i18n aria-label="Имя" data-en-aria-label="Name" data-i18n required><input name="phone" type="tel" placeholder="Телефон" data-en-placeholder="Phone" data-i18n aria-label="Телефон" data-en-aria-label="Phone" data-i18n required></div>
         <div class="two">
-          <select name="time" aria-label="Время" data-en-aria-label="Time" data-i18n data-kit><option data-en="Today at 18:00">Сегодня, 18:00</option><option data-en="Today at 19:30">Сегодня, 19:30</option><option data-en="Today at 20:30">Сегодня, 20:30</option><option data-en="Tomorrow at 10:00">Завтра, 10:00</option><option data-en="Tomorrow at 13:00">Завтра, 13:00</option><option data-en="Tomorrow at 16:00">Завтра, 16:00</option></select>
+          <select name="time" aria-label="Время" data-en-aria-label="Time" data-i18n data-kit></select>
           <select name="guests" aria-label="Гостей" data-en-aria-label="Guests" data-i18n data-kit><option data-en="1 guest">1 гость</option><option selected data-en="2 guests">2 гостя</option><option data-en="3 guests">3 гостя</option><option data-en="4 guests">4 гостя</option><option data-en="5–6 guests">5–6 гостей</option></select>
         </div>
         <button class="btn btn-ink" type="submit" style="justify-content:center" data-en="Book">Забронировать</button>
@@ -240,6 +252,25 @@
   const H = [[kit.t("Пн–Пт", "Mon–Fri"), "08:00–21:00"], [kit.t("Суббота", "Saturday"), "09:00–22:00"], [kit.t("Воскресенье", "Sunday"), "10:00–20:00"]];
   const todayIdx = now.getDay() === 0 ? 2 : now.getDay() === 6 ? 1 : 0;
   document.getElementById("hours").innerHTML = H.map(([d, h], i) => `<li class="${i === todayIdx ? "today" : ""}"><span>${d}${i === todayIdx ? kit.t(" · сегодня", " · today") : ""}</span><span>${h}</span></li>`).join("");
+  // Время брони: только то, что ещё впереди (сегодня — не раньше чем через 30 минут), дальше ближайшие дни
+  const OPEN = [[10, 20], [8, 21], [8, 21], [8, 21], [8, 21], [8, 21], [9, 22]]; // часы работы по дням недели, с воскресенья
+  const SLOTS = ["10:00", "13:00", "16:00", "18:00", "19:30", "20:30"];
+  const ON_DAY = kit.t(["в воскресенье", "в понедельник", "во вторник", "в среду", "в четверг", "в пятницу", "в субботу"], ["on Sunday", "on Monday", "on Tuesday", "on Wednesday", "on Thursday", "on Friday", "on Saturday"]);
+  const times = [];
+  for (let add = 0; add < 4 && times.length < 6; add++) {
+    const d = new Date(now); d.setDate(now.getDate() + add);
+    const [from, to] = OPEN[d.getDay()];
+    for (const s of SLOTS) {
+      const [h, m] = s.split(":").map(Number), at = h * 60 + m;
+      if (at < from * 60 || at > to * 60 - 30) continue;
+      if (add === 0 && at < now.getHours() * 60 + now.getMinutes() + 30) continue;
+      const day = add === 0 ? kit.t("Сегодня", "Today") : add === 1 ? kit.t("Завтра", "Tomorrow") : days[d.getDay()][0].toUpperCase() + days[d.getDay()].slice(1);
+      const when = add === 0 ? kit.t("сегодня", "today") : add === 1 ? kit.t("завтра", "tomorrow") : ON_DAY[d.getDay()];
+      times.push(`<option value="${when} ${kit.t("в", "at")} ${s}">${kit.t(`${day}, ${s}`, `${day} at ${s}`)}</option>`);
+      if (times.length === 6) break;
+    }
+  }
+  document.querySelector('#book select[name="time"]').innerHTML = times.join("");
   document.getElementById("book").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, ok = document.getElementById("ok");
@@ -252,7 +283,7 @@
     }
     ok.textContent = "";
     kit.alert({ title: kit.t("Столик ваш", "The table is yours"),
-                text: kit.t(`${f.name.value.trim()}, ждём вас ${f.time.value.toLowerCase()}. Держим место 15 минут.`, `${f.name.value.trim()}, see you ${f.time.value.toLowerCase()}. We hold the table for 15 minutes.`),
+                text: kit.t(`${f.name.value.trim()}, ждём вас ${f.time.value}. Держим место 15 минут.`, `${f.name.value.trim()}, see you ${f.time.value}. We hold the table for 15 minutes.`),
                 detail: `<b>${f.guests.value}</b>${kit.t("у окна, ул. Садовая, 14", "by the window, 14 Sadovaya St")}`, ok: kit.t("Отлично", "Great") });
     f.reset(); f.querySelectorAll("select").forEach((s) => s.kitRefresh && s.kitRefresh());
   });

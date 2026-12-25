@@ -18,8 +18,8 @@
     h.lang = l;
     if (l === "en") { h.classList.add("i18n-wait"); setTimeout(() => h.classList.remove("i18n-wait"), 1500); } })();
 </script>
-<link rel="stylesheet" href="assets/kit.css?v=3">
-<script src="assets/kit.js?v=3"></script>
+<link rel="stylesheet" href="assets/kit.css?v=4">
+<script src="assets/kit.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -281,6 +281,10 @@
     .nav { gap: 8px; }
     #tabs > a { padding: 0 8px; font-size: 13px; }
   }
+  @media (max-width: 360px) {
+    .nav { gap: 6px; }
+    #tabs > a { padding: 0 7px; font-size: 12px; }
+  }
   @media (max-width: 760px) {
     .logo { display: none; }
     .nav { gap: 12px; justify-content: space-between; }
@@ -301,6 +305,9 @@
     .lang .pill, .lang > [aria-pressed="true"] { display: none; }
     .lang > button { padding: 0 9px; }
     .cp { padding: 0 9px; }
+    .hero h1 { font-size: min(40px, 10.4vw); }
+    .sheet td.t { max-width: 30vw; }
+    .sheet th, .sheet td { padding: 7px 6px; }
     .work-body { padding: 20px; }
     .contact { padding: 32px 20px; }
     .flow .outs { grid-template-columns: 1fr; }

@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%231f3d2b'/><circle cx='16' cy='14' r='6' fill='%23d1495b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css?v=3">
-<script src="../../assets/kit.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=4">
+<script src="../../assets/kit.js?v=4"></script>
 <style>
   /* Направление: мастерская флориста — розовая бумага для упаковки, тёмная зелень стеблей, одна роза-акцент.
      Фирменная деталь — букет собирается из кругов прямо на странице, а цена считается как в чеке. */
@@ -90,8 +90,8 @@
   .stepper button:hover { background: var(--paper-2); }
   .stepper button:disabled { opacity: .35; cursor: default; }
   .stepper output { min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
-  .wrapo { display: flex; gap: 6px; margin-top: 20px; }
-  .wrapo button { flex: 1; height: 40px; border-radius: 999px; border: 0; background: var(--paper); color: var(--text-2); font: 500 13px var(--sans); cursor: pointer; }
+  .wrapo { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .wrapo button { flex: 1 1 auto; padding: 0 14px; white-space: nowrap; height: 40px; border-radius: 999px; border: 0; background: var(--paper); color: var(--text-2); font: 500 13px var(--sans); cursor: pointer; }
   .wrapo button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
   .total { margin-top: auto; padding-top: 24px; }
   .total .line { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
@@ -112,20 +112,25 @@
   .delivery { background: var(--green); color: var(--paper); border-radius: 40px; padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .delivery h2 { font-size: clamp(36px, 4.2vw, 54px); }
   .delivery ul { list-style: none; display: grid; gap: 20px; }
-  .delivery li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; border-top: 1px solid rgba(251,239,240,.18); padding-top: 20px; }
+  .delivery li { display: grid; grid-template-columns: 136px 1fr; gap: 16px; border-top: 1px solid rgba(251,239,240,.18); padding-top: 20px; }
   .delivery li b { font-family: var(--serif); font-weight: 400; font-size: 22px; }
   .delivery li p { color: rgba(251,239,240,.72); font-size: 15px; }
   footer { padding: 48px 0 64px; color: var(--muted); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 960px) {
-    .hero, .builder, .delivery { grid-template-columns: 1fr; }
+    .hero, .builder, .delivery { grid-template-columns: minmax(0, 1fr); }
     .ready { grid-template-columns: 1fr 1fr; }
     .nav a:not(.logo):not(.btn) { display: none; }
     .delivery { padding: 40px 28px; }
     section { padding: 72px 0; }
   }
-  @media (max-width: 600px) { .ready { grid-template-columns: 1fr; } .hero-art { display: none; } }
+  @media (max-width: 600px) {
+    .ready { grid-template-columns: 1fr; } .hero-art { display: none; }
+    .facts { gap: 16px 24px; flex-wrap: wrap; }
+    .facts b { font-size: 26px; white-space: nowrap; }
+    .delivery li { grid-template-columns: 1fr; gap: 6px; }
+  }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>

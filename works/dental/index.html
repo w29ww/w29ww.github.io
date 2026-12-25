@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%230f766e'/><path d='M10 9c3-2 5 0 6 0s3-2 6 0c3 2 1 8 0 11s-1 5-2 5-2-5-4-5-3 5-4 5-1-2-2-5-3-9 0-11z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css?v=3">
-<script src="../../assets/kit.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=4">
+<script src="../../assets/kit.js?v=4"></script>
 <style>
   /* Направление: спокойный, аккуратный, понятный. Мир — светлый кабинет: белые стены, мятный халат, стекло.
      Фирменная деталь — тонкая «белая линия» под заголовками и выбранными пунктами, как отметка на снимке. */
@@ -85,6 +85,12 @@
   .doc b { display: block; font-weight: 500; }
   .doc small { color: var(--muted); font-size: 13px; }
   .doc .exp { color: var(--muted); font-size: 13px; }
+  @media (max-width: 480px) {
+    .doc { grid-template-columns: 44px minmax(0, 1fr); row-gap: 2px; }
+    .doc i { grid-row: span 2; }
+    .doc small { display: block; }
+    .doc .exp { grid-column: 2; font-size: 12px; }
+  }
   .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .slots button { height: 42px; border: 0; border-radius: 12px; background: #fff; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
   .slots button[aria-pressed="true"] { background: var(--teal); color: #fff; box-shadow: none; }

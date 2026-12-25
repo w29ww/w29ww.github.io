@@ -49,7 +49,10 @@
       H.classList.add("kit-lang-leave");
       setTimeout(() => location.replace(u.href), 160);
     });
-    document.body.appendChild(box);
+    // пустое место в конце страницы, чтобы переключатель не закрывал текст подвала
+    const space = document.createElement("div");
+    space.className = "kit-lang-space"; space.setAttribute("aria-hidden", "true");
+    document.body.append(space, box);
     // при прокрутке вниз прячется, чтобы не закрывать текст; при прокрутке вверх, наверху и внизу страницы — снова виден
     let lastY = scrollY, ticking = false;
     addEventListener("scroll", () => {

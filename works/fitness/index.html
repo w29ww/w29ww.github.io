@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0b'/><path d='M4 17h7l3-8 4 14 3-6h7' fill='none' stroke='%23c6f432' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kit.css?v=3">
-<script src="../../assets/kit.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/kit.css?v=4">
+<script src="../../assets/kit.js?v=4"></script>
 <style>
   /* Направление: резкий, честный, энергичный. Мир — зал в 7 утра: чёрный резиновый пол, мел, лайм на табло.
      Фирменная деталь — линия пульса (кардиограмма), которая отмечает загрузку каждой тренировки. */
@@ -44,8 +44,10 @@
   .nav a:not(.logo):not(.btn) { color: var(--text-2); font-size: 14px; }
   .nav a:not(.logo):not(.btn):hover { color: var(--text); }
 
-  .hero { padding: 64px 0 80px; display: grid; grid-template-columns: 1fr 460px; gap: 48px; align-items: end; }
-  .hero h1 { font-size: clamp(64px, 10vw, 152px); }
+  .hero { padding: 64px 0 80px; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: end; }
+  .hero > div:first-child { container-type: inline-size; }
+  .hero h1 { font-size: min(clamp(56px, 10vw, 152px), 26cqi); }
+  html[lang="en"] .hero h1 { font-size: min(152px, 13.4cqi); }
   .hero h1 .hl { color: var(--lime); display: block; }
   .hero p { color: var(--text-2); font-size: 18px; max-width: 30rem; margin: 28px 0 32px; }
   .hero .row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -58,7 +60,7 @@
   .sched h2 { font-size: 18px; margin-bottom: 16px; }
   .days { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 16px; }
   .days .pill { position: absolute; top: 0; left: 0; height: 100%; width: calc((100% - 20px) / 6); border-radius: 4px; background: var(--lime); transition: transform 460ms var(--spring); z-index: 0; }
-  .days button { position: relative; z-index: 1; height: 52px; border: 0; border-radius: 4px; background: var(--raised); color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; line-height: 1.2; transition: background-color 200ms, color 250ms var(--ease); }
+  .days button { position: relative; z-index: 1; min-width: 0; padding: 0; height: 52px; border: 0; border-radius: 4px; background: var(--raised); color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; line-height: 1.2; transition: background-color 200ms, color 250ms var(--ease); }
   .days button small { display: block; color: var(--muted); font-size: 11px; }
   .days button[aria-pressed="true"] { background: transparent; color: var(--on-lime); font-weight: 600; }
   .days button[aria-pressed="true"] small { color: var(--on-lime); opacity: .7; }
@@ -76,6 +78,7 @@
   .cls time { font-family: var(--display); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
   .cls b { font-weight: 600; display: block; }
   .cls small { color: var(--muted); font-size: 12px; }
+  .cls small span { white-space: nowrap; }
   .cls button { border: 1px solid var(--line); background: none; color: var(--text); border-radius: 4px; height: 34px; padding: 0 12px; font: inherit; font-size: 13px; cursor: pointer; }
   .cls button:hover { border-color: var(--lime); }
   .cls button.booked { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
@@ -114,16 +117,27 @@
   .cta h2 { font-size: clamp(32px, 4vw, 52px); }
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 160%); background: var(--lime); color: var(--on-lime); padding: 14px 20px; border-radius: 4px; font-weight: 600; z-index: 90;
-           transition: transform 460ms var(--spring); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
-  .toast.on { transform: translate(-50%, 0); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 40px)); visibility: hidden; background: var(--lime); color: var(--on-lime); padding: 14px 20px; border-radius: 4px; font-weight: 600; z-index: 90; width: max-content; max-width: calc(100vw - 32px); text-align: center;
+           transition: transform 460ms var(--spring), visibility 0s 460ms; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; transition: transform 460ms var(--spring); }
 
   @media (max-width: 960px) {
-    .hero, .cta { grid-template-columns: 1fr; }
+    .hero, .cta { grid-template-columns: minmax(0, 1fr); }
+    .facts { gap: 28px; }
     .plans { grid-template-columns: 1fr; }
     .coaches { grid-template-columns: 1fr 1fr; }
     .nav a:not(.logo):not(.btn) { display: none; }
     section { padding: 64px 0; }
+  }
+  @media (max-width: 600px) { .head h2 { font-size: min(36px, 8.6vw); } .cta { padding: 28px 22px; } .cta h2 { font-size: min(32px, 8vw); } }
+  @media (max-width: 420px) {
+    .coaches { grid-template-columns: minmax(0, 1fr); }
+    .facts { gap: 18px; }
+    .nav .btn { padding: 0 16px; }
+    .sched { padding: 14px; }
+    .cls { grid-template-columns: 54px minmax(0, 1fr); row-gap: 10px; }
+    .cls .pulse { order: 1; }
+    .cls button { order: 2; grid-column: 2; justify-self: start; }
   }
 </style>
 </head>
@@ -208,7 +222,7 @@
     list.innerHTML = CLASSES.map(([t, n, c, cap], ci) => {
       const key = active + "-" + ci, mine = booked.has(key);
       const busy = Math.min(cap, taken(active, ci, cap) + (mine ? 1 : 0)), free = cap - busy;
-      return `<li class="cls" style="--i:${ci}"><time>${t}</time><div><b>${n}</b><small>${c} · ${kit.t(`свободно ${free} из ${cap}`, `${free} of ${cap} free`)}</small></div>
+      return `<li class="cls" style="--i:${ci}"><time>${t}</time><div><b>${n}</b><small>${c} · <span>${kit.t(`свободно ${free} из ${cap}`, `${free} of ${cap} free`)}</span></small></div>
         <button type="button" data-k="${key}" class="${mine ? "booked" : ""}" ${!free && !mine ? "disabled" : ""}>${mine ? kit.t("Вы записаны", "You’re in") : free ? kit.t("Записаться", "Book") : kit.t("Мест нет", "Full")}</button>
         <svg class="pulse" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M0 9H200"/><path d="${pulse(busy / cap)}"/></svg></li>`;
     }).join("");
