@@ -24,10 +24,11 @@ export function availableDays() {
   return days;
 }
 
-export function humanDay(day) {
+export function humanDay(day, ru) {
   const d = new Date(day + 'T00:00:00Z');
   const dd = String(d.getUTCDate()).padStart(2, '0');
   const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  if (!ru) return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()] + `, ${dd}.${mm}`;
   return `${WEEKDAYS[d.getUTCDay()]}, ${dd}.${mm}`;
 }
 

@@ -1,14 +1,14 @@
 // Входящие сообщения: команды, старые кнопки меню и шаги записи, где нужен текст (имя, телефон).
 import { api, BotApiError } from 'sdk';
-import { ADMIN_ID, MINI_APP_URL } from '../lib/config.js';
-import { upsertUser, allUserIds, getDialog, setDialog, clearDialog } from '../lib/store.js';
+import { ADMIN_ID } from '../lib/config.js';
+import { isRussian, updateMenu, upsertUser, allUserIds, getDialog, setDialog, clearDialog } from '../lib/store.js';
 import { BTN_BOOK, BTN_MY, BTN_PRICES, BTN_CONTACTS, phoneRequest, confirmKb, bookingText, send } from '../lib/ui.js';
 import { welcomeView, pricesView, contactsView, servicesView, myView, adminView } from '../lib/views.js';
 import { show } from '../lib/screen.js';
 import { validate } from '../lib/booking.js';
 
 const isAdmin = (id) => ADMIN_ID !== 0 && id === ADMIN_ID;
-const render = (chatId, v) => show(chatId, v.key, v.caption, v.kb);
+
 
 // Убирает нижнюю клавиатуру из прошлой версии бота: служебное сообщение сразу удаляется
 async function dropReplyKeyboard(chatId) {
@@ -24,68 +24,76 @@ export default async function (message) {
   const from = message.from;
   if (!from || message.chat.type !== 'private') return;
   const chatId = message.chat.id;
+  const ru = await isRussian(from.id);
+  const render = (id, v) => show(id, v.key, v.caption, v.kb, ru);
   const text = (message.text ?? '').trim();
   const [cmd, ...rest] = text.split(' ');
   const args = rest.join(' ').trim();
 
+  if (cmd === '/language' || cmd === '/lang') {
+    await send(chatId, 'English / Русский', { reply_markup: { inline_keyboard: [[
+      { text: 'English', callback_data: 'lang:en' }, { text: 'Русский', callback_data: 'lang:ru' },
+    ]] } });
+    return;
+  }
   if (cmd === '/start' || cmd === '/menu') {
     await upsertUser(from);
     await clearDialog(from.id);
-    await api.setChatMenuButton({ chat_id: chatId, menu_button: { type: 'web_app', text: 'Запись', web_app: { url: MINI_APP_URL } } });
+    await updateMenu(chatId, ru);
     await dropReplyKeyboard(chatId);
-    await render(chatId, welcomeView(from));
+    await render(chatId, welcomeView(from, ru));
     return;
   }
 
   if (cmd === '/cancel') {
     await clearDialog(from.id);
     await dropReplyKeyboard(chatId);
-    await render(chatId, welcomeView(from));
+    await render(chatId, welcomeView(from, ru));
     return;
   }
 
-  if (cmd === '/admin' && isAdmin(from.id)) { await render(chatId, await adminView()); return; }
+  if (cmd === '/admin' && isAdmin(from.id)) { await render(chatId, await adminView(ru)); return; }
 
   if (cmd === '/broadcast' && isAdmin(from.id)) {
-    if (!args) { await send(chatId, 'Использование: /broadcast текст сообщения'); return; }
+    if (!args) { await send(chatId, ru ? 'Использование: /broadcast текст сообщения' : 'Usage: /broadcast message'); return; }
     let sent = 0, failed = 0;
     for (const uid of await allUserIds()) {
       try { await api.sendMessage({ chat_id: uid, text: args }); sent++; }
       catch (e) { if (e instanceof BotApiError) failed++; else throw e; }
     }
-    await send(chatId, `Рассылка завершена: доставлено ${sent}, ошибок ${failed}.`);
+    await send(chatId, !ru ? `Broadcast sent: ${sent} delivered, ${failed} failed.` : `Рассылка завершена: доставлено ${sent}, ошибок ${failed}.`);
     return;
   }
 
   // Кнопки нижней клавиатуры из прошлой версии
-  if (text === BTN_PRICES) { await render(chatId, pricesView()); return; }
-  if (text === BTN_CONTACTS) { await render(chatId, contactsView()); return; }
-  if (text === BTN_MY) { await render(chatId, await myView(from.id)); return; }
+  if (text === BTN_PRICES) { await render(chatId, pricesView(ru)); return; }
+  if (text === BTN_CONTACTS) { await render(chatId, contactsView(ru)); return; }
+  if (text === BTN_MY) { await render(chatId, await myView(from.id, ru)); return; }
   if (text === BTN_BOOK) {
     await upsertUser(from);
     await setDialog(from.id, 'service', {});
-    await render(chatId, servicesView());
+    await render(chatId, servicesView(ru));
     return;
   }
 
   // Шаги записи, где клиент пишет текст
   const dialog = await getDialog(from.id);
   if (dialog?.step === 'name' && text) {
-    if (text.length < 2 || text.length > 50) { await send(chatId, 'Имя — от 2 до 50 символов. Напишите ещё раз.'); return; }
+    if (text.length < 2 || text.length > 50) { await send(chatId, ru ? 'Имя — от 2 до 50 символов. Напишите ещё раз.' : 'Send a name between 2 and 50 characters.'); return; }
     await setDialog(from.id, 'phone', { ...dialog.data, name: text });
-    await send(chatId, 'И последнее — телефон: нажмите кнопку ниже или напишите номер.', { reply_markup: phoneRequest });
+    await send(chatId, ru ? 'И последнее — телефон: нажмите кнопку ниже или напишите номер.' : 'Share your phone number below or type it here.', { reply_markup: phoneRequest(ru) });
     return;
   }
   if (dialog?.step === 'phone' && (message.contact || text)) {
     const phone = message.contact ? message.contact.phone_number : text;
     const data = { ...dialog.data, phone };
-    const err = validate(data);
+    const err = validate(data, ru);
     if (err) { await send(chatId, err); return; }
     await setDialog(from.id, 'confirm', data);
     await dropReplyKeyboard(chatId);
-    await show(chatId, 'confirm', `<b>Проверьте запись</b>\n\n${bookingText(data)}`, confirmKb());
+    await show(chatId, 'confirm', `<b>${ru ? 'Проверьте запись' : 'Review your booking'}</b>\n\n${bookingText(data, ru)}`, confirmKb(ru), ru);
     return;
   }
 
-  await render(chatId, welcomeView(from));
+  await render(chatId, welcomeView(from, ru));
 }

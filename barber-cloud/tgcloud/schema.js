@@ -4,6 +4,7 @@ import { table, integer, text, json, index, uniqueIndex, sql } from 'sdk/db';
 export const users = table('users', {
   tgId:     integer('tg_id').primaryKey(),
   username: text('username'),
+  language: text('language').default('en'),
   fullName: text('full_name'),
   created:  integer('created_at', { mode: 'timestamp' }).default(sql`(unixepoch())`),
 });

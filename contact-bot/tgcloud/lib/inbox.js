@@ -38,34 +38,49 @@ export async function setFlag(key, value) {
   await db.insert(flags).values({ key, value }).onConflictDoUpdate({ target: flags.key, set: { value } }).run();
 }
 
-export const topicsKb = () => ({
+const englishTopics = { bot: 'Telegram bot', app: 'Mini App', site: 'Website or landing page', parser: 'Scraper or integration', other: 'Other' };
+export const isRussian = async id => (await getFlag('lang:' + id)) === 1;
+export const languageRow = ru => [{ text: ru ? '🌐 English' : '🌐 Русский', callback_data: ru ? 'lang:en' : 'lang:ru' }];
+export const topicsKb = ru => {
+  const labels = ru ? TOPICS : englishTopics;
+  return ({
   inline_keyboard: [
-    [{ text: TOPICS.bot, callback_data: 'topic:bot' }, { text: TOPICS.app, callback_data: 'topic:app' }],
-    [{ text: TOPICS.site, callback_data: 'topic:site' }, { text: TOPICS.parser, callback_data: 'topic:parser' }],
-    [{ text: TOPICS.other, callback_data: 'topic:other' }],
+    [{ text: labels.bot, callback_data: 'topic:bot' }, { text: labels.app, callback_data: 'topic:app' }],
+    [{ text: labels.site, callback_data: 'topic:site' }, { text: labels.parser, callback_data: 'topic:parser' }],
+    [{ text: labels.other, callback_data: 'topic:other' }],
+    languageRow(ru),
   ],
-});
+  });
+};
 
-export const welcomeText = (firstName) =>
+export const welcomeText = (firstName, ru) => !ru ?
+  `Hello${firstName ? ', ' + esc(firstName) : ''}! I’m Armen Grigoryan’s project assistant. Choose a topic or send your project details here.` :
   `Здравствуйте${firstName ? ', ' + esc(firstName) : ''}! Это бот ${OWNER_NAME}а Григоряна для заявок на разработку: ` +
   'Telegram-боты, мини-приложения, сайты, парсеры.\n\n' +
   'Что хотите сделать? Выберите тему — или просто напишите сообщение.';
 
-export const askDetailsText = (topic) =>
+export const askDetailsText = (topic, ru) => !ru ?
+  `<b>${englishTopics[topic]}</b>\n\nWhat would you like to build? Share your timeline, budget and any examples. Armen will reply in this chat.` :
   `<b>${esc(TOPICS[topic] ?? 'Тема выбрана')}</b>\n\n` +
   'Опишите задачу своими словами: что должно получиться, примерные сроки и бюджет, если он есть. ' +
   `Можно прислать файлы, скриншоты, голосовое или ссылку на пример. ${OWNER_NAME} ответит здесь же, в этом чате.`;
 
-export const ackText = () => `Передал ${OWNER_NAME}у ✓ Он ответит здесь же, в этом чате. Можно дописывать — всё дойдёт.`;
+export const ackText = ru => !ru ? 'Delivered to Armen ✓ He’ll reply here. You can send more details anytime.' : `Передал ${OWNER_NAME}у ✓ Он ответит здесь же, в этом чате. Можно дописывать — всё дойдёт.`;
 
-export function headerText(from, client) {
+export function headerText(from, client, ru) {
   const who = `<b>${esc(fullName(from))}</b>${from.username ? ' · @' + esc(from.username) : ''} · id ${from.id}`;
+  if (!ru) {
+    const topic = englishTopics[client?.topic] || 'No topic selected';
+    const source = client?.source ? ' · Source: ' + esc(client.source) : '';
+    return `📩 ${who}\n${topic}${source}\n\n<i>Reply to this message to contact the client.</i>`;
+  }
   const meta = [client?.topic ? `Тема: ${esc(TOPICS[client.topic] ?? client.topic)}` : 'Тема не выбрана'];
   if (client?.source) meta.push(client.source === 'site' ? 'пришёл с сайта' : `источник: ${esc(client.source)}`);
   return `📩 ${who}\n${meta.join(' · ')}\n\n<i>Ответьте реплаем — ответ уйдёт клиенту от имени бота.</i>`;
 }
 
-export const ownerHelpText = () =>
+export const ownerHelpText = ru => !ru ?
+  'Your project inbox. Reply to a client message to send your answer.\n/test — toggle test mode\n/setup — refresh profile\n/language — change language' :
   '<b>Это ваш бот заявок.</b>\n\n' +
   'Сообщения клиентов приходят сюда с подписью, кто написал и по какой теме. ' +
   'Чтобы ответить, сделайте реплай на сообщение клиента — бот перешлёт ответ от своего имени. ' +
@@ -75,10 +90,10 @@ export const ownerHelpText = () =>
 
 // Описание, короткое описание и меню команд — запускается владельцем командой /setup
 export async function setupProfile() {
-  await api.setMyDescription({
-    description: `Заявки на разработку ${OWNER_NAME}у Григоряну: Telegram-боты, мини-приложения, сайты, парсеры. ` +
-      'Напишите задачу — ответ придёт в этот чат.',
-  });
-  await api.setMyShortDescription({ short_description: `Напишите ${OWNER_NAME}у о проекте — ответ придёт сюда` });
-  await api.setMyCommands({ commands: [{ command: 'start', description: 'Начать и выбрать тему' }] });
+  await api.setMyDescription({ description: 'Contact Armen Grigoryan about Telegram bots, Mini Apps, websites and automation. Send your project details here. Русский язык — /language.' });
+  await api.setMyShortDescription({ short_description: 'Send Armen a project request · Заявки на разработку' });
+  await api.setMyCommands({ commands: [
+    { command: 'start', description: 'Start a project request' },
+    { command: 'language', description: 'English / Русский' },
+  ] });
 }

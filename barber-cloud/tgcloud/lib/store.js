@@ -1,7 +1,8 @@
 // Доступ к базе: пользователи, записи, состояние диалога.
-import { db } from 'sdk';
+import { db, api } from 'sdk';
 import { eq, and, gte, asc } from 'sdk/db';
 import { users, bookings, dialogs } from '../schema.js';
+import { MINI_APP_URL } from './config.js';
 import { todayIso } from './time.js';
 
 export async function upsertUser(from) {
@@ -69,4 +70,20 @@ export async function setDialog(tgId, step, data) {
 
 export async function clearDialog(tgId) {
   await db.delete(dialogs).where(eq(dialogs.tgId, tgId)).run();
+}
+
+export async function isRussian(id) {
+  const row = await db.select({ language: users.language }).from(users).where(eq(users.tgId, id)).get();
+  return row?.language === 'ru';
+}
+
+export async function setLanguage(from, ru) {
+  await upsertUser(from);
+  await db.update(users).set({ language: ru ? 'ru' : 'en' }).where(eq(users.tgId, from.id)).run();
+}
+
+export async function updateMenu(id, ru) {
+  await api.setChatMenuButton({ chat_id: id, menu_button: {
+    type: 'web_app', text: ru ? 'Запись' : 'Book', web_app: { url: MINI_APP_URL },
+  } }).catch(() => console.warn('Menu button update failed'));
 }

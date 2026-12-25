@@ -5,6 +5,7 @@
 Запуск: python design/render_banners.py
 """
 
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
@@ -15,6 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 HTML = (ROOT / "design" / "banners.html").as_uri()
 OUT = ROOT / "webapp" / "banners"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+LANG = 'en' if '--en' in sys.argv else 'ru'
+if LANG == 'en':
+    OUT = OUT / 'en'
 STATIC = ["services", "prices", "day", "time", "confirm", "done", "my", "cancelled", "contacts", "admin"]
 GIF_FRAMES = 16
 
@@ -23,8 +27,8 @@ def shot(query: str, dest: Path) -> None:
     profile = Path(tempfile.gettempdir()) / "edge-render-profile"
     subprocess.run(
         [EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}",
-         "--window-size=1280,640", "--virtual-time-budget=4000", f"--screenshot={dest}", f"{HTML}?{query}"],
-        check=True, capture_output=True,
+         "--window-size=1280,640", "--virtual-time-budget=4000", f"--screenshot={dest}", f"{HTML}?lang={LANG}&{query}"],
+        check=True, capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW,
     )
 
 

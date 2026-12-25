@@ -167,6 +167,23 @@
   };
 
   const sc = S[key] || S.welcome;
+  if (q.get('lang') === 'en') {
+    const labels = {
+      welcome: ['Barber Lab', 'Choose your time and book in seconds'],
+      services: ['Choose a service', 'Wash and styling included'],
+      prices: ['Services & prices', 'No extra charges for complex cuts'],
+      day: ['Pick a day', 'Check availability for the week ahead'],
+      time: ['Pick a time', 'Your barber reserves this time for you'],
+      confirm: ['Booking details', 'Check your details before confirming'],
+      done: ['You’re booked', 'See you at your appointment'],
+      my: ['My bookings', 'Manage your upcoming appointments'],
+      cancelled: ['Cancelled', 'Your time slot is available again'],
+      contacts: ['Find us', '10 Primernaya St · Mon–Sat 10:00–20:00'],
+      admin: ['Schedule', 'Appointments for today and tomorrow'],
+    };
+    [sc.t, sc.s] = labels[key];
+    if (sc.l) sc.l = '10 Primernaya St';
+  }
   if (sc.l) document.querySelector('.label').lastChild.textContent = sc.l;
   document.getElementById('title').textContent = sc.t;
   document.getElementById('sub').textContent = sc.s;

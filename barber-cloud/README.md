@@ -1,5 +1,8 @@
 # Barber Lab в Telegram Serverless
 
+English is the default. Use /language or the language button to switch between English and Russian. The setting is saved per Telegram user. The Mini App and chat share this setting. Render English banners with `python design/render_banners.py --en`.
+
+
 Бот записи и мини-приложение, которые работают на инфраструктуре Telegram: без сервера, без оплаты хостинга.
 Это JavaScript-версия Python-бота из `../bot` плюс мини-приложение.
 
