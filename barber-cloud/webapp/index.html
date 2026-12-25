@@ -224,7 +224,12 @@
   };
 
   // ---------- Сервер: в Telegram — Serverless-эндпоинты, в браузере — локальный демо-бэкенд ----------
-  const call = inTelegram && tg.Serverless
+  if (inTelegram && !tg.Serverless?.call) {
+    tg.ready();
+    $('err').textContent = 'Обновите Telegram или запишитесь через чат с ботом. Запись в этой версии приложения недоступна.';
+    return;
+  }
+  const call = inTelegram
     ? (name, input) => new Promise((resolve, reject) => tg.Serverless.call(name, input, (err, res) => err ? reject(err) : resolve(res)))
     : demoBackend();
 
@@ -288,7 +293,7 @@
     hide() { inTelegram ? tg.MainButton.hide() : ($('fake-bar').hidden = true); },
     progress(on) { if (inTelegram) on ? tg.MainButton.showProgress(false) : tg.MainButton.hideProgress(); },
   };
-  const onMain = () => submit();
+  const onMain = () => $('view-done').hidden ? submit() : showView('mine');
   if (inTelegram) tg.MainButton.onClick(onMain); else $('fake-main').addEventListener('click', onMain);
 
   // ---------- Отрисовка ----------
@@ -390,7 +395,8 @@
       const d = state.days.find((x) => x.day === state.day);
       const ready = s && d && state.slot && $('name').value.trim().length >= 2 && $('phone').value.replace(/\D/g, '').length >= 10;
       main.set(state.slot ? `Записаться на ${d.label} в ${state.slot} · ${fmt(s.price)} ₽` : 'Выберите время', !!ready && !state.busy);
-    } else main.hide();
+    } else if (!$('view-done').hidden) main.set('Мои записи', !state.busy);
+    else main.hide();
   }
   function pickFirstFree() {
     const d = state.days.find((x) => x.day === state.day && x.free.length) || state.days.find((x) => x.free.length);
@@ -411,46 +417,46 @@
     state.services = st.services; state.days = st.days; state.mine = st.mine;
     if (st.business?.hours) $('hours').textContent = st.business.hours;
     if (!$('name').value && st.firstName) $('name').value = st.firstName;
-    if (pre && state.services[pre.svc]) {
+    if (!loaded && pre && state.services[pre.svc]) {
       state.svc = pre.svc;
       const d = state.days.find((x) => x.day === pre.day);
       if (d) { state.day = d.day; state.slot = d.free.includes(pre.slot) ? pre.slot : null; }
-      if (d && !state.slot) $('err').textContent = `Время ${pre.slot} уже занято — выберите другое`;
+      if (!d || !state.slot) $('err').textContent = `Время ${pre.slot} уже занято — выберите другое`;
     }
-    if (!state.slot) pickFirstFree();
+    const unavailable = !loaded && pre && !state.slot;
+    pickFirstFree();
+    if (unavailable) state.slot = null;
     renderServices(); renderDays(!loaded); renderSlots(); renderMine(); updateMain();
     loaded = true;
   }
 
   async function submit() {
-    if (state.busy || $('view-book').hidden) return;
+    if (state.busy || !state.slot || $('view-book').hidden) return;
     $('err').textContent = '';
     state.busy = true; main.progress(true); updateMain();
     try {
       const b = await call('book', { service: state.svc, day: state.day, slot: state.slot, name: $('name').value.trim(), phone: $('phone').value.trim() });
       haptic.ok();
-      $('done-text').textContent = `${state.services[b.service].title}, ${b.label} в ${b.slot}. Подтверждение пришло в чат с ботом.`;
+      document.querySelector('#view-done h2').textContent = inTelegram ? 'Вы записаны' : 'Тестовая запись создана';
+      $('done-text').textContent = `${state.services[b.service].title}, ${b.label} в ${b.slot}. ` +
+        (inTelegram ? 'Проверить запись можно в разделе «Мои записи».' : 'Это демо. Данные остались в браузере, сообщение в Telegram не отправлялось.');
+      state.slot = null;
       showView('done');
-      await load();
-      main.set('Мои записи', true);
-      if (inTelegram) { tg.MainButton.offClick(onMain); tg.MainButton.onClick(goMine); } else $('fake-main').onclick = goMine;
+      await load().catch(() => toast('Запись создана. Откройте приложение заново, чтобы обновить расписание.', true));
     } catch (e) {
       haptic.fail();
-      $('err').textContent = e && e.message ? e.message : 'Не удалось записаться, попробуйте ещё раз';
+      $('err').textContent = e && e.message ? e.message : 'Проверьте «Мои записи» перед повторной попыткой.';
       await load().catch(() => {});
     } finally {
-      state.busy = false; main.progress(false); if (!$('view-book').hidden) updateMain();
+      state.busy = false; main.progress(false); updateMain();
     }
-  }
-  function goMine() {
-    if (inTelegram) { tg.MainButton.offClick(goMine); tg.MainButton.onClick(onMain); } else $('fake-main').onclick = null;
-    showView('mine');
   }
 
   // ---------- События ----------
   $('svc').addEventListener('change', (e) => { state.svc = e.target.value; haptic.pick(); updateMain(); });
   $('days').addEventListener('click', (e) => {
     const b = e.target.closest('.day'); if (!b || b.disabled) return;
+    $('err').textContent = '';
     state.day = b.dataset.day; state.slot = null; pickFirstFree(); haptic.pick();
     renderDays(); renderSlots(); updateMain();
   });

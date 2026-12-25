@@ -315,7 +315,7 @@
 
     <div class="booker enter enter-3" aria-labelledby="booker-title">
       <div class="booker-head">
-        <h2 id="booker-title" data-en="Free times">Свободное время</h2>
+        <h2 id="booker-title" data-en="Preferred time">Удобное время</h2>
         <span class="mono" data-en="Mon–Sat 10:00–20:00">Пн–Сб 10:00–20:00</span>
       </div>
       <div class="days" id="days"></div>
@@ -326,7 +326,7 @@
         <div class="total mono" id="total" aria-live="polite"></div>
       </div>
       <button class="btn btn-accent" id="book-btn" type="button">Записаться</button>
-      <p class="booker-note" data-en="This is a sample schedule. The real one opens in Telegram">Здесь пример расписания. Реальное откроется в Telegram</p>
+      <p class="booker-note" data-en="Sample times in Moscow time (UTC+3). Confirm availability in Telegram.">Пример расписания по Москве. Проверьте свободное время в Telegram.</p>
     </div>
   </div>
 </section>
@@ -349,7 +349,7 @@
     <p class="label" data-reveal data-en="How it works">Как это устроено</p>
     <h2 id="about-title" data-reveal data-delay="80" data-en="From booking to mirror">От записи до зеркала</h2>
     <div class="steps" data-reveal-group="100">
-      <div class="step"><span class="n mono">01</span><h3 data-en="Pick a time">Выбираете время</h3><p data-en="The website and the Telegram bot show only free hours.">На сайте или в Telegram-боте видно только свободные часы.</p></div>
+      <div class="step"><span class="n mono">01</span><h3 data-en="Pick a time">Выбираете время</h3><p data-en="Choose a preferred time here. Telegram checks availability before booking.">На сайте выберите удобное время. Telegram проверит, свободно ли оно.</p></div>
       <div class="step"><span class="n mono">02</span><h3 data-en="Get a confirmation">Получаете подтверждение</h3><p data-en="The bot sends you the service, date and address. You can cancel right there.">Бот присылает услугу, дату и адрес. Отменить можно там же.</p></div>
       <div class="step"><span class="n mono">03</span><h3 data-en="Come at your hour">Приходите к часу</h3><p data-en="One client per slot, so the barber is free when you arrive.">Один клиент на слот, поэтому мастер свободен, когда вы пришли.</p></div>
       <div class="step"><span class="n mono">04</span><h3 data-en="Pay the listed price">Платите по прайсу</h3><p data-en="The price on the website is final, wash and styling included.">Цена на сайте окончательная, мытьё и укладка уже в ней.</p></div>
@@ -538,14 +538,19 @@
   // ---------- Виджет записи ----------
   // Занятость в демо — детерминированная по дате, чтобы расписание выглядело живым и не прыгало при перезагрузке
   const taken = (day, slot) => { let h = 0; for (const ch of day + slot) h = (h * 31 + ch.charCodeAt(0)) % 997; return h % 3 === 0; };
-  const workDays = (() => { const out = []; const d = new Date(); d.setHours(0, 0, 0, 0);
+  // Тот же часовой пояс, что и в barber-cloud/tgcloud/lib/config.js.
+  const shopNow = () => {
+    const d = new Date(Date.now() + 180 * 60000);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes());
+  };
+  const workDays = (() => { const out = []; const d = shopNow(); d.setHours(0, 0, 0, 0);
     while (out.length < 3) { if (d.getDay() !== 0) out.push(new Date(d)); d.setDate(d.getDate() + 1); } return out; })();
   const state = { day: 0, slot: null, svc: "haircut" };
   const daysEl = document.getElementById("days"), slotsEl = document.getElementById("slots");
   const svcEl = document.getElementById("svc"), whatEl = document.getElementById("what"), bookBtn = document.getElementById("book-btn");
   const setTotal = Odometer(document.getElementById("total"));
 
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const today = shopNow(); today.setHours(0, 0, 0, 0);
   daysEl.innerHTML = workDays.map((d, i) => {
     const diff = Math.round((d - today) / 864e5);
     const name = diff === 0 ? kit.t("Сегодня", "Today") : diff === 1 ? kit.t("Завтра", "Tomorrow") : WEEKDAYS[d.getDay()];
@@ -553,7 +558,7 @@
   }).join("");
 
   function freeSlots(i) {
-    const d = workDays[i], key = iso(d), now = new Date();
+    const d = workDays[i], key = iso(d), now = shopNow();
     return SLOTS.map(s => {
       const past = d.getTime() === today.getTime() && +s.slice(0, 2) <= now.getHours();
       return { s, free: !past && !taken(key, s) };
