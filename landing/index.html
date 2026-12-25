@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/kit.css?v=4">
-<script src="../assets/kit.js?v=4"></script>
+<script src="../assets/kit.js?v=5"></script>
 <style>
   /* Направление: точный, спокойный, строгий. Чёрный зал барбершопа и латунь: классика «чёрное с золотом».
      Акцент (латунь) живёт только в записи: выбранный слот и кнопки записи.
@@ -631,7 +631,7 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); burger.focus(); } });
 
   // Есть свой сервер — включаем форму заявки; нет — остаётся запись через Telegram
-  fetch("/api/config").then(r => r.ok ? r.json() : null).then(cfg => {
+  if (!location.pathname.includes("/landing/") && location.protocol !== "file:") fetch("/api/config").then(r => r.ok ? r.json() : null).then(cfg => {
     if (!cfg) return;
     serverMode = true;
     form.hidden = false;

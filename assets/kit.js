@@ -17,7 +17,7 @@
   if (I18N) {
     let l = null;
     try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch {}
-    if (l !== "ru" && l !== "en") l = (navigator.languages || [navigator.language || ""]).some((x) => /^(ru|be|kk|ky|hy)/i.test(x)) ? "ru" : "en";
+    if (l !== "ru" && l !== "en") l = (navigator.languages || [navigator.language || ""]).some((x) => /^(ru|be|kk|ky|hy)\b/i.test(x)) ? "ru" : "en";
     lang = l; H.lang = l;
     // пока английский текст не подставлен, страницу не показываем (с запасным таймером на случай ошибки)
     if (l === "en") { H.classList.add("i18n-wait"); setTimeout(() => H.classList.remove("i18n-wait"), 1500); }
@@ -45,7 +45,7 @@
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
       try { localStorage.setItem("lang", b.dataset.l); } catch {}
-      const u = new URL(location.href); u.searchParams.delete("lang");
+      const u = new URL(location.href); u.searchParams.set("lang", b.dataset.l);
       H.classList.add("kit-lang-leave");
       setTimeout(() => location.replace(u.href), 160);
     });

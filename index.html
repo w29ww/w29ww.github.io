@@ -30,13 +30,12 @@
     if (l === "en") { h.classList.add("i18n-wait"); setTimeout(() => h.classList.remove("i18n-wait"), 1500); } })();
 </script>
 <link rel="stylesheet" href="assets/kit.css?v=4">
-<script src="assets/kit.js?v=4"></script>
+<script src="assets/kit.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Направление: практичный, точный, чёрно-белый. Цвет на странице есть только в обложках работ —
-     у каждого клиента своя палитра, а рамка вокруг них нейтральная. Зелёная точка «работает» несёт смысл. */
+
   :root {
     --bg: #ffffff; --card: #fafafa; --raised: #f0f0f0;
     --line: rgba(0, 0, 0, .08); --line-strong: rgba(0, 0, 0, .14);
@@ -126,7 +125,7 @@
   :root[data-theme="dark"] .theme-sw .sun { display: none; }
 
   /* ===== Обо мне ===== */
-  .hero { padding: 80px 0 0; display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: center; }
+  .hero { padding: 80px 0 0; display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 64px; align-items: center; }
   .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 16px 0 24px; }
   .hero h1 .sub { color: var(--text-2); }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
@@ -136,7 +135,7 @@
   .phone-cap { text-align: center; margin-top: 16px; }
 
   /* Word Roll (по мотивам DesignBookmark Motion): последнее слово по буквам уезжает вверх, новое въезжает снизу */
-  .wr { position: relative; display: inline-block; vertical-align: bottom; height: 1.1em; line-height: 1.1; overflow: hidden; clip-path: inset(0 -0.5em); }
+  .wr { letter-spacing:-.035em; position: relative; display: inline-block; vertical-align: bottom; height: 1.1em; line-height: 1.1; overflow: hidden; clip-path: inset(0 -0.5em); }
   .wr-word { display: inline-flex; white-space: nowrap; }
   .wr .incoming { position: absolute; left: 0; top: 0; }
   .wr .ch { display: inline-block; white-space: pre; transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms var(--ease); }
@@ -280,7 +279,7 @@
   @keyframes enter { to { opacity: 1; transform: none; } }
 
   @media (max-width: 1000px) {
-    .hero, .me, .contact, .work.big { grid-template-columns: 1fr; }
+    .hero, .me, .contact, .work.big { grid-template-columns: minmax(0,1fr); }
     .phone { margin: 0 auto; }
     .services { grid-template-columns: 1fr 1fr; }
     .process { grid-template-columns: 1fr 1fr; }
@@ -326,6 +325,48 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; } .enter { animation: none; opacity: 1; transform: none; } .btn:active { transform: none; }
   }
+  :root { --gold:#925512; --glow:#e6a54d; }
+  :root[data-theme="dark"] { --gold:#f5ca87; }
+  #about { overflow:clip; background:radial-gradient(ellipse 52% 540px at 78% 365px, color-mix(in srgb,var(--glow) 15%,transparent),transparent); }
+  .hero { padding-top:44px; }
+  .hero .enter-3 { position:relative; isolation:isolate; }
+  .hero .enter-3::before,.hero .enter-3::after {
+    content:""; position:absolute; z-index:-1; pointer-events:none; inset:7% -22% 12%;
+    border:1px solid color-mix(in srgb,var(--gold) 24%,transparent); border-radius:50%;
+    transform:rotate(24deg); animation:orbit 16s ease-in-out infinite alternate;
+  }
+  .hero .enter-3::after { animation-delay:-9s; border-style:dashed; }
+  @keyframes orbit { to { transform:rotate(66deg) scale(1.06); } }
+  .wr,.choices small,.choices a:first-of-type { color:var(--gold); }
+  .hero .btn-dark { background:var(--gold); color:var(--bg); }
+  .hero .btn-dark:hover { background:var(--text); }
+  .solutions { margin-top:84px; scroll-margin-top:90px; }
+  .solutions h2 { margin:12px 0 32px; }
+  .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:48px; align-items:start; }
+  .choices details { border-top:1px solid var(--line-strong); }
+  .choices summary { display:flex; align-items:center; gap:16px; padding:22px 0; cursor:pointer; font-size:clamp(17px,2vw,22px); font-weight:600; }
+  .choices summary::-webkit-details-marker { display:none; }
+  .choices small { font:13px var(--mono); }
+  .choices summary::after { content:"+"; margin-left:auto; font:26px var(--mono); transition:transform .35s; }
+  .choices [open] summary::after { transform:rotate(45deg); color:var(--gold); }
+  .choices details div { padding:0 0 24px 32px; animation:unfold .4s var(--ease); }
+  .choices p { color:var(--text-2); max-width:48ch; }
+  .choices a { display:inline-block; margin:16px 18px 0 0; font-weight:600; font-size:15px; }
+  .choices a:hover { text-decoration:underline; }
+  @keyframes unfold { from { opacity:0; transform:translateY(-8px); } }
+  .service svg { stroke:var(--gold); transition:transform .4s var(--spring); }
+  .service:hover svg { transform:translateY(-4px) rotate(-10deg) scale(1.15); }
+  @media(max-width:1000px) { .hero .enter-3 { width:min(100%,360px); margin:auto; } }
+  @media(max-width:760px) { .choices { grid-template-columns:1fr; } .hero { gap:44px; } }
+  @media(max-width:480px) {
+    .hero .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:26px; }
+    .hero .actions a { padding:0 4px; font-size:clamp(12px,3.6vw,15px); }
+    .hero .lead { font-size:16px; }
+    .nav { gap:5px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; animation-delay:0s!important; }
+  }
 </style>
 </head>
 <body>
@@ -361,7 +402,7 @@
         <h1 id="hero-title" class="enter" aria-label="Делаю Telegram-ботов, мини-приложения, сайты и парсеры для малого бизнеса" data-en-aria-label="I build Telegram bots, Mini Apps, websites and scrapers for small businesses" data-i18n>
           <span aria-hidden="true"><span data-en="I build">Делаю</span> <span class="wr" id="wr"><span class="wr-word">Telegram-ботов</span></span><br><span class="sub" data-en="for small businesses">для малого бизнеса</span></span>
         </h1>
-        <p class="lead enter enter-2" data-en="Client booking, order intake, owner notifications, data collection into Excel, and websites that bring in leads. The Mini App shown here is real and from my portfolio, so go ahead and try it.">Запись клиентов, приём заказов, уведомления владельцу, сбор данных в Excel и сайты, которые приводят заявки. Мини-приложение рядом — настоящее, из моего портфолио: его можно потрогать.</p>
+        <p class="lead enter enter-2" data-en="I build websites and Telegram tools that take bookings, collect orders and send you the details. Try booking a haircut in the Barber Lab demo.">Соберу сайт и подключу Telegram, чтобы клиенты сами выбирали время, оформляли заказы, а вы получали заявки в одном чате. Попробуйте записаться на стрижку в демо Barber Lab.</p>
         <div class="actions enter enter-2">
           <a href="#contact" class="btn btn-dark" data-en="Discuss a project">Обсудить проект</a>
           <a href="#projects" class="btn btn-quiet" data-en="See projects">Смотреть проекты</a>
@@ -373,13 +414,61 @@
       </div>
     </div>
 
+    <section class="solutions" id="solutions" aria-labelledby="solution-title">
+      <p class="label" data-en="Services by task">Услуги по задачам</p>
+      <h2 id="solution-title" data-en="What would you like to automate?">Что хотите упростить?</h2>
+      <div class="choices">
+        <details name="solution">
+          <summary><small>01</small><span data-en="Self-service booking">Запись без переписки</span></summary>
+          <div><p data-en="I’ll connect a live calendar to your salon website. Clients pick a service and time, and you get the booking in Telegram.">Для салона или студии подключу календарь свободных окон. Клиент выберет услугу и время, а вы увидите запись в Telegram.</p>
+            <a href="landing/" target="_blank" rel="noopener" data-en="View demo ↗">Открыть пример ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+        <details name="solution">
+          <summary><small>02</small><span data-en="Delivery orders">Заказы с доставкой</span></summary>
+          <div><p data-en="I’ll build a flower shop with a cart, delivery address, time window and a personal card message.">Для цветочного магазина соберу витрину с корзиной. К заказу добавлю адрес, интервал доставки и текст открытки.</p>
+            <a href="works/flowers/" target="_blank" rel="noopener" data-en="View demo ↗">Открыть пример ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+        <details name="solution">
+          <summary><small>03</small><span data-en="Scheduled pickup">Предзаказ к нужному часу</span></summary>
+          <div><p data-en="Customers choose a drink, size and extras. Your barista gets the order and pickup time.">Для кофейни сделаю меню с выбором размера и добавок. Бариста получит состав заказа и время выдачи.</p>
+            <a href="works/coffee/" target="_blank" rel="noopener" data-en="View demo ↗">Открыть пример ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+        <details name="solution">
+          <summary><small>04</small><span data-en="Trial lessons">Заявки на пробное занятие</span></summary>
+          <div><p data-en="I’ll create a course page with a form that captures goals, current level and the best time to call.">Для школы соберу страницу с программами и формой. В заявку включу цель обучения, уровень и удобное время для связи.</p>
+            <a href="works/english/" target="_blank" rel="noopener" data-en="View demo ↗">Открыть пример ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+        <details name="solution">
+          <summary><small>05</small><span data-en="Studio portfolio">Портфолио студии</span></summary>
+          <div><p data-en="I’ll pair a project gallery with a quote request form that captures property type and floor area.">Оформлю проекты в галерею и добавлю форму расчёта. По заявке вы сразу узнаете тип объекта и площадь.</p>
+            <a href="works/architect/" target="_blank" rel="noopener" data-en="View demo ↗">Открыть пример ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+        <details name="solution">
+          <summary><small>06</small><span data-en="Scheduled reports">Отчёты по расписанию</span></summary>
+          <div><p data-en="I’ll collect prices and stock levels from a public catalog and deliver a filterable Excel report with a product summary.">Настрою сбор цен и наличия из открытого каталога. Вы получите таблицу Excel с фильтрами и сводкой по товарам.</p>
+            <a href="parser/books.xlsx" target="_blank" rel="noopener" data-en="Download Excel ↗">Скачать Excel ↗</a>
+            <a href="#contact" data-en="Discuss project">Обсудить проект</a>
+          </div>
+        </details>
+      </div>
+    </section>
     <div class="me">
       <div class="me-text" data-reveal>
         <p class="label" data-en="About me">Обо мне</p>
         <h2 data-en="Hi, I’m Armen">Привет, я Армен</h2>
         <p data-en="Freelance developer. I build Telegram bots, Mini Apps and websites for small businesses: barbershops, coffee shops, studios, schools and workshops.">Разработчик-фрилансер. Делаю Telegram-ботов, мини-приложения и сайты для малого бизнеса — барбершопов, кофеен, студий, школ и мастерских.</p>
         <p data-en="I work with modern AI development tools, so an idea becomes a working version fast. Before handing a project over, I test it by hand on real data.">Работаю с современными ИИ-инструментами разработки, поэтому быстро довожу идею до рабочей версии. Прежде чем отдать проект, проверяю его руками на живых данных.</p>
-        <p data-en="I pick free hosting wherever possible: websites on GitHub Pages, bots and their database on Telegram Serverless. No monthly server bill.">Хостинг подбираю бесплатный там, где это возможно: сайты — на GitHub Pages, боты и их база — на Telegram Serverless. Платить за сервер каждый месяц не придётся.</p>
+        <p data-en="I pick free hosting wherever possible: websites on GitHub Pages, bots and their database on Telegram Serverless. I’ll flag any paid services before we start.">Хостинг подбираю бесплатный там, где это возможно: сайты — на GitHub Pages, боты и их база — на Telegram Serverless. Если понадобятся платные сервисы, заранее объясню расходы.</p>
       </div>
       <div>
         <div class="numbers" data-reveal-group="90">
@@ -686,8 +775,6 @@
     a.href = `${GITHUB}/tree/main/${a.dataset.code}`; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
   });
 
-  // Микро-анимации ниже маленькие и не вызывают ощущения движения, поэтому играют всегда —
-  // даже при системной настройке «уменьшить движение» (она выключает только плавную прокрутку и появление блоков)
 
   // ===== Таблетка в сегментах: подложка переезжает к выбранному пункту =====
   function movePill(seg, el) {
@@ -708,6 +795,9 @@
     btns.forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.lang === I18N.lang) return;
       try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set("lang", b.dataset.lang);
+      try { history.replaceState(null, "", url); } catch {}
       I18N.set(b.dataset.lang, true);
     }));
     btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === I18N.lang)));
@@ -781,16 +871,27 @@
       [...word].forEach((ch) => { const s = document.createElement("span"); s.className = "ch" + (cls ? " " + cls : ""); s.textContent = ch; el.appendChild(s); });
       return el;
     };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ALL.ru = ["ботов и сайты"]; ALL.en = ["bots and websites"]; WORDS = ALL[I18N.lang];
+    }
     const first = split(WORDS[0]); slot.replaceChild(first, current); current = first;
     // Ширину окошка держим по самому длинному слову: тогда строки заголовка не перескакивают,
     // когда короткое слово сменяется длинным, и страница под ним не прыгает
     const fit = () => {
+      slot.style.fontSize = "";
+      slot.style.width = "0px";
       let max = 0;
       WORDS.forEach((w) => { const m = split(w); m.style.cssText = "position:absolute;visibility:hidden;left:0;top:0"; slot.appendChild(m); max = Math.max(max, m.offsetWidth); m.remove(); });
-      slot.style.width = Math.ceil(max) + "px";
+      const available = slot.closest("h1").clientWidth;
+      if (max > available) slot.style.fontSize = (available - 2) / max + "em";
+      slot.style.width = Math.min(available, Math.ceil(max) + 2) + "px";
     };
     fit();
-    addEventListener("resize", fit);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(fit).observe(slot.closest("h1"));
+    } else {
+      addEventListener("resize", fit);
+    }
     document.fonts?.ready.then(fit);
     addEventListener("langchange", () => {
       WORDS = ALL[I18N.lang];
@@ -798,7 +899,7 @@
       const now = split(WORDS[i]); slot.replaceChild(now, current); current = now; fit();
     });
     setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       i = (i + 1) % WORDS.length;
       const incoming = split(WORDS[i], "below");
       incoming.classList.add("incoming");
